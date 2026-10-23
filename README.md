@@ -32,5 +32,6 @@ scripts in order (`scripts/02_screen.py` builds `datasets/derived/`). Never edit
 
 ## Status / handoffs
 - Program descriptions, minimum marks and skill lists are **drafts** - to be verified against HEC / university sources.
-- Email verification & password reset: see `backend/AUTH_HANDOFF.md`.
+- Accounts: sign-up with a 6-digit email code, password reset, PostgreSQL setup - see `backend/AUTH_HANDOFF.md`.
+- Settings (database URL, email account) go in `backend/.env` - copy `backend/.env.example`.
 - The local database (`backend/data/edupath.db`) is created automatically and is **not** committed.

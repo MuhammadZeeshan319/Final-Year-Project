@@ -25,19 +25,20 @@ def P(name, years, accepted, conditional=(), test=None, note=None):
 
 PROGRAMS = {
     # Medical & Health
-    "mbbs": P("MBBS", 5, [PRE_MED], test="MDCAT", note="Plus 1-year house job"),
-    "bds": P("BDS", 4, [PRE_MED], test="MDCAT", note="Plus 1-year house job"),
+    "mbbs": P("MBBS", 5, [PRE_MED], test="MDCAT", note="Biology and Chemistry compulsory; plus 1-year house job"),
+    "bds": P("BDS", 4, [PRE_MED], test="MDCAT", note="Biology and Chemistry compulsory; plus 1-year house job"),
     "pharmd": P("Pharm-D", 5, [PRE_MED]),
     "dpt": P("Doctor of Physical Therapy (DPT)", 5, [PRE_MED]),
     "bsn": P("BS Nursing", 4, [PRE_MED]),
     "mlt": P("BS Medical Lab Technology", 4, [PRE_MED]),
     "nutrition": P("BS Human Nutrition & Dietetics", 4, [PRE_MED]),
     # Engineering & Tech
-    "ee": P("BE Electrical Engineering", 4, [PRE_ENG], [ICS], test="ECAT / university test"),
-    "me": P("BE Mechanical Engineering", 4, [PRE_ENG], [ICS], test="ECAT / university test"),
-    "ce": P("BE Civil Engineering", 4, [PRE_ENG], [ICS], test="ECAT / university test"),
+    "ee": P("BE Electrical Engineering", 4, [PRE_ENG], [ICS], test="ECAT / university test",
+             note="ICS only for electronics/telecom/computer-related streams (PEC Art. 2)"),
+    "me": P("BE Mechanical Engineering", 4, [PRE_ENG], test="ECAT / university test"),
+    "ce": P("BE Civil Engineering", 4, [PRE_ENG], test="ECAT / university test"),
     "che": P("BE Chemical Engineering", 4, [PRE_ENG], test="ECAT / university test"),
-    "mte": P("BE Mechatronics Engineering", 4, [PRE_ENG], [ICS], test="ECAT / university test"),
+    "mte": P("BE Mechatronics Engineering", 4, [PRE_ENG], test="ECAT / university test"),
     "arch": P("B.Arch (Architecture)", 5, [PRE_ENG, ICS], [FA], note="Usually an aptitude/drawing test"),
     # CS & IT
     "bscs": P("BS Computer Science", 4, [PRE_ENG, ICS], [PRE_MED, ICOM, FA], note="Non-maths groups take deficiency maths courses"),

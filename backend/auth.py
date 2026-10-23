@@ -1,16 +1,27 @@
 """
-Accounts: sign up, log in, log out, and per-user saved progress.
+Accounts: sign up with email verification, log in, log out, password reset, and per-user saved progress.
+
+Flow
+  1. sign up (email + strong password) -> account created UNVERIFIED, a 6-digit code is emailed (mailer.py)
+  2. verify-email (email + code)       -> account verified; the student is sent to the log-in page
+  3. log in                            -> session token. Unverified accounts get 403 and a fresh code instead.
+  Forgot password: send-code {purpose: "reset"} -> reset-password (email + code + new password).
 
 Security
   - passwords: PBKDF2-HMAC-SHA256, 200,000 iterations, 16-byte random salt per user (Python stdlib)
   - sessions: random 256-bit token returned once; only its SHA-256 is stored; expires after 30 days
   - login throttling: 5 failed attempts per email per 15 minutes
   - generic "email or password is incorrect" message (does not reveal which accounts exist)
+  - email codes: 6 digits from `secrets`, only a SHA-256 is stored, valid 10 minutes, 5 tries per code,
+    at most 3 codes per email per 15 minutes; send-code answers the same whether or not the account exists
 The browser sends the token as  Authorization: Bearer <token>.
 
 Endpoints
-  POST /auth/signup   {name, email, password}  -> {token, user}
-  POST /auth/login    {email, password}        -> {token, user}
+  POST /auth/signup         {email, password, name?}       -> {verify: true, email, expires_in}  (code emailed)
+  POST /auth/send-code      {email, purpose: verify|reset}  -> {sent: true, expires_in}         (resend / forgot)
+  POST /auth/verify-email   {email, code}                   -> {verified: true}
+  POST /auth/reset-password {email, code, new_password}     -> {reset: true}  (logs out every device)
+  POST /auth/login          {email, password}               -> {token, user}  · 403 if the email is not verified
   POST /auth/logout
   GET  /auth/me                                  -> user
   GET  /me/state                                 -> {key: value} saved progress
@@ -25,12 +36,13 @@ import secrets
 import time
 from datetime import timedelta
 
+import mailer
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from db import Assessment, AuthSession, User, UserState, get_db, now
+from db import Assessment, AuthSession, EmailCode, User, UserState, aware, get_db, now
 
 router = APIRouter()
 ITERATIONS = 200_000
@@ -40,6 +52,10 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 STATE_KEY_RE = re.compile(r"^ep_(result|quiz|shortlist|career|career_.{1,40}|skill_levels|skillgap|marks|progprefs)$")
 MAX_STATE_BYTES = 64_000
 _failed = {}  # email -> [timestamps] (in memory; resets on restart)
+CODE_MINUTES = 10
+CODE_TRIES = 5
+CODES_PER_WINDOW, CODE_WINDOW_MIN = 3, 15
+WRONG_CODE = "That code is wrong or has expired. Check the latest email or ask for a new code."
 
 
 # ---------------- passwords & tokens ----------------
@@ -70,7 +86,51 @@ def _new_session(db: Session, user: User) -> str:
 
 
 def _public(user: User):
-    return {"id": user.id, "name": user.name, "email": user.email, "created_at": user.created_at.isoformat()}
+    return {"id": user.id, "name": user.name, "email": user.email, "email_verified": user.email_verified,
+            "created_at": user.created_at.isoformat()}
+
+
+# ---------------- email codes ----------------
+def _code_hash(email: str, purpose: str, code: str) -> str:
+    return hashlib.sha256(f"{email}|{purpose}|{code}".encode()).hexdigest()
+
+
+def _send_code(db: Session, email: str, purpose: str):
+    """New code for (email, purpose): older ones stop working. Raises 429 when asked too often."""
+    window = now() - timedelta(minutes=CODE_WINDOW_MIN)
+    recent = db.scalars(select(EmailCode).where(EmailCode.email == email, EmailCode.created_at >= window)).all()
+    if len(recent) >= CODES_PER_WINDOW:
+        raise HTTPException(429, f"Too many codes requested. Please wait {CODE_WINDOW_MIN} minutes and try again.")
+    db.execute(delete(EmailCode).where(EmailCode.created_at < now() - timedelta(days=1))  # housekeeping
+               .execution_options(synchronize_session=False))
+    for old in db.scalars(select(EmailCode).where(EmailCode.email == email, EmailCode.purpose == purpose,
+                                                  EmailCode.used.is_(False))):
+        old.used = True
+    code = f"{secrets.randbelow(10**6):06d}"
+    db.add(EmailCode(email=email, purpose=purpose, code_hash=_code_hash(email, purpose, code),
+                     expires_at=now() + timedelta(minutes=CODE_MINUTES)))
+    db.commit()
+    try:
+        mailer.send_code(email, code, purpose, CODE_MINUTES)
+    except mailer.MailError:
+        raise HTTPException(502, "We couldn't send the email right now. Please try again in a minute.")
+
+
+def _check_code(db: Session, email: str, purpose: str, code: str):
+    """Use up a valid code, or raise 400 (wrong/expired) / 429 (too many tries)."""
+    row = db.scalar(select(EmailCode).where(EmailCode.email == email, EmailCode.purpose == purpose,
+                                            EmailCode.used.is_(False)).order_by(EmailCode.created_at.desc()))
+    if row is None or aware(row.expires_at) < now():
+        raise HTTPException(400, WRONG_CODE)
+    if not hmac.compare_digest(row.code_hash, _code_hash(email, purpose, code.strip())):
+        row.attempts += 1
+        if row.attempts >= CODE_TRIES:
+            row.used = True
+            db.commit()
+            raise HTTPException(429, "Too many wrong codes. Please ask for a new code.")
+        db.commit()
+        raise HTTPException(400, WRONG_CODE)
+    row.used = True
 
 
 # ---------------- dependencies ----------------
@@ -114,6 +174,20 @@ def password_problem(pw: str):
     return f"Password needs {', '.join(missing)}." if missing else None
 
 
+class SendCodeIn(BaseModel):
+    email: str = Field(..., max_length=255)
+    purpose: str = Field("verify", pattern="^(verify|reset)$")
+
+
+class VerifyIn(BaseModel):
+    email: str = Field(..., max_length=255)
+    code: str = Field(..., max_length=12)
+
+
+class ResetIn(VerifyIn):
+    new_password: str = Field(..., max_length=128)
+
+
 class LoginIn(BaseModel):
     email: str = Field(..., max_length=255)
     password: str = Field(..., max_length=128)
@@ -133,11 +207,61 @@ def signup(body: SignupIn, db: Session = Depends(get_db)):
     if problem:
         raise HTTPException(422, problem)
     name = " ".join((body.name or "").split()) or email.split("@")[0]
-    if db.scalar(select(User).where(User.email == email)):
+    user = db.scalar(select(User).where(User.email == email))
+    if user is not None and user.email_verified:
         raise HTTPException(409, "An account with this email already exists. Please log in.")
-    user = User(name=name, email=email, password_hash=hash_password(body.password))
-    db.add(user); db.commit(); db.refresh(user)
-    return {"token": _new_session(db, user), "user": _public(user)}
+    if user is None:
+        db.add(User(name=name, email=email, password_hash=hash_password(body.password)))
+    else:  # signed up before but never verified: nobody has proved they own this email, so start over
+        user.name, user.password_hash = name, hash_password(body.password)
+    db.commit()
+    _send_code(db, email, "verify")
+    return {"verify": True, "email": email, "expires_in": CODE_MINUTES * 60}
+
+
+@router.post("/auth/send-code")
+def send_code(body: SendCodeIn, db: Session = Depends(get_db)):
+    email = body.email.strip().lower()
+    if not EMAIL_RE.match(email):
+        raise HTTPException(422, "Please enter a valid email address.")
+    user = db.scalar(select(User).where(User.email == email))
+    # same answer either way, so this can't be used to find out who has an account
+    if user is not None and (body.purpose == "reset" or not user.email_verified):
+        _send_code(db, email, body.purpose)
+    return {"sent": True, "expires_in": CODE_MINUTES * 60}
+
+
+@router.post("/auth/verify-email")
+def verify_email(body: VerifyIn, db: Session = Depends(get_db)):
+    email = body.email.strip().lower()
+    user = db.scalar(select(User).where(User.email == email))
+    if user is None:
+        raise HTTPException(400, WRONG_CODE)
+    if user.email_verified:
+        return {"verified": True}
+    _check_code(db, email, "verify", body.code)
+    user.email_verified, user.verified_at = True, now()
+    db.commit()
+    return {"verified": True}
+
+
+@router.post("/auth/reset-password")
+def reset_password(body: ResetIn, db: Session = Depends(get_db)):
+    email = body.email.strip().lower()
+    problem = password_problem(body.new_password)
+    if problem:
+        raise HTTPException(422, problem)
+    user = db.scalar(select(User).where(User.email == email))
+    if user is None:
+        raise HTTPException(400, WRONG_CODE)
+    _check_code(db, email, "reset", body.code)
+    user.password_hash = hash_password(body.new_password)
+    if not user.email_verified:  # the code proved they own the email
+        user.email_verified, user.verified_at = True, now()
+    db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))  # log out every device
+    db.commit()
+    _failed.pop(email, None)
+    return {"reset": True}
 
 
 @router.post("/auth/login")
@@ -151,6 +275,15 @@ def login(body: LoginIn, db: Session = Depends(get_db)):
         _failed[email] = recent + [time.time()]
         raise HTTPException(401, "Email or password is incorrect.")
     _failed.pop(email, None)
+    if not user.email_verified:
+        try:
+            _send_code(db, email, "verify")
+            msg = "Please verify your email first. We've sent a new 6-digit code."
+        except HTTPException as e:
+            if e.status_code != 429:
+                raise
+            msg = "Please verify your email first. Use the latest code we emailed you."
+        raise HTTPException(403, msg)
     return {"token": _new_session(db, user), "user": _public(user)}
 
 

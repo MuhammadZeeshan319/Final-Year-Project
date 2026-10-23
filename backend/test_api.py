@@ -267,8 +267,78 @@ def test_llm_ranking_failure_falls_back():
 
 
 # ---------- accounts & database ----------
-def _signup(email="ali@example.com", password="Secret#123", name="Ali Khan"):
+import mailer  # noqa: E402
+
+SENT = {}  # (email, purpose) -> last code "emailed"; no real email in tests
+mailer.send_code = lambda email, code, purpose, minutes: SENT.__setitem__((email, purpose), code)
+
+
+def _register(email, password="Secret#123", name="Ali Khan"):
     return client.post("/auth/signup", json={"name": name, "email": email, "password": password})
+
+
+def _signup(email="ali@example.com", password="Secret#123", name="Ali Khan"):
+    """Full flow: sign up -> verify the emailed code -> log in. Returns the log-in response."""
+    r = _register(email, password, name)
+    if r.status_code != 200:
+        return r
+    assert client.post("/auth/verify-email", json={"email": r.json()["email"],
+                                                   "code": SENT[(r.json()["email"], "verify")]}).status_code == 200
+    return client.post("/auth/login", json={"email": email, "password": password})
+
+
+def test_signup_sends_code_and_blocks_login_until_verified():
+    r = _register("new@example.com")
+    assert r.status_code == 200 and r.json()["verify"] and "token" not in r.json()
+    code = SENT[("new@example.com", "verify")]
+    assert len(code) == 6 and code.isdigit()
+    assert client.post("/auth/login", json={"email": "new@example.com", "password": "Secret#123"}).status_code == 403
+    code = SENT[("new@example.com", "verify")]  # logging in unverified sends a fresh code
+    wrong = "000000" if code != "000000" else "111111"
+    assert client.post("/auth/verify-email", json={"email": "new@example.com", "code": wrong}).status_code == 400
+    assert client.post("/auth/verify-email", json={"email": "new@example.com", "code": code}).json()["verified"]
+    r = client.post("/auth/login", json={"email": "new@example.com", "password": "Secret#123"})
+    assert r.status_code == 200 and r.json()["user"]["email_verified"]
+
+
+def test_codes_are_hashed_single_use_and_limited():
+    import db as DB
+    _register("codes@example.com")
+    first = SENT[("codes@example.com", "verify")]
+    assert client.post("/auth/send-code", json={"email": "codes@example.com"}).status_code == 200
+    second = SENT[("codes@example.com", "verify")]
+    with DB.SessionLocal() as s:
+        assert all(first not in c.code_hash and second not in c.code_hash
+                   for c in s.query(DB.EmailCode).filter_by(email="codes@example.com"))
+    if first != second:  # an older code stops working once a new one is sent
+        assert client.post("/auth/verify-email", json={"email": "codes@example.com", "code": first}).status_code == 400
+    assert client.post("/auth/send-code", json={"email": "codes@example.com"}).status_code == 200
+    assert client.post("/auth/send-code", json={"email": "codes@example.com"}).status_code == 429  # 3 per 15 min
+    # 5 wrong tries lock the code
+    _register("brute@example.com")
+    good = SENT[("brute@example.com", "verify")]
+    bad = [c for c in ("000001", "000002", "000003", "000004", "000005", "000006") if c != good][:5]
+    codes = [client.post("/auth/verify-email", json={"email": "brute@example.com", "code": c}).status_code for c in bad]
+    assert codes == [400, 400, 400, 400, 429]
+    assert client.post("/auth/verify-email", json={"email": "brute@example.com", "code": good}).status_code == 400
+
+
+def test_send_code_does_not_reveal_accounts():
+    r = client.post("/auth/send-code", json={"email": "nobody@example.com", "purpose": "reset"})
+    assert r.status_code == 200 and r.json()["sent"] and ("nobody@example.com", "reset") not in SENT
+
+
+def test_password_reset():
+    tok = _signup(email="reset@example.com").json()["token"]
+    assert client.post("/auth/send-code", json={"email": "reset@example.com", "purpose": "reset"}).status_code == 200
+    code = SENT[("reset@example.com", "reset")]
+    body = {"email": "reset@example.com", "code": code}
+    assert client.post("/auth/reset-password", json={**body, "new_password": "weakpass"}).status_code == 422
+    assert client.post("/auth/reset-password", json={**body, "new_password": "NewSecret#456"}).json()["reset"]
+    assert client.get("/auth/me", headers={"Authorization": f"Bearer {tok}"}).status_code == 401  # logged out
+    assert client.post("/auth/login", json={"email": "reset@example.com", "password": "Secret#123"}).status_code == 401
+    assert client.post("/auth/login", json={"email": "reset@example.com", "password": "NewSecret#456"}).status_code == 200
+    assert client.post("/auth/reset-password", json={**body, "new_password": "Other#7890"}).status_code == 400  # used
 
 
 def test_signup_login_me_logout():
@@ -289,7 +359,12 @@ def test_signup_validation_and_duplicates():
     assert _signup(email="weak2@example.com", password="Password1").status_code == 422  # no symbol
     assert _signup(email="short@example.com", password="A1#a").status_code == 422      # too short
     r = client.post("/auth/signup", json={"email": "noname@example.com", "password": "Secret#123"})  # email only
-    assert r.status_code == 200 and r.json()["user"]["name"] == "noname"
+    assert r.status_code == 200
+    client.post("/auth/verify-email", json={"email": "noname@example.com", "code": SENT[("noname@example.com", "verify")]})
+    r = client.post("/auth/login", json={"email": "noname@example.com", "password": "Secret#123"})
+    assert r.json()["user"]["name"] == "noname"
+    assert _register("pending@example.com").status_code == 200
+    assert _register("pending@example.com").status_code == 200  # unverified: may sign up again
 
 
 def test_wrong_password_and_throttling():

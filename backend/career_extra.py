@@ -1,23 +1,57 @@
 """
-Extra curated data for the career/program stage - typical values, NOT verified official rules.
+Extra curated data for the career/program stage.
 
-  MIN_PCT : usual minimum intermediate marks per program (PMDC/PEC/HEC-style rules; many universities ask
-            more). Shown to students as "usual minimum - check each university".
-  SKILLS  : 4 core skills per career for the skill-gap check, each with a tip for building it and optional
-            evidence from the field questionnaire that pre-ticks it ("from your answers").
-Review both with your supervisor; replace with verified values per university next semester.
+  RULES   : minimum intermediate marks per program WITH ITS SOURCE (sourced 2026-10-23, see
+            reports/verification_log.md). Policy: where a regulator sets the rule (PM&DC, PEC, NCEAC/HEC,
+            PCP, PNMC) its figure is used; where only universities set it, the LOWEST minimum found on an
+            official university page is used, so the tool never wrongly rules a student out - many
+            universities ask more. "verified" stays empty until a team member checks the source.
+  SKILLS  : 4 core skills per career for the skill-gap check (curated guidance, not verified - review
+            with your supervisor), each with a tip and optional questionnaire evidence that pre-ticks it.
 """
 from career_bank import BANK, PROGRAMS
 
-MIN_PCT_DEFAULT = 45
-MIN_PCT = {
-    "mbbs": 60, "bds": 60, "pharmd": 60, "dpt": 60, "bsn": 50, "mlt": 50, "nutrition": 50,
-    "ee": 60, "me": 60, "ce": 60, "che": 60, "mte": 60, "arch": 50,
-    "bscs": 50, "bsse": 50, "bsai": 50, "bsds": 50, "bscyber": 50, "bsit": 50,
-    "llb": 45,
+SRC = {
+    "pmdc": ("regulator", "PM&DC Medical and Dental Undergraduate Education (Admissions, Curriculum and Conduct) "
+             "Policy and Regulations 2025, Reg. 3(1): MDCAT passed, HSSC >= 60%, Biology and Chemistry compulsory",
+             "https://www.pmdc.pk/Documents/Others/Admissions%20Regulations-2025.pdf"),
+    "pec": ("regulator", "PEC Regulations for Engineering Education (amended to SRO 1606(I)/2021), Art. 2: HSSC "
+            "Pre-Engineering >= 60% + entrance test; Physics+Maths+Computer Science allowed only for computer-related, "
+            "electronics, telecom and avionics engineering",
+            "https://www.pec.org.pk/wp-content/uploads/2022/11/REGULATIONS-FOR-ENGG-EDU.pdf"),
+    "nceac": ("regulator", "NCEAC/HEC admission criteria for BS Computing: >= 50% with Mathematics; without "
+              "Mathematics, 6 credits of deficiency Mathematics in the first year",
+              "https://nceac.org.pk/Documents/Alerts/AlertDocuments/Admission%20Criteria.pdf"),
+    "pcp": ("regulator", "Pharmacy Council of Pakistan: Pharm-D requires F.Sc Pre-Medical or equivalent >= 60%",
+            "https://pcpisb.gov.pk/"),
+    "pnmc": ("regulator", "Pakistan Nursing & Midwifery Council: Generic BSN requires F.Sc Pre-Medical >= 50% "
+             "(Physics, Chemistry, Biology)", "https://pnmc.gov.pk/admission-criteria/"),
+    "uet": ("university", "UET Lahore admissions: 60% in intermediate for Engineering and Architecture (university-set)",
+            "https://admission.uet.edu.pk/program/1"),
+    "riphah": ("university", "Riphah International University DPT: minimum 60% in intermediate with pre-medical "
+               "subjects (university-set; others ask 60-70%)", "https://riphah.edu.pk/programs/detail/?p=68"),
+    "uoh": ("university", "University of Haripur eligibility: 45% for MLT and Human Nutrition (university-set; "
+            "other universities ask 50-60%)", "https://www.uoh.edu.pk/admissions/eligibility"),
+    "umt_llb": ("university", "UMT LLB: intermediate >= 45% plus the HEC Law Admission Test (LAT); some universities "
+                "ask 50-55%", "https://slp.umt.edu.pk/programs/llb.aspx"),
+    "typical": ("typical", "Typical university minimum for BS programs (45%). HEC sets no general first-year minimum; "
+                "each university sets its own", None),
 }
+RULES = {  # program -> (minimum %, source key)
+    "mbbs": (60, "pmdc"), "bds": (60, "pmdc"), "pharmd": (60, "pcp"), "bsn": (50, "pnmc"),
+    "dpt": (60, "riphah"), "mlt": (45, "uoh"), "nutrition": (45, "uoh"),
+    "ee": (60, "pec"), "me": (60, "pec"), "ce": (60, "pec"), "che": (60, "pec"), "mte": (60, "pec"),
+    "arch": (60, "uet"),
+    "bscs": (50, "nceac"), "bsse": (50, "nceac"), "bsai": (50, "nceac"), "bsds": (50, "nceac"),
+    "bscyber": (50, "nceac"), "bsit": (50, "nceac"),
+    "llb": (45, "umt_llb"),
+}
+RULES_SOURCED = "2026-10-23"
 for _pid, _p in PROGRAMS.items():
-    _p["min_pct"] = MIN_PCT.get(_pid, MIN_PCT_DEFAULT)
+    _pct, _key = RULES.get(_pid, (45, "typical"))
+    _basis, _text, _url = SRC[_key]
+    _p.update(min_pct=_pct, rule_basis=_basis, rule_source=_text, rule_url=_url,
+              rule_sourced=RULES_SOURCED, rule_verified=None)  # verified: set after a team member checks
 
 
 def S(name, tip, **evidence):

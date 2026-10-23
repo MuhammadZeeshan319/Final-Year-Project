@@ -1,5 +1,5 @@
 field: Business
-source: DRAFT - general description, not yet verified against HEC business curricula or university sources
+source: DRAFT - general description, not yet verified against HEC business curricula or university sources. Entry rules (min marks, groups) are sourced separately: backend/career_extra.py RULES, reports/verification_log.md
 verified:
 
 ## bba

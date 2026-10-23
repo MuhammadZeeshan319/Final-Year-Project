@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import config  # noqa: E402,F401  (loads backend/.env first)
 import questionnaire as Q  # noqa: E402
 import auth  # noqa: E402
 import db as DB  # noqa: E402
@@ -246,5 +247,16 @@ def program_questions():
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 FRONTEND = ROOT / "frontend"
+
+
+class _FreshStatic(StaticFiles):
+    """Browsers must re-check pages/scripts on every load (cheap 304 if unchanged), so updates show at once."""
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        if path.endswith((".html", ".js", ".css")) or path in ("", "."):
+            resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
 if FRONTEND.is_dir():
-    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
+    app.mount("/", _FreshStatic(directory=FRONTEND, html=True), name="frontend")

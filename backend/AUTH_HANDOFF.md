@@ -1,49 +1,38 @@
-# Handoff: accounts - email verification & password reset
+# Accounts: how sign-up, verification and the database work
 
-**Owner:** next team member (backend).
+## Flow
+1. **Sign up** (`signup.html`): email + strong password → account created **unverified** → a **6-digit code** is emailed.
+2. **Verify** (step 2 on the same page): enter the code → account verified → sent to `login.html`.
+3. **Log in**: an unverified account gets `403` and a fresh code, and the log-in page shows the code step.
+4. **Forgot password** (`login.html`): email → code → new password → all devices logged out → log in again.
 
-## What already works
-- **Sign up** with email + strong password - `POST /auth/signup {email, password}` (name optional)
-  - Strong password = 8+ characters, upper case, lower case, number, symbol. Checked in the browser
-    (`frontend/js/auth-forms.js`) **and** on the server (`password_problem()` in `backend/auth.py`).
-- **Log in** - `POST /auth/login {email, password}`; log out - `POST /auth/logout`; `GET /auth/me`.
-- Passwords: salted PBKDF2-SHA256 (200,000 iterations). Sessions: random token, only its SHA-256 stored, 30 days.
-- 5 failed logins per email -> 15-minute lock.
-- Saved progress `GET/PUT /me/state`, result history `GET /me/assessments` (`backend/auth.py`, tables in `backend/db.py`).
-- **No guest mode:** pages with `<body data-auth="required">` (questionnaire, results, fields, skill gap,
-  dashboard) send logged-out visitors to `login.html?next=...` (`frontend/js/content.js`, bottom).
-- Tests: `python -m pytest backend/test_api.py` (account tests at the end).
-
-## Your tasks
-
-### 1. Email verification code (after sign-up)
-Planned flow: sign up with email + password -> we email a **6-digit code** -> student enters it -> account verified.
-
-Suggested endpoints:
-| Endpoint | Request | Responses |
+| Endpoint | Request | Response |
 |---|---|---|
-| `POST /auth/send-code` | `{email, purpose: "verify" \| "reset"}` | `200 {"sent": true, "expires_in": 600}` · `429` too many requests |
-| `POST /auth/verify-email` | `{email, code}` | `200 {"verified": true}` · `400 "That code is wrong or has expired."` · `429` |
+| `POST /auth/signup` | `{email, password, name?}` | `{verify: true, email, expires_in}` · 409 if already verified · 422 weak password |
+| `POST /auth/send-code` | `{email, purpose: "verify" \| "reset"}` | always `{sent: true}` (does not reveal accounts) · 429 |
+| `POST /auth/verify-email` | `{email, code}` | `{verified: true}` · 400 wrong/expired · 429 after 5 wrong tries |
+| `POST /auth/reset-password` | `{email, code, new_password}` | `{reset: true}` |
+| `POST /auth/login` | `{email, password}` | `{token, user}` · 401 wrong · 403 not verified · 429 locked |
 
-Backend changes:
-- `users.email_verified` (bool, default false) + `users.verified_at`.
-- New table `email_codes`: `email`, `purpose`, `code_hash` (never store the plain code), `expires_at` (10 min),
-  `attempts`, `created_at`. Code: `f"{secrets.randbelow(10**6):06d}"`; compare hashes with `hmac.compare_digest`.
-- Limits: 5 attempts per code, ~3 codes per email per 15 minutes.
-- Decide with the team: block log-in until verified, or allow log-in and show a "verify your email" banner.
-- Sending email: Python `smtplib` with SMTP (e.g. a Gmail app password for the demo) or a service
-  (SendGrid / Mailgun / Brevo). Credentials in environment variables only. For local development, an env
-  flag that prints the code in the server console instead of emailing it.
+## Security
+- Codes come from `secrets`, are valid for 10 minutes, and only a SHA-256 hash is stored (`email_codes` table).
+- A new code cancels the older ones. Each code allows 5 tries, and each email can request at most 3 codes per 15 minutes.
+- Signing up again with an email that was never verified replaces the old password. Nobody had proved they owned that email.
+- Passwords are hashed with PBKDF2-SHA256 (200k iterations). Sessions store only the SHA-256 of the token. After 5 failed logins, the account is locked for 15 minutes.
 
-Frontend changes needed (small): after `EP.auth.signup()` in `frontend/js/auth-forms.js`, show a code step
-(a single 6-digit numeric input with `autocomplete="one-time-code"`, plus "resend code") and call `/auth/verify-email`.
+## Configuration: `backend/.env` (copy `.env.example`; git-ignored)
+- `DATABASE_URL`: PostgreSQL. Without it, the app uses SQLite at `backend/data/edupath.db`.
+- `EDUPATH_SMTP_*`: the email account that sends codes. **If left empty, the code is printed in the server console** (for development).
 
-### 2. Forgot password
-`login.html` shows "Forgot password? Reset is coming soon." Suggested: `POST /auth/send-code {purpose: "reset"}`
-then `POST /auth/reset-password {email, code, new_password}` (apply `password_problem()`; delete the user's
-other sessions after a reset).
+## PostgreSQL setup (once per machine)
+1. Install PostgreSQL 16/17 for Windows (EDB installer, postgresql.org/download/windows). Remember the `postgres` password.
+2. Edit the password in `backend/setup_postgres.sql`, then run
+   `& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -U postgres -f backend/setup_postgres.sql`
+3. Copy `backend/.env.example` to `backend/.env` and use the same password in `DATABASE_URL`.
+4. `pip install -r backend/requirements.txt` (installs `psycopg2-binary`).
+5. Start the API. It creates the tables itself.
+6. Optional: copy the old SQLite accounts with `python backend/copy_sqlite_to_postgres.py`.
 
-### 3. Production hardening
-- Serve over HTTPS; consider an HttpOnly, Secure cookie instead of the token in localStorage.
-- Move the in-memory login throttle (`_failed` in `auth.py`) to the database or Redis if running several workers.
-- PostgreSQL: set `DATABASE_URL` (see `backend/db.py`); no code changes needed.
+## Still to do
+- Serve over HTTPS, and consider an HttpOnly cookie instead of keeping the token in localStorage.
+- Move the in-memory login throttle (`_failed` in `auth.py`) to the database if running several workers.

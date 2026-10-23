@@ -223,6 +223,8 @@ def _card(hit, inter_group, rank, reason, reason_source, marks=None):
     return {"id": d["id"], "rank": rank, "name": p["name"], "field": d["field"], "years": p["years"],
             "test": p["test"], "note": p["note"], "accepted": p["accepted"], "conditional": p["conditional"],
             "eligibility": C.eligibility(d["id"], inter_group, marks), "min_pct": p["min_pct"], "for_career": hit["for_career"],
+            "rule": {"basis": p.get("rule_basis"), "source": p.get("rule_source"), "url": p.get("rule_url"),
+                     "verified": p.get("rule_verified")},
             "similarity": round(hit["similarity"], 3), "score": round(hit["score"], 3),
             "reason": reason, "reason_source": reason_source, "pref_notes": hit.get("pref_notes", []),
             "doc": {"summary": d.get("summary"), "studies": d.get("studies"), "careers": d.get("careers"),

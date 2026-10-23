@@ -17,6 +17,7 @@ backend/data/
 # secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
