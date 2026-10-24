@@ -11,7 +11,8 @@ Tables
   email_codes   6-digit sign-up / password-reset codes: only a hash of the code, expiry, attempts
   auth_sessions login sessions: SHA-256 of the session token (the raw token is never stored), expiry
   user_state    the student's saved progress as JSON per key (quiz result, shortlist, marks, skill ratings...)
-  assessments   history of field-questionnaire results (answers + model output) for each user
+  assessments   activity history per user: kind = field | career | programs | skillgap | university,
+                answers = what the student entered, result = what Edu Path recommended
 """
 import os
 from datetime import datetime, timezone

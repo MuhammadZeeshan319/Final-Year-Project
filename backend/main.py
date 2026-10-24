@@ -180,7 +180,7 @@ def list_fields():
 
 
 @app.post("/career/step")
-def career_step(req: CareerStep):
+def career_step(req: CareerStep, user=Depends(auth.optional_user), db=Depends(DB.get_db)):
     """Returns the next adaptive question (LLM-chosen when enabled, else rules) or, when done, the result.
     Ranking and programs are always computed by the deterministic rules engine."""
     if req.field not in BANK:
@@ -211,11 +211,15 @@ def career_step(req: CareerStep):
             "careers": _with_skills(ranked[:3], req.profile),
             "note": "Careers come from your answers to curated questions (rules-based scoring).",
         }
+        if user is not None:
+            auth.save_activity(db, user, "career", {"field": req.field, "answers": req.answers, "inter_group": req.inter_group},
+                               {"field": req.field, "careers": [{k: c[k] for k in ("id", "title", "match")} for c in ranked[:3]]})
+            resp["saved_to_account"] = True
     return resp
 
 
 @app.post("/programs/recommend")
-def programs_recommend(req: CareerStep):
+def programs_recommend(req: CareerStep, user=Depends(auth.optional_user), db=Depends(DB.get_db)):
     """Program recommendation (RAG) for a finished career flow - e.g. re-run with the student's own words."""
     if req.field not in BANK:
         raise HTTPException(422, f"Unknown field {req.field!r}")
@@ -228,11 +232,22 @@ def programs_recommend(req: CareerStep):
     except ValueError as e:
         raise HTTPException(422, str(e))
     ranked = C.score(req.field, req.answers)
-    return {"careers": _with_skills(ranked[:3], req.profile),
-            **rag.recommend(req.field, ranked, req.answers, req.inter_group, req.profile, req.free_text, req.marks,
-                            req.prefs),
-            "note": "Programs are retrieved from our program knowledge base (RAG) and explained by AI when available. "
-                    "Entry requirements are typical, not official - check each university."}
+    rec = rag.recommend(req.field, ranked, req.answers, req.inter_group, req.profile, req.free_text, req.marks, req.prefs)
+    out = {"careers": _with_skills(ranked[:3], req.profile), **rec,
+           "note": "Programs are retrieved from our program knowledge base (RAG) and explained by AI when available. "
+                   "Entry requirements are typical, not official - check each university."}
+    if user is not None:
+        keep = ("id", "name", "eligibility", "reason", "reason_source")
+        auth.save_activity(
+            db, user, "programs",
+            {"field": req.field, "answers": req.answers, "inter_group": req.inter_group, "marks": req.marks,
+             "prefs": req.prefs, "free_text": req.free_text},
+            {"field": req.field, "top_career": ranked[0]["title"] if ranked else None,
+             "programs": [{k: p[k] for k in keep} for p in rec["programs"]],
+             "alternatives": [{"id": p["id"], "name": p["name"]} for p in rec["alternatives"]],
+             "notice": rec["notice"], "retrieval_method": rec["retrieval"]["method"]})
+        out["saved_to_account"] = True
+    return out
 
 
 @app.get("/programs/questions")

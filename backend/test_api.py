@@ -402,6 +402,42 @@ def test_predict_saves_history_only_when_logged_in():
     assert len(hist) == 1 and hist[0]["top_fields"][0]["field"] == "Medical & Health"
 
 
+def test_every_activity_saved_to_history():
+    h = {"Authorization": f"Bearer {_signup(email='acts@example.com').json()['token']}"}
+    client.post("/predict-field", headers=h, json={"answers": DOCTOR})
+    # career: the finished step is saved; asking again with the same answers updates it instead of adding a copy
+    answers = {}
+    for _ in range(8):
+        r = client.post("/career/step", headers=h, json={"field": "CS & IT", "answers": answers}).json()
+        if r["done"]:
+            break
+        answers[r["question"]["id"]] = r["question"]["options"][0]
+    assert r["saved_to_account"]
+    client.post("/career/step", headers=h, json={"field": "CS & IT", "answers": answers})
+    body = {"field": "Medical & Health", "inter_group": "FSc Pre-Medical", "marks": 72,
+            "answers": {"med_part": "Diagnosing and treating patients", "med_length": "I'm ready for it"}}
+    assert client.post("/programs/recommend", headers=h, json=body).json()["saved_to_account"]
+    gap = {"kind": "skillgap", "inputs": {"career_id": "doctor", "ratings": {}},
+           "result": {"career": "Doctor", "career_id": "doctor", "readiness": 0.25, "todo": ["Biology"]}}
+    assert client.post("/me/history", headers=h, json=gap).status_code == 200
+    gap["result"]["readiness"] = 0.5  # re-rating the same career updates its entry
+    client.post("/me/history", headers=h, json=gap)
+
+    rows = client.get("/me/history", headers=h).json()
+    assert [r["kind"] for r in rows] == ["skillgap", "programs", "career", "field"]
+    assert rows[0]["readiness"] == 0.5 and rows[1]["programs"] and rows[1]["top_career"]
+    assert rows[2]["careers"][0]["title"] and rows[3]["top_fields"][0]["field"] == "Medical & Health"
+    assert [r["kind"] for r in client.get("/me/history?kind=programs", headers=h).json()] == ["programs"]
+    full = client.get(f"/me/history/{rows[1]['id']}", headers=h).json()
+    assert full["inputs"]["marks"] == 72 and full["result"]["programs"][0]["eligibility"]
+
+    other = {"Authorization": f"Bearer {_signup(email='nosy@example.com').json()['token']}"}
+    assert client.get(f"/me/history/{rows[1]['id']}", headers=other).status_code == 404   # private
+    assert client.post("/me/history", headers=h, json={**gap, "kind": "career"}).status_code == 422  # API-only kind
+    assert client.post("/me/history", json=gap).status_code == 401
+    assert "saved_to_account" not in client.post("/programs/recommend", json=body).json()  # logged out: not saved
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

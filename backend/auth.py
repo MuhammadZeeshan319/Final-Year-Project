@@ -26,7 +26,11 @@ Endpoints
   GET  /auth/me                                  -> user
   GET  /me/state                                 -> {key: value} saved progress
   PUT  /me/state      {items: {key: value|null}} -> save (null deletes)
-  GET  /me/assessments                           -> field-questionnaire history (newest first)
+  GET  /me/history?kind=                         -> activity history (newest first): field, career, programs,
+                                                    skillgap, university. /me/assessments is the same list.
+  GET  /me/history/{id}                          -> one saved activity in full (inputs + result)
+  POST /me/history    {kind, inputs, result}     -> save an activity computed in the browser (skillgap, university)
+  Field, career and program results are saved by the API itself when the request carries a log-in token.
 """
 import base64
 import hashlib
@@ -197,6 +201,16 @@ class StateIn(BaseModel):
     items: dict[str, object]
 
 
+KINDS = ("field", "career", "programs", "skillgap", "university")
+CLIENT_KINDS = ("skillgap", "university")  # worked out in the browser; the others are saved by the API
+
+
+class ActivityIn(BaseModel):
+    kind: str = Field(..., pattern=f"^({'|'.join(CLIENT_KINDS)})$")
+    inputs: dict = Field(default_factory=dict)
+    result: dict
+
+
 # ---------------- endpoints ----------------
 @router.post("/auth/signup")
 def signup(body: SignupIn, db: Session = Depends(get_db)):
@@ -328,15 +342,68 @@ def put_state(body: StateIn, user: User = Depends(current_user), db: Session = D
     return {"saved": sorted(body.items)}
 
 
+def _summary(a: Assessment):
+    """Short version of a saved activity for lists (the dashboard history)."""
+    r, out = a.result or {}, {"id": a.id, "kind": a.kind, "created_at": aware(a.created_at).isoformat()}
+    if a.kind == "field":
+        out["top_fields"] = [{"field": t["field"], "probability": t["probability"]} for t in r.get("top_fields", [])]
+    elif a.kind == "career":
+        out.update(field=r.get("field"), careers=r.get("careers", []))
+    elif a.kind == "programs":
+        out.update(field=r.get("field"), top_career=r.get("top_career"),
+                   programs=[p["name"] for p in r.get("programs", [])])
+    elif a.kind == "skillgap":
+        out.update(career=r.get("career"), readiness=r.get("readiness"), todo=r.get("todo", []))
+    else:
+        out["result"] = r
+    return out
+
+
+@router.get("/me/history")
 @router.get("/me/assessments")
-def assessments(user: User = Depends(current_user), db: Session = Depends(get_db)):
-    rows = db.scalars(select(Assessment).where(Assessment.user_id == user.id)
-                      .order_by(Assessment.created_at.desc()).limit(20)).all()
-    return [{"id": a.id, "kind": a.kind, "created_at": a.created_at.isoformat(),
-             "top_fields": [{"field": t["field"], "probability": t["probability"]} for t in a.result.get("top_fields", [])]}
-            for a in rows]
+def history(kind: str | None = None, limit: int = 30, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    q = select(Assessment).where(Assessment.user_id == user.id)
+    if kind:
+        q = q.where(Assessment.kind == kind)
+    rows = db.scalars(q.order_by(Assessment.created_at.desc(), Assessment.id.desc()).limit(max(1, min(limit, 100)))).all()
+    return [_summary(a) for a in rows]
+
+
+@router.get("/me/history/{activity_id}")
+def history_item(activity_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    a = db.get(Assessment, activity_id)
+    if a is None or a.user_id != user.id:
+        raise HTTPException(404, "Not found.")
+    return {**_summary(a), "inputs": a.answers, "result": a.result}
+
+
+@router.post("/me/history")
+def add_history(body: ActivityIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    import json
+    if len(json.dumps(body.inputs)) + len(json.dumps(body.result)) > MAX_STATE_BYTES:
+        raise HTTPException(413, "Too large to save.")
+    a = save_activity(db, user, body.kind, body.inputs, body.result,
+                      match_on="career_id" if body.kind == "skillgap" else None)
+    return {"id": a.id, "saved": True}
+
+
+def save_activity(db: Session, user: User, kind: str, inputs: dict, result: dict, match_on: str | None = None):
+    """Add one history row. If the student's latest row of this kind is the same activity (identical inputs,
+    or the same `match_on` value, e.g. the career of a skill-gap plan), update it instead, so page reloads
+    and re-ratings don't fill the history with copies."""
+    last = db.scalar(select(Assessment).where(Assessment.user_id == user.id, Assessment.kind == kind)
+                     .order_by(Assessment.created_at.desc(), Assessment.id.desc()))
+    same = last is not None and ((last.answers or {}).get(match_on) == inputs.get(match_on) if match_on
+                                 else last.answers == inputs)
+    if same:
+        last.answers, last.result, last.created_at = inputs, result, now()
+        row = last
+    else:
+        row = Assessment(user_id=user.id, kind=kind, answers=inputs, result=result)
+        db.add(row)
+    db.commit()
+    return row
 
 
 def save_assessment(db: Session, user: User, answers: dict, result: dict):
-    db.add(Assessment(user_id=user.id, kind="field", answers=answers, result=result))
-    db.commit()
+    save_activity(db, user, "field", answers, result)

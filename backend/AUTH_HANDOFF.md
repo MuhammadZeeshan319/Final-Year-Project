@@ -14,6 +14,19 @@
 | `POST /auth/reset-password` | `{email, code, new_password}` | `{reset: true}` |
 | `POST /auth/login` | `{email, password}` | `{token, user}` · 401 wrong · 403 not verified · 429 locked |
 
+## What is saved for a logged-in student
+| Table | What | When |
+|---|---|---|
+| `assessments` (`kind` = `field`) | questionnaire answers + top fields | `POST /predict-field` |
+| `assessments` (`career`) | career answers + top 3 careers | `POST /career/step` when the career flow finishes |
+| `assessments` (`programs`) | group, marks, preferences, free text + recommended programs with reasons | `POST /programs/recommend` |
+| `assessments` (`skillgap`) | skill ratings + readiness and to-do list, one entry per career | skill-gap page → `POST /me/history` |
+| `assessments` (`university`) | reserved for next semester's university recommendation (`POST /me/history`) | - |
+| `user_state` | latest progress per key (`ep_result`, `ep_shortlist`, `ep_marks`, ...) | the browser syncs it (`PUT /me/state`) |
+
+Read it back with `GET /me/history?kind=...` (list) and `GET /me/history/{id}` (full inputs + result).
+If a request repeats the latest one of its kind (same inputs, for example a page reload), that row is updated instead of adding a copy.
+
 ## Security
 - Codes come from `secrets`, are valid for 10 minutes, and only a SHA-256 hash is stored (`email_codes` table).
 - A new code cancels the older ones. Each code allows 5 tries, and each email can request at most 3 codes per 15 minutes.
