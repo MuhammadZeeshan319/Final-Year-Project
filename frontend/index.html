@@ -1,13 +1,276 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Edu Path AI</title>
+  <meta name="description" content="Find the right academic field, explore degree programs and discover universities that match your interests, goals and potential.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Icon sprite (Lucide-style line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 8l-2 2 2 2M14 8l2 2-2 2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-3M11 16v-6M15 16v-4M19 16V8"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Edu Path AI home">
+      <img class="brand-icon" src="images/logo-mark.svg" alt="">
+      <span>Edu Path <b>AI</b></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-cta-mobile"><a class="btn btn-primary" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <a class="btn btn-primary nav-cta" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">AI-Powered Academic Guidance</span>
+    <h1>Discover What You’re<br><span class="accent">Meant to Study.</span></h1>
+    <p class="lead">Find the right academic field, explore suitable degree programs, and discover universities that match your interests, goals, and potential — powered by AI.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-outline btn-lg" href="fields.html">Explore Fields</a>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Example of an Edu Path result">
+    <!-- Left column -->
+    <div class="col col-left">
+      <article class="card">
+        <header class="card-head">
+          <svg class="ic ic-blue"><use href="#i-sparkle"/></svg>
+          <h2>Recommended Academic Fields</h2>
+          <span class="tag">Example</span>
+        </header>
+        <a class="field-row" href="fields.html#cs">
+          <span class="field-icon"><svg><use href="#i-code"/></svg></span>
+          <span class="field-body">
+            <strong>Computer Science &amp; IT</strong>
+            <small>Build the future with technology</small>
+            <span class="bar"><span class="bar-fill" data-value="58"></span></span>
+          </span>
+          <span class="field-meta"><svg class="chev"><use href="#i-chevron"/></svg><em>58% fit</em></span>
+        </a>
+        <a class="field-row" href="fields.html#business">
+          <span class="field-icon"><svg><use href="#i-bars"/></svg></span>
+          <span class="field-body">
+            <strong>Business</strong>
+            <small>Lead. Innovate. Make an impact.</small>
+            <span class="bar"><span class="bar-fill" data-value="16"></span></span>
+          </span>
+          <span class="field-meta"><svg class="chev"><use href="#i-chevron"/></svg><em>16% fit</em></span>
+        </a>
+        <a class="field-row" href="fields.html#engineering">
+          <span class="field-icon"><svg><use href="#i-gear"/></svg></span>
+          <span class="field-body">
+            <strong>Engineering &amp; Technology</strong>
+            <small>Solve problems. Build solutions.</small>
+            <span class="bar"><span class="bar-fill" data-value="12"></span></span>
+          </span>
+          <span class="field-meta"><svg class="chev"><use href="#i-chevron"/></svg><em>12% fit</em></span>
+        </a>
+      </article>
+
+      <article class="card uni-card">
+        <header class="card-head">
+          <svg class="ic ic-blue"><use href="#i-bank"/></svg>
+          <h2>University Preview</h2>
+          <span class="tag tag-soon">Coming soon</span>
+        </header>
+        <div class="uni">
+          <div class="uni-img" aria-hidden="true">
+            <img src="images/university.jpg" alt="" onerror="this.remove()">
+            <svg><use href="#i-bank"/></svg>
+          </div>
+          <div class="uni-body">
+            <strong>Matched University</strong>
+            <small>BS Computer Science</small>
+            <span class="uni-loc"><svg><use href="#i-pin"/></svg>Islamabad, Pakistan</span>
+            <span class="uni-note">Ranked by your budget, city &amp; eligibility</span>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-sm" href="universities.html">View Programs <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+
+    <!-- Centre: students + orbiting field icons -->
+    <div class="col col-center">
+      <svg class="orbit-line" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M20 340 C 60 120, 220 30, 300 30 S 540 120, 580 340"/>
+      </svg>
+      <span class="bubble b1"><svg><use href="#i-code"/></svg></span>
+      <span class="bubble b2"><svg><use href="#i-gear"/></svg></span>
+      <span class="bubble b3 green"><svg><use href="#i-plus"/></svg></span>
+      <span class="bubble b4 violet"><svg><use href="#i-trend"/></svg></span>
+      <span class="bubble b5 orange"><svg><use href="#i-palette"/></svg></span>
+      <div class="hero-figure">
+        <img id="hero-img" src="images/hero-students.png" alt="Three students holding books and laptops">
+        <div class="hero-fallback" aria-hidden="true"><svg><use href="#i-cap"/></svg></div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="col col-right">
+      <article class="card">
+        <header class="card-head">
+          <svg class="ic ic-blue"><use href="#i-user"/></svg>
+          <h2>Your Profile Summary</h2>
+        </header>
+        <div class="profile-row">
+          <span class="field-icon soft"><svg><use href="#i-bulb"/></svg></span>
+          <span class="field-body"><strong>Interests</strong><small>Technology, problem solving, maths</small></span>
+          <svg class="chev"><use href="#i-chevron"/></svg>
+        </div>
+        <div class="profile-row">
+          <span class="field-icon soft"><svg><use href="#i-book"/></svg></span>
+          <span class="field-body"><strong>Academic Background</strong><small>ICS · favourite subject: Computer Science</small></span>
+          <svg class="chev"><use href="#i-chevron"/></svg>
+        </div>
+        <div class="profile-row">
+          <span class="field-icon soft"><svg><use href="#i-target"/></svg></span>
+          <span class="field-body"><strong>Career Goals</strong><small>Not decided yet — exploring technology</small></span>
+          <svg class="chev"><use href="#i-chevron"/></svg>
+        </div>
+      </article>
+
+      <article class="card insights">
+        <header class="card-head">
+          <svg class="ic ic-blue"><use href="#i-trend"/></svg>
+          <h2>Academic Insights</h2>
+        </header>
+        <div class="insight-grid">
+          <div class="insight-box">
+            <h3>What shaped this result</h3>
+            <div class="mini"><span>Favourite subject</span><em>Strong</em></div>
+            <span class="bar"><span class="bar-fill" data-value="90"></span></span>
+            <div class="mini"><span>Intermediate group</span><em>Strong</em></div>
+            <span class="bar"><span class="bar-fill" data-value="72"></span></span>
+            <div class="mini"><span>Maths interest</span><em>Medium</em></div>
+            <span class="bar"><span class="bar-fill" data-value="48"></span></span>
+            <div class="mini"><span>Career goal</span><em>Not set</em></div>
+            <span class="bar"><span class="bar-fill" data-value="10"></span></span>
+          </div>
+          <div class="insight-box">
+            <h3>Top Recommendations</h3>
+            <ol class="ranks">
+              <li><span>1</span>CS &amp; IT</li>
+              <li><span>2</span>Business</li>
+              <li><span>3</span>Engineering</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- What you can do -->
+  <section class="section">
+    <div class="card can-do">
+      <div class="can-do-intro">
+        <h2>What You Can Do</h2>
+        <p>Everything you need for a smarter academic journey.</p>
+      </div>
+      <a class="can-item" href="questionnaire.html">
+        <span class="pastel blue">🎯</span><strong>Find Your Best Field</strong><small>Match your interests, skills and goals.</small>
+      </a>
+      <a class="can-item" href="fields.html">
+        <span class="pastel green">📚</span><strong>Explore Programs</strong><small>See the degrees and skills in each field.</small>
+      </a>
+      <a class="can-item" href="how-it-works.html">
+        <span class="pastel pink">🧠</span><strong>Understand Why</strong><small>See which answers shaped your result.</small>
+      </a>
+      <a class="can-item soon" href="universities.html">
+        <span class="pastel violet">🏛️</span><strong>Explore Universities</strong><small>Options that fit your profile.</small>
+        <em class="tag tag-soon">Next semester</em>
+      </a>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Just a few simple steps to get personalised guidance.</p>
+    <ol class="how">
+      <li class="card"><span class="pastel blue">👤</span><div><b>1</b><strong>Answer 12 Questions</strong><small>Tell us about your subjects, interests, skills and goals. About 2 minutes, no typing.</small></div></li>
+      <li class="card"><span class="pastel violet">🧠</span><div><b>2</b><strong>Get Your Recommendations</strong><small>Our AI ranks 7 academic fields for you and shows why each one fits.</small></div></li>
+      <li class="card"><span class="pastel green">🧭</span><div><b>3</b><strong>Explore Programs</strong><small>See the degree programs and skills for your top fields.</small></div></li>
+      <li class="card soon"><span class="pastel orange">🚀</span><div><b>4</b><strong>Find Universities</strong><small>Filter and rank universities by budget, city and eligibility.</small><em class="tag tag-soon">Next semester</em></div></li>
+    </ol>
+    <div class="section-cta"><a class="btn btn-primary btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Start Your Journey <svg><use href="#i-arrow"/></svg></a></div>
+  </section>
+</main>
+
+<footer class="footer-big">
+  <div class="fb-inner">
+    <div class="fb-brand">
+      <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+      <p>Helping students in Pakistan who have finished intermediate choose the right field, career and degree program - with reasons you can see.</p>
+      <a class="btn btn-primary btn-sm" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <nav class="fb-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <a href="questionnaire.html">Field questionnaire</a>
+      <a href="fields.html">Explore fields &amp; careers</a>
+      <a href="skill-gap.html">Skill gap analysis</a>
+      <a href="universities.html">Universities <em>Next semester</em></a>
+    </nav>
+    <nav class="fb-col" aria-label="Project">
+      <h3>Project</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
+      <a href="about.html">About the team</a>
+    </nav>
+    <nav class="fb-col" aria-label="Account">
+      <h3>Account</h3>
+      <a href="signup.html">Create free account</a>
+      <a href="login.html">Log in</a>
+      <a href="dashboard.html">My dashboard</a>
+    </nav>
+  </div>
+  <div class="fb-bottom">
+    <span>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
+    <span>Decision support, not a guarantee - always check each university's official requirements.</span>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
 </html>
