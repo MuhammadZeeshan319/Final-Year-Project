@@ -1,5 +1,5 @@
 -- Edu Path: create the PostgreSQL database and its login role.  Run ONCE as the postgres superuser:
---   psql -U postgres -f backend/setup_postgres.sql
+--   psql -U postgres -f database/setup_postgres.sql
 -- Change the password below first, and put the same one in backend/.env (DATABASE_URL).
 -- Tables are NOT created here: the backend creates them on startup (db.init_db()).
 

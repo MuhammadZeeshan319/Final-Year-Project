@@ -34,3 +34,11 @@ env/
 *.log
 .DS_Store
 Thumbs.db
+
+# Neon tooling (local project link, agent skills) - not part of the app
+.neon
+.agents/
+neon.ts
+package.json
+package-lock.json
+node_modules/

@@ -1,15 +1,14 @@
 """
 One-off: copy accounts and saved progress from the old SQLite file (backend/data/edupath.db) into PostgreSQL.
 The SQLite file is only read, never changed. Run after setup_postgres.sql, with DATABASE_URL in backend/.env:
-    python backend/copy_sqlite_to_postgres.py
+    python -m database.copy_sqlite_to_postgres
 Refuses to run if the PostgreSQL tables already hold users (so it can't create duplicates).
 """
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import config  # noqa: E402,F401
-import db as DB  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import database as DB  # noqa: E402
 from sqlalchemy import create_engine, func, inspect, select, text  # noqa: E402
 
 SQLITE = DB.DATA_DIR / "edupath.db"
