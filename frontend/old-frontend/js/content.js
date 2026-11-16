@@ -1,0 +1,286 @@
+// Edu Path AI - display content shared by questionnaire.html and results.html.
+// Keys are the EXACT option labels returned by the backend (GET /questions, src/questionnaire.py).
+// If the backend changes a label, the page still works (falls back to the raw label) - but update it here.
+
+window.EP = window.EP || {};
+
+// Backend address. When FastAPI serves the site (uvicorn backend.main:app -> http://127.0.0.1:8000)
+// the API is on the same origin, so relative URLs are used. Opened any other way (file://, Live Server),
+// it falls back to the local backend. Override with localStorage "ep_api" (e.g. a deployed server).
+EP.API = (() => {
+  let custom = null;
+  try { custom = localStorage.getItem("ep_api"); } catch { /* storage unavailable */ }
+  if (custom) return custom;
+  if (location.protocol.startsWith("http") && location.port === "8000") return location.origin;
+  return "http://127.0.0.1:8000";
+})();
+
+// ---------- storage: browser + (when logged in) the student's account in the database ----------
+// Progress keys that are saved to the account (must match backend auth.STATE_KEY_RE).
+EP.SYNC_RE = /^ep_(result|quiz|shortlist|career|career_.{1,40}|skill_levels|skillgap|marks|progprefs)$/;
+const _pending = {};
+let _flushTimer = null;
+function _flush(keepalive = false) {
+  clearTimeout(_flushTimer);
+  const items = { ..._pending };
+  Object.keys(_pending).forEach((k) => delete _pending[k]);
+  if (!Object.keys(items).length || !EP.auth?.token()) return;
+  fetch(`${EP.API}/me/state`, { method: "PUT", keepalive, headers: EP.auth.headers({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ items }) }).catch(() => Object.assign(_pending, items)); // retry on next change
+}
+window.addEventListener("pagehide", () => _flush(true));
+
+EP.store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ }
+    if (EP.SYNC_RE.test(k) && EP.auth?.token()) { _pending[k] = v; clearTimeout(_flushTimer); _flushTimer = setTimeout(_flush, 400); }
+  },
+  del(k) {
+    try { localStorage.removeItem(k); } catch { /* ignore */ }
+    if (EP.SYNC_RE.test(k) && EP.auth?.token()) { _pending[k] = null; clearTimeout(_flushTimer); _flushTimer = setTimeout(_flush, 400); }
+  },
+};
+
+// ---------- accounts ----------
+EP.auth = {
+  token() { return EP.store.get("ep_token"); },
+  user() { return this.token() ? EP.store.get("ep_user") : null; },
+  headers(extra = {}) { const t = this.token(); return t ? { ...extra, Authorization: `Bearer ${t}` } : extra; },
+  displayName(u = this.user()) { return u ? (u.name || u.email.split("@")[0]) : ""; },
+  async _call(path, body) {
+    let r;
+    try {
+      r = await fetch(`${EP.API}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    } catch {
+      throw Object.assign(new Error("Can't reach the Edu Path server. Is it running?"), { code: "offline" });
+    }
+    if (r.status === 404 || r.status === 405) {
+      throw Object.assign(new Error("Sign-in is not available right now. Please try again later."), { code: "not_ready" });
+    }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again."), { code: r.status });
+    return data;
+  },
+  async _start({ token, user }) {
+    EP.store.set("ep_token", token); EP.store.set("ep_user", user);
+    await this.pull();
+  },
+  // Email + password. (Email verification codes: to be added - backend/AUTH_HANDOFF.md)
+  async signup(email, password) { await this._start(await this._call("/auth/signup", { email, password })); },
+  async login(email, password) { await this._start(await this._call("/auth/login", { email, password })); },
+  // merge: values saved in the account win; progress made as a guest (only in this browser) is uploaded
+  async pull() {
+    const r = await fetch(`${EP.API}/me/state`, { headers: this.headers() });
+    if (r.status === 401) { this._clear(); return; }
+    const server = await r.json();
+    const upload = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (EP.SYNC_RE.test(k) && !(k in server)) upload[k] = EP.store.get(k);
+    }
+    Object.entries(server).forEach(([k, v]) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } });
+    if (Object.keys(upload).length) {
+      await fetch(`${EP.API}/me/state`, { method: "PUT", headers: this.headers({ "Content-Type": "application/json" }),
+        body: JSON.stringify({ items: upload }) });
+    }
+  },
+  _clear() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    keys.filter((k) => EP.SYNC_RE.test(k) || ["ep_token", "ep_user", "ep_name"].includes(k))
+      .forEach((k) => { try { localStorage.removeItem(k); } catch { /* ignore */ } });
+  },
+  async logout() {
+    _flush();
+    try { await fetch(`${EP.API}/auth/logout`, { method: "POST", headers: this.headers() }); } catch { /* offline */ }
+    this._clear(); // nothing personal is left behind on a shared computer
+  },
+  // only allow redirects to pages of this site
+  safeNext(next, fallback = "dashboard.html") {
+    return next && /^[a-z0-9-]+\.html([?#][^\s]*)?$/i.test(next) ? next : fallback;
+  },
+};
+
+// backend "group" -> stepper section, in display order
+EP.SECTIONS = [
+  { id: "grades", label: "Background", icon: "🎓" },
+  { id: "interests", label: "Interests", icon: "❤️" },
+  { id: "skills", label: "Skills", icon: "⭐" },
+  { id: "goals", label: "Goals", icon: "🎯" },
+];
+
+// question order shown to the student (does not affect the model)
+EP.ORDER = ["inter_group", "fav_subject", "least_subject", "science_person", "math_person",
+  "science_useful", "math_useful", "math_confident", "career", "career_certain", "career_thought", "education_plan"];
+
+const AGREE = {
+  "Strongly agree": { icon: "😍" }, "Agree": { icon: "🙂" },
+  "Disagree": { icon: "😕" }, "Strongly disagree": { icon: "😣" },
+};
+const SUBJECTS = {
+  "Biology": { icon: "🌿" }, "Chemistry": { icon: "🧪" }, "Physics": { icon: "⚛️" },
+  "Mathematics": { icon: "📐" }, "Computer Science": { icon: "💻" }, "English": { icon: "📖" },
+  "Urdu": { icon: "✒️" }, "Islamiat": { icon: "🕌" }, "Pakistan Studies / History": { icon: "🇵🇰", label: "Pakistan Studies" },
+  "Economics / Civics": { icon: "📈", label: "Economics" },
+  "Accounting / Commerce / Business": { icon: "🧮", label: "Accounting / Commerce" },
+  "Art / Fine Arts": { icon: "🎨", label: "Art" }, "Physical Education": { icon: "🏃" }, "Other": { icon: "•••" },
+};
+const agreeChip = (yes, no) => (a) => (/disagree/i.test(a) ? no : yes);
+
+EP.Q = {
+  inter_group: {
+    title: "Which intermediate group did you study?", icon: "🎓", short: "Intermediate group",
+    hint: "Why we ask: your intermediate subjects shape which fields fit you best. A-Level? Pick the closest group.",
+    options: {
+      "FSc Pre-Medical": { icon: "🩺", label: "FSc Pre-Medical", chip: "Pre-Medical" },
+      "FSc Pre-Engineering": { icon: "⚙️", label: "FSc Pre-Engineering", chip: "Pre-Engineering" },
+      "ICS (Computer Science)": { icon: "💻", label: "ICS (Computer Science)", chip: "ICS" },
+      "I.Com (Commerce)": { icon: "💼", label: "I.Com (Commerce)", chip: "I.Com" },
+      "FA / Humanities / Arts": { icon: "🎨", label: "FA / Humanities / Arts", chip: "FA / Humanities" },
+    },
+  },
+  fav_subject: {
+    title: "What is your favourite subject?", icon: "❤️", short: "Favourite subject",
+    hint: "Why we ask: subjects you enjoy are a strong sign of the right field.",
+    options: SUBJECTS, chip: (a, o) => `Loves ${o.label || a}`,
+  },
+  least_subject: {
+    title: "And your least favourite subject?", icon: "🙅", short: "Least favourite subject",
+    hint: "Why we ask: what you dislike rules fields out just as clearly as what you like.",
+    options: SUBJECTS, chip: (a, o) => `Not into ${o.label || a}`,
+  },
+  science_person: {
+    title: "I see myself as a science person.", icon: "🔬", short: "Science person",
+    hint: "Why we ask: how you see yourself predicts science fields better than marks alone.",
+    options: AGREE, chip: agreeChip("Science person", "Not a science person"),
+  },
+  math_person: {
+    title: "I see myself as a maths person.", icon: "🧠", short: "Maths person",
+    hint: "Why we ask: maths identity separates engineering & IT from other fields.",
+    options: AGREE, chip: agreeChip("Maths person", "Not a maths person"),
+  },
+  science_useful: {
+    title: "Science will be useful for my future career.", icon: "🧪", short: "Science useful for career",
+    hint: "Why we ask: whether you see science in your future points toward health and science fields.",
+    options: AGREE, chip: agreeChip("Sees science as useful", "Science not needed"),
+  },
+  math_useful: {
+    title: "Maths will be useful for my future career.", icon: "📊", short: "Maths useful for career",
+    hint: "Why we ask: students who expect to use maths often choose engineering, IT or business.",
+    options: AGREE, chip: agreeChip("Sees maths as useful", "Maths not needed"),
+  },
+  math_confident: {
+    title: "I am confident I can do an excellent job on maths tests.", icon: "⭐", short: "Maths confidence",
+    hint: "Why we ask: confidence in maths is one of your skills that shapes your options.",
+    options: AGREE, chip: agreeChip("Confident in maths", "Less confident in maths"),
+  },
+  career: {
+    title: "Which job would you most like to have at age 30?", icon: "🎯", short: "Career goal",
+    hint: "Why we ask: your career goal is the strongest signal for finding your field.",
+    options: {
+      "Doctor, dentist, pharmacist, nurse or other health professional": { icon: "🩺", label: "Doctor / Health", chip: "Wants: Doctor / Health" },
+      "Engineer": { icon: "⚙️", label: "Engineer" },
+      "Architect": { icon: "📐", label: "Architect" },
+      "Software developer, IT or data scientist": { icon: "💻", label: "Software & Data" },
+      "Scientist (biology, chemistry, physics, environment)": { icon: "🔬", label: "Scientist" },
+      "Psychologist, economist or social scientist": { icon: "🧠", label: "Psychologist / Economist" },
+      "Accountant, banker or finance professional": { icon: "💰", label: "Accountant / Banker" },
+      "Manager or business owner": { icon: "💼", label: "Manager / Business Owner" },
+      "Lawyer or judge": { icon: "⚖️", label: "Lawyer" },
+      "Teacher or lecturer": { icon: "📚", label: "Teacher" },
+      "Artist, designer, media, journalist or sports": { icon: "🎨", label: "Artist / Designer / Media" },
+      "Social worker or counsellor": { icon: "🤝", label: "Social Worker" },
+      "Army, police or security services": { icon: "🛡️", label: "Army / Police" },
+      "I don't know yet": { icon: "🤔", label: "I don't know yet", sub: "That's okay — we'll help you explore", chip: "Still exploring careers" },
+    },
+    chip: (a, o) => o.chip || `Wants: ${o.label || a}`,
+  },
+  career_certain: {
+    title: "How sure are you about that job?", icon: "🤞", short: "Career certainty",
+    hint: "Why we ask: a firm goal makes the match more reliable.",
+    options: { "Very sure": { icon: "💯" }, "Fairly sure": { icon: "👍" }, "Not sure": { icon: "🤷" } },
+    chip: (a) => a,
+  },
+  career_thought: {
+    title: "How much have you thought about which job you want at age 30?", icon: "💭", short: "Thought about career",
+    hint: "Why we ask: it tells us how settled your career plans are.",
+    options: { "Not at all": { icon: "😶" }, "A little": { icon: "🙂" }, "Somewhat": { icon: "🤔" }, "A lot": { icon: "🧭" } },
+    chip: (a) => `Thought about it: ${a.toLowerCase()}`,
+  },
+  education_plan: {
+    title: "What is the highest level of education you plan to complete?", icon: "🏛️", short: "Education plan",
+    hint: "Why we ask: how far you plan to study separates professional and research fields.",
+    options: {
+      "Intermediate only": { icon: "📄" },
+      "Diploma or certificate (e.g. DAE)": { icon: "📜", label: "Diploma / certificate (e.g. DAE)" },
+      "Bachelor's degree (BS, BBA, BE, BSc)": { icon: "🎓", label: "Bachelor's (BS, BBA, BE, BSc)", chip: "Plans: Bachelor's" },
+      "Master's degree (MS, MBA, MPhil)": { icon: "📘", label: "Master's (MS, MBA, MPhil)", chip: "Plans: Master's" },
+      "Professional degree (MBBS, BDS, Pharm-D, LLB) or PhD": { icon: "🏅", label: "MBBS, BDS, Pharm-D, LLB or PhD", chip: "Plans: professional degree / PhD" },
+      "I don't know": { icon: "🤔", label: "I don't know yet" },
+    },
+    chip: (a, o) => o.chip || `Plans: ${o.label || a}`,
+  },
+};
+
+// helpers
+EP.opt = (qid, answer) => (EP.Q[qid]?.options?.[answer]) || {};
+EP.optLabel = (qid, answer) => EP.opt(qid, answer).label || answer;
+EP.chip = (qid, answer) => {
+  const q = EP.Q[qid] || {}, o = EP.opt(qid, answer);
+  if (o.chip) return o.chip;
+  return q.chip ? q.chip(answer, o) : (o.label || answer);
+};
+
+// backend field names -> display
+EP.FIELDS = {
+  "Medical & Health": { name: "Medical & Health", icon: "🩺", tone: "blue",
+    desc: "A career focused on helping people, improving health and making a real difference in lives." },
+  "Engineering & Tech": { name: "Engineering & Technology", icon: "⚙️", tone: "blue",
+    desc: "Designing, building and improving the machines, structures and systems around us." },
+  "CS & IT": { name: "Computer Science & IT", icon: "💻", tone: "blue",
+    desc: "Software, data, AI and networks — building the technology the world runs on." },
+  "Business": { name: "Business", icon: "📊", tone: "blue",
+    desc: "Managing, financing and growing organisations — from startups to banks." },
+  "Natural Sciences": { name: "Natural Sciences", icon: "🧪", tone: "green",
+    desc: "Exploring the natural world, from biology and chemistry to physics and the environment." },
+  "Social Sci/Law/Psych": { name: "Social Sciences, Law & Psychology", icon: "🧠", tone: "violet",
+    desc: "Understanding people, society and justice — and how to build a fairer world." },
+  "Education/Humanities/Arts": { name: "Education, Humanities & Arts", icon: "🎨", tone: "orange",
+    desc: "Teaching, languages, media, design and the arts — ideas and creativity." },
+};
+EP.field = (f) => EP.FIELDS[f] || { name: f, icon: "🎓", desc: "" };
+
+// Typical Pakistani degree programs and core skills per field (general guidance, not personalised;
+// personalised program matching comes with the adaptive-questions step).
+EP.FIELD_EXTRA = {
+  "Medical & Health": {
+    programs: ["MBBS", "BDS", "Pharm-D", "Doctor of Physical Therapy (DPT)", "BS Nursing", "BS Medical Lab Technology"],
+    skills: ["Biology & chemistry", "Empathy & communication", "Attention to detail", "Long-term study habits"] },
+  "Engineering & Tech": {
+    programs: ["BE Electrical Engineering", "BE Mechanical Engineering", "BE Civil Engineering", "BE Chemical Engineering", "BE Mechatronics"],
+    skills: ["Maths (calculus)", "Physics", "Problem solving", "Technical drawing / CAD"] },
+  "CS & IT": {
+    programs: ["BS Computer Science", "BS Software Engineering", "BS Artificial Intelligence", "BS Data Science", "BS Cyber Security", "BS Information Technology"],
+    skills: ["Programming (start with Python)", "Maths & logic", "Problem solving", "Technical English"] },
+  "Business": {
+    programs: ["BBA", "BS Accounting & Finance", "BS Business Analytics", "BS Banking & Finance", "BS Marketing"],
+    skills: ["Communication", "Numeracy & Excel", "Leadership", "Presentation"] },
+  "Natural Sciences": {
+    programs: ["BS Biotechnology", "BS Chemistry", "BS Physics", "BS Mathematics", "BS Environmental Science", "BS Zoology / Botany"],
+    skills: ["Lab work", "Maths & statistics", "Research curiosity", "Scientific writing"] },
+  "Social Sci/Law/Psych": {
+    programs: ["LLB (5 years)", "BS Psychology", "BS Economics", "BS International Relations", "BS Sociology", "BS Political Science"],
+    skills: ["Reading & writing", "Critical thinking", "Public speaking", "Research"] },
+  "Education/Humanities/Arts": {
+    programs: ["BS English", "BS Mass Communication", "BFA Fine Arts", "BS Education", "BS Urdu", "BS Media & Film Studies"],
+    skills: ["Writing", "Creativity", "Communication", "Design tools"] },
+};
+EP.extra = (f) => EP.FIELD_EXTRA[f] || { programs: [], skills: [] };
+
+// ---------- pages that need an account ----------
+// <body data-auth="required">: logged-out visitors go to log in, then come back here.
+if (document.body?.dataset.auth === "required" && !EP.auth.user()) {
+  const here = (location.pathname.split("/").pop() || "index.html") + location.search + location.hash;
+  location.replace(`login.html?next=${encodeURIComponent(here)}`);
+}

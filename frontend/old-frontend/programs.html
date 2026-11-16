@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Program Recommendation · Edu Path AI</title>
+  <meta name="description" content="Degree programs matched to your career, profile and eligibility.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/fields.css">
+  <link rel="stylesheet" href="css/programs.css">
+</head>
+<body class="quiz-page" data-auth="required">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="avatar avatar-initials" href="dashboard.html" aria-label="My dashboard" data-initials><svg><use href="#i-user"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main class="dash">
+  <aside class="card dash-side" id="side" aria-label="Features"></aside>
+
+  <div class="dash-center prog-main">
+    <section class="card prog-head" id="prog-head"></section>
+
+    <!-- no career yet -->
+    <section class="card empty-card" id="view-none" hidden>
+      <h2>Find your career first</h2>
+      <p class="muted">Program recommendations are built around the career you're aiming for. Answer a few career questions first.</p>
+      <a class="btn btn-primary" id="none-link" href="fields.html">Find my career <svg><use href="#i-arrow"/></svg></a>
+    </section>
+
+    <!-- profile questions, one at a time -->
+    <section class="card pq" id="view-q" hidden>
+      <div class="pq-top"><span id="pq-step" class="muted small"></span><div class="progress"><span class="progress-fill" id="pq-bar"></span></div></div>
+      <h2 id="pq-title"></h2>
+      <p class="muted" id="pq-hint"></p>
+      <div id="pq-body"></div>
+      <footer class="q-foot"><button class="btn btn-outline btn-back" id="pq-back"><svg><use href="#i-back"/></svg> Back</button>
+        <button class="link-btn" id="pq-skip" hidden>Skip</button></footer>
+    </section>
+
+    <!-- profile summary -->
+    <section class="card" id="view-summary" hidden>
+      <header class="sec-head"><span class="q-icon small"><svg><use href="#i-user"/></svg></span>
+        <div><h2>Your program profile</h2><p class="muted">We'll use this to search our program knowledge base and check eligibility.</p></div>
+        <button class="sec-link link-btn" id="btn-edit"><svg><use href="#i-edit"/></svg> Edit answers</button></header>
+      <div class="profile-chips" id="profile-chips"></div>
+      <button class="btn btn-primary btn-lg" id="btn-run">See my programs <svg><use href="#i-arrow"/></svg></button>
+    </section>
+
+    <!-- searching -->
+    <section class="card loading" id="view-loading" hidden>
+      <div class="ring-spin" aria-hidden="true"><span>🔎</span></div>
+      <h1>Finding your programs…</h1>
+      <ol class="steps" id="load-steps">
+        <li>Searching the program knowledge base</li>
+        <li>Checking eligibility for your group and marks</li>
+        <li>Explaining why each program fits you</li>
+      </ol>
+    </section>
+
+    <!-- results -->
+    <section id="view-results" hidden></section>
+
+    <section class="card error-card" id="view-error" hidden>
+      <h1>We couldn't reach the Edu Path server</h1>
+      <p class="muted" id="err-msg"></p>
+      <pre>python -m uvicorn backend.main:app --reload</pre>
+    </section>
+  </div>
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/programs.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* ===== Edu Path AI - Program Recommendation ===== */
+.dash.dash > .prog-main { grid-column: 2 / 4; }
+.prog-head { display: flex; gap: 20px; align-items: center; }
+.prog-head h1 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.02em; margin: 10px 0 6px; }
+.prog-head p { margin: 0; }
+.prog-head .field-art { flex: none; }
+
+.pq { padding: 30px; }
+.pq-top { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.pq-top .progress { flex: 1; }
+.pq h2 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.02em; }
+.pq > .muted { margin: 8px 0 20px; }
+.pq-inline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.pct-box.big input { width: 140px; font-size: 24px; padding: 12px 0; }
+.pct-box.big b { font-size: 20px; }
+.pq-text { flex: 1; min-width: 240px; font: 16px var(--font); padding: 14px 16px; border: 1.5px solid #c9d8fb; border-radius: 12px; outline: none; color: var(--navy); }
+.pq-text:focus { border-color: var(--blue); }
+.pq .err { margin-top: 12px; }
+
+.profile-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 20px; }
+.pchip { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: #fbfcff; }
+.pchip small { display: block; color: var(--muted); font-size: 12px; }
+.pchip b { color: var(--navy); font-size: 14.5px; }
+#btn-edit { display: inline-flex; align-items: center; gap: 6px; }
+#btn-edit svg { width: 16px; height: 16px; }
+
+.pref-note { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 6px; color: #a35f0c; font-size: 13px; }
+.pref-note svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+.rag-box { background: #f6f9ff; }
+.rag-box h3 { display: flex; gap: 8px; align-items: center; font-size: 16px; }
+.rag-box h3 svg { width: 18px; height: 18px; color: var(--blue); }
+.rag-box ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--navy); line-height: 1.5; }
+#view-results { display: grid; gap: 18px; }
+#view-results[hidden] { display: none; }
+@media (max-width: 1280px) { .dash.dash > .prog-main { grid-column: 2; } }
+@media (max-width: 960px) { .dash.dash > .prog-main { grid-column: auto; } }

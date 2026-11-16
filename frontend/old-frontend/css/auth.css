@@ -1,0 +1,81 @@
+/* ===== Edu Path AI - log in / sign up ===== */
+.auth-page { background: var(--bg); }
+.auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.auth-art { background: linear-gradient(150deg, #1f5ef6 0%, #3f7cff 55%, #6c9bff 100%); color: #fff; padding: 36px 56px; display: flex; flex-direction: column; }
+.brand.light, .brand.light b { color: #fff; }
+.brand.light .brand-icon { filter: brightness(0) invert(1); }
+.art-body { margin: auto 0; max-width: 460px; }
+.art-compass { width: 150px; height: 150px; margin-bottom: 26px; filter: drop-shadow(0 16px 30px rgba(0, 20, 80, .3)); }
+.art-body h2 { color: #fff; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 22px; }
+.art-body ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 16.5px; }
+.art-body li { display: flex; gap: 12px; align-items: center; }
+.art-body li svg { width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: rgba(255, 255, 255, .2); stroke-width: 3; }
+.art-foot { margin: 0; color: #dbe6ff; font-size: 13px; }
+
+.auth-panel { display: grid; place-items: center; padding: 32px 24px; }
+.auth-card { width: min(100%, 440px); padding: 30px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: #f1f4fa; border-radius: 12px; padding: 4px; margin-bottom: 22px; }
+.tabs button { font: 600 14.5px var(--font); border: 0; background: none; padding: 10px; border-radius: 9px; color: var(--text); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(24, 56, 140, .12); }
+.auth-card h1 { font-size: 26px; letter-spacing: -.02em; }
+.auth-card > .muted { margin: 6px 0 18px; }
+.auth-note { background: var(--blue-50); color: var(--blue); font-size: 13.5px; padding: 10px 12px; border-radius: 10px; margin: -6px 0 16px; }
+.fld { display: grid; gap: 6px; margin-bottom: 14px; }
+.fld[hidden] { display: none; }
+.fld > span { font-size: 13.5px; font-weight: 600; color: var(--navy); }
+.fld input { font: 15px var(--font); color: var(--navy); padding: 12px 14px; border: 1.5px solid #d3def5; border-radius: 12px; outline: none; background: #fff; width: 100%; }
+.fld input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 94, 246, .12); }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 46px; }
+.pw button { position: absolute; right: 8px; top: 50%; translate: 0 -50%; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 8px; }
+.pw button:hover { color: var(--blue); }
+.err { background: #fdecec; color: #b42318; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
+.err[hidden] { display: none; }
+.switch { text-align: center; margin: 18px 0 0; color: var(--text); font-size: 14.5px; }
+.privacy { display: flex; gap: 8px; align-items: flex-start; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.privacy svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+.privacy a { color: var(--blue); font-weight: 600; }
+
+/* navbar account controls (all pages) */
+.nav-login { margin-left: 4px; }
+@media (max-width: 900px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-art { padding: 24px; }
+  .art-body { margin: 24px 0 8px; }
+  .art-compass { width: 90px; height: 90px; margin-bottom: 14px; }
+  .art-body h2 { font-size: 24px; margin-bottom: 14px; }
+  .art-body ul { font-size: 14.5px; gap: 10px; }
+  .art-foot { display: none; }
+}
+
+/* email + code flow */
+.step-tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); background: var(--blue-50); padding: 5px 10px; border-radius: 99px; margin-bottom: 12px; }
+.auth-card form > .muted { margin: 6px 0 18px; }
+.auth-card form[hidden] { display: none; }
+.with-icon { position: relative; display: block; }
+.with-icon svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--muted); }
+.with-icon input { padding-left: 42px; }
+.code-input { text-align: center; font: 700 28px var(--font) !important; letter-spacing: .5em; padding: 14px 10px 14px 24px !important; }
+.back-step { display: flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--blue); font: 600 14px var(--font); cursor: pointer; padding: 0; margin-bottom: 14px; }
+.back-step svg { width: 16px; height: 16px; }
+.resend { text-align: center; font-size: 13.5px; color: var(--text); margin: 14px 0 0; }
+.resend .link-btn { font-size: 13.5px; padding: 0; }
+.resend .link-btn:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+
+/* email + password forms */
+.auth-card .sub { margin: 6px 0 20px; }
+.pw input { padding-right: 46px; }
+.pw-toggle { position: absolute; right: 8px; top: 50%; translate: 0 -50%; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 8px; }
+.pw-toggle svg { position: static !important; translate: none !important; width: 18px; height: 18px; }
+.pw-toggle:hover { color: var(--blue); }
+.strength { display: flex; align-items: center; gap: 12px; margin: -6px 0 10px; }
+.meter { flex: 1; height: 6px; background: #e8edf7; border-radius: 99px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; border-radius: inherit; transition: width .25s, background .25s; }
+.strength .muted { white-space: nowrap; }
+.rules { list-style: none; margin: 0 0 16px; padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; background: #f6f9ff; border-radius: 12px; font-size: 12.5px; color: var(--muted); }
+.rules li { display: flex; align-items: center; gap: 6px; }
+.rules svg { width: 14px; height: 14px; stroke-width: 3; flex: none; }
+.rules li.ok { color: #0f7f5d; }
+.ok-text { color: #0f7f5d; } .warn-text { color: #a35f0c; }
+.forgot { margin: -6px 0 12px; text-align: right; }
+@media (max-width: 480px) { .rules { grid-template-columns: 1fr; } }
