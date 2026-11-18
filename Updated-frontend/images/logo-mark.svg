@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Edu Path AI">
+  <!-- Edu Path AI mark: graduation cap with a path-shaped tassel -->
+  <path d="M32 10 4 23l28 13 28-13z" fill="#1f5ef6"/>
+  <path d="M15 29.5V41c0 4.5 7.6 8.5 17 8.5s17-4 17-8.5V29.5L32 37.5z" fill="#1a4fd6"/>
+  <path d="M32 10 4 23l28 13 28-13z" fill="none" stroke="#0b3cc0" stroke-width="1.5" stroke-linejoin="round" opacity=".35"/>
+  <path d="M55 25v13" stroke="#1f5ef6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="55" cy="42" r="3.5" fill="#1f5ef6"/>
+  <path d="M24 44c3 1.6 6.6 2.4 8 2.4" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".9"/>
+</svg>
