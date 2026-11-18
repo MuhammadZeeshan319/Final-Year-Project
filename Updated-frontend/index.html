@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Edu Path AI</title>
+  <meta name="description" content="Discover academic fields, careers and degree programs that match your interests, strengths and goals.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="dark home">
+
+<!-- Icon sprite (line icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.8 8.2-2.3 5.3-5.3 2.3 2.3-5.3z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3 3 0 0 0 6.6 6.1 3 3 0 0 0 4.5 11a3 3 0 0 0 1.4 4.6A3 3 0 0 0 9.5 21a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3a3 3 0 0 1 2.9 3.1 3 3 0 0 1 2.1 4.9 3 3 0 0 1-1.4 4.6A3 3 0 0 1 14.5 21a2.5 2.5 0 0 1-2.5-2.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 7V5.5A1.5 1.5 0 0 0 14.5 4h-5A1.5 1.5 0 0 0 8 5.5V7M3 12.5h18"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Edu Path AI home">
+      <img class="brand-icon" src="images/logo-mark.svg" alt="">
+      <span>Edu Path <b>AI</b></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-cta-mobile"><a class="btn btn-primary" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <a class="btn btn-primary nav-cta" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="lx-hero" aria-labelledby="lx-title">
+    <div class="lx-copy">
+      <span class="pill ld" style="--d:.05s"><svg><use href="#i-sparkle"/></svg>AI-powered academic guidance</span>
+      <h1 id="lx-title">
+        <span class="ld grad-purple" style="--d:.12s">Your Future</span>
+        <span class="ld" style="--d:.2s">Starts With the</span>
+        <span class="ld" style="--d:.28s">Right Field.</span>
+      </h1>
+      <p class="ld" style="--d:.4s">Discover academic fields, degree programs, and career paths that match your interests, strengths, and goals.</p>
+      <div class="lx-actions ld" style="--d:.5s">
+        <a class="btn btn-primary btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="how-it-works.html">How It Works</a>
+      </div>
+      <dl class="lx-stats ld" style="--d:.6s">
+        <div><dt>7</dt><dd>Academic fields</dd></div>
+        <div><dt>12</dt><dd>Quick questions</dd></div>
+        <div><dt data-m="top3">80%</dt><dd>Right field in our top 3<small>tested on real students</small></dd></div>
+      </dl>
+    </div>
+
+    <div class="lx-art" aria-hidden="true">
+      <div class="lx-frame">
+        <svg class="lx-rings" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+          <circle cx="330" cy="300" r="250"/><circle cx="330" cy="300" r="320"/><circle cx="330" cy="300" r="395"/>
+        </svg>
+        <span class="lx-sun"></span>
+      </div>
+      <div class="lx-photo"><img src="images/hero-boy.png" alt="" width="729" height="1300" fetchpriority="high" onerror="this.remove()"></div>
+      <span class="lx-dot d1"></span><span class="lx-dot d2"></span><span class="lx-dot d3"></span>
+
+      <div class="lx-float f-ai">
+        <span class="lf-ic"><svg><use href="#i-sparkle"/></svg></span>
+        <span><b>AI Academic Guidance</b><small>Personalised to your profile</small></span>
+      </div>
+      <div class="lx-float f-str">
+        <b>Discover Your Strengths</b>
+        <ul>
+          <li><i style="--c:#f35b98"></i>Interests</li><li><i style="--c:#a879ff"></i>Subjects</li>
+          <li><i style="--c:#29c8e8"></i>Skills</li><li><i style="--c:#ffaa35"></i>Goals</li>
+        </ul>
+        <small>The four things our AI looks at</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Academic discovery cards ===== -->
+  <section class="lx-cats" aria-labelledby="cats-title">
+    <h2 id="cats-title" class="rv">Explore Your<br>Academic Path</h2>
+    <div class="cat-row">
+      <a class="cat cat-pink rv" href="fields.html">
+        <svg class="cat-ic"><use href="#i-layers"/></svg>
+        <h3>Academic<br>Fields</h3><p>Discover fields that match your interests.</p><span class="cat-line"></span>
+      </a>
+      <a class="cat cat-cyan rv" style="--d:.08s" href="fields.html">
+        <svg class="cat-ic"><use href="#i-brief"/></svg>
+        <h3>Career<br>Paths</h3><p>See careers that fit you within a field.</p><span class="cat-line"></span>
+      </a>
+      <a class="cat cat-orange rv" style="--d:.16s" href="programs.html">
+        <svg class="cat-ic"><use href="#i-cap"/></svg>
+        <h3>Degree<br>Programs</h3><p>Programs that lead to your career.</p><span class="cat-line"></span>
+      </a>
+      <a class="cat cat-purple rv" style="--d:.24s" href="how-it-works.html">
+        <svg class="cat-ic"><use href="#i-brain"/></svg>
+        <h3>AI<br>Guidance</h3><p>Every result comes with its reasons.</p><span class="cat-line"></span>
+      </a>
+      <a class="cat-all rv" style="--d:.32s" href="fields.html"><span class="cat-all-btn"><svg><use href="#i-arrow"/></svg></span>Browse All</a>
+    </div>
+  </section>
+
+  <!-- ===== How it works preview: the real order of the app ===== -->
+  <section class="lx-steps" aria-labelledby="steps-title">
+    <div class="lx-steps-head rv">
+      <span class="pill"><svg><use href="#i-route"/></svg>How it works</span>
+      <h2 id="steps-title">Four Steps to <span class="grad-orange">Your Path</span></h2>
+      <p>Each step uses what you did in the one before.</p>
+    </div>
+    <ol class="flow4">
+      <li class="rv" style="--c:#a879ff"><span class="f4-n">1</span><span class="f4-ic"><svg><use href="#i-user"/></svg></span>
+        <h3>Profile</h3><p>Answer 12 quick questions about you.</p></li>
+      <li class="rv" style="--c:#f35b98;--d:.12s"><span class="f4-n">2</span><span class="f4-ic"><svg><use href="#i-layers"/></svg></span>
+        <h3>Field</h3><p>AI ranks 7 fields and shows why.</p></li>
+      <li class="rv" style="--c:#29c8e8;--d:.24s"><span class="f4-n">3</span><span class="f4-ic"><svg><use href="#i-brief"/></svg></span>
+        <h3>Career</h3><p>A few questions find careers in your field.</p></li>
+      <li class="rv" style="--c:#ffaa35;--d:.36s"><span class="f4-n">4</span><span class="f4-ic"><svg><use href="#i-cap"/></svg></span>
+        <h3>Program</h3><p>Degree programs matched to that career.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== Final call to action ===== -->
+  <section class="cta-band rv" aria-labelledby="cta-title">
+    <span class="cta-ic" aria-hidden="true"><svg><use href="#i-rocket"/></svg></span>
+    <div>
+      <h2 id="cta-title">Ready to Discover Your Path?</h2>
+      <p>12 questions, about 2 minutes, and you'll see exactly why.</p>
+    </div>
+    <a class="btn btn-white btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Start Your Journey <svg><use href="#i-arrow"/></svg></a>
+  </section>
+</main>
+
+<footer class="footer-big">
+  <div class="fb-inner">
+    <div class="fb-brand">
+      <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+      <p>Helping students in Pakistan who have finished intermediate choose the right field, career and degree program - with reasons you can see.</p>
+      <a class="btn btn-primary btn-sm" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <nav class="fb-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <a href="questionnaire.html">Field questionnaire</a>
+      <a href="fields.html">Explore fields &amp; careers</a>
+      <a href="skill-gap.html">Skill gap analysis</a>
+      <a href="universities.html">Universities <em>Coming soon</em></a>
+    </nav>
+    <nav class="fb-col" aria-label="Project">
+      <h3>Project</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
+      <a href="about.html">About the team</a>
+    </nav>
+    <nav class="fb-col" aria-label="Account">
+      <h3>Account</h3>
+      <a href="signup.html">Create free account</a>
+      <a href="login.html">Log in</a>
+      <a href="dashboard.html">My dashboard</a>
+    </nav>
+  </div>
+  <div class="fb-bottom">
+    <span>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
+    <span>Decision support, not a guarantee - always check each university's official requirements.</span>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
