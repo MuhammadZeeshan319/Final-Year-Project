@@ -1,0 +1,105 @@
+/* ===== Edu Path AI - dark design system (Reference A / C) =====
+   Turned on per page with <body class="dark">, so pages are converted one at a time.
+   Accent roles: purple = AI & guidance, orange = primary actions & progress, pink = academic fields,
+   cyan = careers, mint = completed / success. Loads after styles.css and overrides its light tokens. */
+
+.dark {
+  --bg: #0b1018;
+  --bg-2: #111826;
+  --side: #151d2b;
+  --card: #1c2534;
+  --card-2: #232d3f;
+  --navy: #f8fafc;            /* headings (styles.css uses --navy for heading colour) */
+  --text: #b7c2d3;
+  --muted: #8794aa;
+  --line: rgba(255, 255, 255, .08);
+  --purple: #a879ff;
+  --purple-2: #7c4dff;
+  --orange: #ffaa35;
+  --orange-2: #f2840f;
+  --pink: #f35b98;
+  --cyan: #29c8e8;
+  --mint: #36d6aa;
+  /* light-theme tokens remapped, so older component CSS turns dark automatically */
+  --blue: #a879ff;
+  --blue-600: #8f5cff;
+  --blue-50: rgba(168, 121, 255, .12);
+  --blue-100: rgba(168, 121, 255, .2);
+  --sky: #c9a7ff;
+  --green: #36d6aa;
+  --violet: #a879ff;
+  --yellow: #ffaa35;
+  --tint-blue: rgba(168, 121, 255, .12);
+  --tint-violet: rgba(168, 121, 255, .16);
+  --tint-mint: rgba(54, 214, 170, .14);
+  --tint-yellow: rgba(255, 170, 53, .14);
+  --tint-peach: rgba(255, 170, 53, .1);
+  --tint-lime: rgba(54, 214, 170, .1);
+  --grad-orange: linear-gradient(135deg, #ffb347 0%, #f2840f 100%);
+  --grad-purple: linear-gradient(135deg, #b48cff 0%, #7c4dff 100%);
+  --grad-pink: linear-gradient(150deg, #ff86b3 0%, #ee4b8b 100%);
+  --grad-cyan: linear-gradient(150deg, #6ee3f7 0%, #1fb7dc 100%);
+  --shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  --shadow-lift: 0 26px 50px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(124, 77, 255, .14), rgba(124, 77, 255, 0) 70%),
+    radial-gradient(800px 500px at -10% 30%, rgba(242, 132, 15, .07), rgba(242, 132, 15, 0) 70%),
+    var(--bg);
+}
+.dark h1, .dark h2, .dark h3 { color: #f8fafc; }
+.dark ::selection { background: rgba(168, 121, 255, .45); color: #fff; }
+
+/* text helpers */
+.dark .grad-purple { background: linear-gradient(90deg, #c9a7ff, #8f5cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dark .grad-orange { background: linear-gradient(90deg, #ffc46b, #f2840f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ----- buttons ----- */
+.dark .btn-primary, .dark .btn-orange { background: var(--grad-orange); color: #1b1203; border: 0; box-shadow: 0 12px 26px rgba(242, 132, 15, .32); }
+.dark .btn-primary:hover, .dark .btn-orange:hover { background: var(--grad-orange); color: #000; box-shadow: 0 16px 32px rgba(242, 132, 15, .42); filter: brightness(1.05); }
+.dark .btn-outline, .dark .btn-ghost { background: rgba(255, 255, 255, .04); color: #f8fafc; border: 1.5px solid rgba(255, 255, 255, .22); }
+.dark .btn-outline:hover, .dark .btn-ghost:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .45); }
+.dark .btn-purple { background: var(--grad-purple); color: #fff; box-shadow: 0 12px 26px rgba(124, 77, 255, .35); }
+.dark .btn { border-radius: 999px; }
+.dark .btn:focus-visible, .dark a:focus-visible, .dark button:focus-visible { outline: 3px solid #c9a7ff; outline-offset: 3px; }
+
+/* ----- top navigation (public pages) ----- */
+.dark .nav-wrap { padding: 18px 24px 0; }
+.dark .nav { background: rgba(21, 29, 43, .72); border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0, 0, 0, .35); }
+.dark .brand { color: #fff; }
+.dark .brand b { color: var(--orange); }
+.dark .brand-icon { filter: brightness(0) invert(1); }
+.dark .nav-links a { color: #c3ccdb; }
+.dark .nav-links a:hover { color: #fff; }
+.dark .nav-links a.active { color: #fff; }
+.dark .nav-links a::after { background: var(--grad-orange); }
+.dark .nav-toggle { color: #fff; }
+.dark .nav > .avatar { background: var(--grad-purple); color: #fff; }
+.dark .nav.open .nav-links { border-top-color: var(--line); }
+
+/* ----- pills, chips ----- */
+.dark .pill { background: rgba(168, 121, 255, .14); color: #d9c6ff; border: 1px solid rgba(168, 121, 255, .25); }
+.dark .soon-chip { background: rgba(255, 170, 53, .16); color: #ffc36e; }
+.dark .hand { color: #d9c6ff; }
+
+/* ----- surfaces ----- */
+.dark .card { background: var(--card); border-color: var(--line); box-shadow: var(--shadow); }
+.dark .surface { background: linear-gradient(160deg, #1f2838 0%, #171f2d 100%); border: 1px solid var(--line); border-radius: 24px; }
+
+/* ----- call-to-action band + footer ----- */
+.dark .cta-band { background: linear-gradient(115deg, #7c4dff 0%, #a35cf0 45%, #f2840f 100%); color: #f3ecff; box-shadow: 0 26px 50px rgba(124, 77, 255, .3); }
+.dark .cta-band::before { background: radial-gradient(circle, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 65%); }
+.dark .cta-band .btn-white { background: #fff; color: #1b1240; }
+.dark .footer-big { background: #0f1520; border: 1px solid var(--line); }
+.dark .footer-big::before { background: radial-gradient(circle, rgba(124, 77, 255, .35), rgba(124, 77, 255, 0) 70%); }
+.dark .fb-brand .brand b { color: var(--orange); }
+.dark .fb-col a, .dark .footer-big { color: #a9b4c7; }
+.dark .fb-col em { color: #ffc36e; background: rgba(255, 170, 53, .14); }
+
+@media (max-width: 560px) {
+  .dark .nav-wrap { padding: 12px 12px 0; }
+  .dark .nav { gap: 8px; padding: 8px 8px 8px 14px; }
+  .dark .nav-login { height: 40px; padding: 0 14px; font-size: 14px; }
+  .dark .brand { font-size: 20px; }
+}
