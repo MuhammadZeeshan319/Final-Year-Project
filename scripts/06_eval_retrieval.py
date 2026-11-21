@@ -48,7 +48,8 @@ def metrics(ranked_ids, truth):
             "mrr": 0.0 if first is None else 1.0 / (first + 1)}
 
 
-def main():
+def evaluate():
+    """Per-career metrics for the three settings, plus similarity-only metrics grouped by field."""
     rows = {"similarity only": [], "hybrid (app)": [], "answers only (hard)": []}
     per_field = {}
     for field, bank in BANK.items():
@@ -68,12 +69,19 @@ def main():
             hard = [rag.DOCS[i]["id"] for i in np.argsort(-rag.INDEX.sims(hard_q))]
             rows["answers only (hard)"].append(metrics(hard, truth))
             per_field.setdefault(field, []).append(m)
+    return rows, per_field
 
+
+def summarise(rows):
+    return {name: {k: float(np.mean([m[k] for m in ms])) for k in ms[0]} for name, ms in rows.items()}
+
+
+def main():
+    rows, per_field = evaluate()
     n = len(rows["similarity only"])
     print(f"Retriever: {rag.INDEX.name} | documents: {len(rag.DOCS)} | test careers: {n}\n")
     print(f"{'setting':18s} {'Hit@1':>7s} {'Hit@3':>7s} {'Recall@5':>9s} {'MRR':>6s}")
-    for name, ms in rows.items():
-        avg = {k: np.mean([m[k] for m in ms]) for k in ms[0]}
+    for name, avg in summarise(rows).items():
         print(f"{name:18s} {avg['hit1']:7.3f} {avg['hit3']:7.3f} {avg['recall5']:9.3f} {avg['mrr']:6.3f}")
     print("\nSimilarity-only Hit@3 by field:")
     for f, ms in per_field.items():

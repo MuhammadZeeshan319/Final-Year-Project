@@ -4,7 +4,9 @@ pydantic>=2.6
 xgboost>=2.0
 numpy>=1.26
 pandas>=2.2
-httpx>=0.27  # for backend/test_api.py
+httpx>=0.27  # for the tests
+pytest>=8.0  # python -m pytest  (tests/ and backend/test_api.py)
+matplotlib>=3.8  # figures in scripts/08_model_performance.py
 sqlalchemy>=2.0
 scikit-learn>=1.4  # TF-IDF retrieval
 anthropic>=1.0  # optional: only if EDUPATH_LLM=claude

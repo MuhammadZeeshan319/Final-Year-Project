@@ -1,0 +1,406 @@
+{
+ "date": "2026-11-22",
+ "n": 10585,
+ "fields": [
+  "Business",
+  "CS & IT",
+  "Education/Humanities/Arts",
+  "Engineering & Tech",
+  "Medical & Health",
+  "Natural Sciences",
+  "Social Sci/Law/Psych"
+ ],
+ "protocol": "repeated stratified 5-fold x 5, seed 42",
+ "reproducibility": {
+  "max_abs_probability_difference": 0.0,
+  "identical": true
+ },
+ "accuracy": {
+  "top1": {
+   "mean": 0.5048464808691544,
+   "lo": 0.4865375531412376,
+   "hi": 0.5271610769957488
+  },
+  "top3": {
+   "mean": 0.798053849787435,
+   "lo": 0.7870571563533302,
+   "hi": 0.8118091639111951
+  },
+  "macroF1": {
+   "mean": 0.4678856527956245,
+   "lo": 0.44873054805769214,
+   "hi": 0.48998198035086554
+  },
+  "NDCG3": {
+   "mean": 0.6748332173974003,
+   "lo": 0.6620322090380646,
+   "hi": 0.6916262880390089
+  },
+  "logloss": {
+   "mean": 1.3916023397445678,
+   "lo": 1.3532550811767579,
+   "hi": 1.4245982408523559
+  },
+  "brier": {
+   "mean": 0.6447332092822968,
+   "lo": 0.6253539650643253,
+   "hi": 0.6607879368438861
+  },
+  "ece": {
+   "mean": 0.02588486571834512,
+   "lo": 0.015521332256964036,
+   "hi": 0.036917587006829726
+  },
+  "base_top1": {
+   "mean": 0.25186584789796884,
+   "lo": 0.25177137458667925,
+   "hi": 0.2522437411431271
+  },
+  "base_top3": {
+   "mean": 0.5731695795937647,
+   "lo": 0.5729806329711856,
+   "hi": 0.5734529995276334
+  }
+ },
+ "per_field": [
+  {
+   "field": "Business",
+   "n": 1590,
+   "precision": 0.44207889793362554,
+   "recall": 0.4440251572327044,
+   "f1": 0.4430498901788516,
+   "top3_recall": 0.8018867924528302
+  },
+  {
+   "field": "CS & IT",
+   "n": 395,
+   "precision": 0.448559670781893,
+   "recall": 0.2759493670886076,
+   "f1": 0.34169278996865204,
+   "top3_recall": 0.46329113924050636
+  },
+  {
+   "field": "Education/Humanities/Arts",
+   "n": 1811,
+   "precision": 0.537827352085354,
+   "recall": 0.6123688569850911,
+   "f1": 0.5726826749289956,
+   "top3_recall": 0.8288238542241856
+  },
+  {
+   "field": "Engineering & Tech",
+   "n": 1460,
+   "precision": 0.5453267744202389,
+   "recall": 0.5315068493150685,
+   "f1": 0.5383281304197017,
+   "top3_recall": 0.7595890410958904
+  },
+  {
+   "field": "Medical & Health",
+   "n": 2666,
+   "precision": 0.5201928872814949,
+   "recall": 0.6474118529632408,
+   "f1": 0.5768716577540107,
+   "top3_recall": 0.9234808702175544
+  },
+  {
+   "field": "Natural Sciences",
+   "n": 1298,
+   "precision": 0.4542372881355932,
+   "recall": 0.30970724191063176,
+   "f1": 0.3683005038937242,
+   "top3_recall": 0.7449922958397535
+  },
+  {
+   "field": "Social Sci/Law/Psych",
+   "n": 1365,
+   "precision": 0.4957426679280984,
+   "recall": 0.3838827838827839,
+   "f1": 0.43270024772914945,
+   "top3_recall": 0.7091575091575092
+  }
+ ],
+ "confusion": [
+  [
+   706,
+   22,
+   243,
+   128,
+   322,
+   45,
+   124
+  ],
+  [
+   48,
+   109,
+   47,
+   108,
+   48,
+   15,
+   20
+  ],
+  [
+   174,
+   19,
+   1109,
+   73,
+   255,
+   43,
+   138
+  ],
+  [
+   165,
+   65,
+   114,
+   776,
+   196,
+   101,
+   43
+  ],
+  [
+   217,
+   10,
+   243,
+   116,
+   1726,
+   214,
+   140
+  ],
+  [
+   101,
+   8,
+   96,
+   153,
+   470,
+   402,
+   68
+  ],
+  [
+   186,
+   10,
+   210,
+   69,
+   301,
+   65,
+   524
+  ]
+ ],
+ "calibration": {
+  "ece": 0.01578056790184513,
+  "bins": [
+   {
+    "bin": "0.1-0.2",
+    "n": 25,
+    "confidence": 0.19295490026474,
+    "accuracy": 0.24
+   },
+   {
+    "bin": "0.2-0.3",
+    "n": 1740,
+    "confidence": 0.2608810861134666,
+    "accuracy": 0.2574712643678161
+   },
+   {
+    "bin": "0.3-0.4",
+    "n": 1722,
+    "confidence": 0.3458816850780748,
+    "accuracy": 0.3321718931475029
+   },
+   {
+    "bin": "0.4-0.5",
+    "n": 1599,
+    "confidence": 0.451452116171519,
+    "accuracy": 0.4546591619762351
+   },
+   {
+    "bin": "0.5-0.6",
+    "n": 1629,
+    "confidence": 0.5509268991269533,
+    "accuracy": 0.5531000613873542
+   },
+   {
+    "bin": "0.6-0.7",
+    "n": 1598,
+    "confidence": 0.6501466495373073,
+    "accuracy": 0.6389236545682102
+   },
+   {
+    "bin": "0.7-0.8",
+    "n": 1419,
+    "confidence": 0.7471427067725738,
+    "accuracy": 0.6997885835095138
+   },
+   {
+    "bin": "0.8-0.9",
+    "n": 735,
+    "confidence": 0.8408767581796971,
+    "accuracy": 0.7850340136054422
+   },
+   {
+    "bin": "0.9-1.0",
+    "n": 118,
+    "confidence": 0.9193001738039114,
+    "accuracy": 0.9067796610169492
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "blank_questions": 0,
+   "top3": 0.7697685403873405
+  },
+  {
+   "blank_questions": 1,
+   "top3": 0.7606991025035428
+  },
+  {
+   "blank_questions": 2,
+   "top3": 0.7564478034955125
+  },
+  {
+   "blank_questions": 3,
+   "top3": 0.740859707132735
+  },
+  {
+   "blank_questions": 4,
+   "top3": 0.7334907888521492
+  },
+  {
+   "blank_questions": 5,
+   "top3": 0.7232876712328767
+  },
+  {
+   "blank_questions": 6,
+   "top3": 0.7059990552668871
+  }
+ ],
+ "stability": {
+  "one_step_changes": 15425,
+  "top1_changed": 1477,
+  "share_changed": 0.09575364667747163,
+  "top1_still_in_top3": 0.993192868719611,
+  "mean_abs_probability_shift": 0.043406255543231964
+ },
+ "direction_premedical": [
+  {
+   "compared_with": "FSc Pre-Engineering",
+   "share_premedical_higher": 0.98
+  },
+  {
+   "compared_with": "ICS (Computer Science)",
+   "share_premedical_higher": 0.9675
+  },
+  {
+   "compared_with": "I.Com (Commerce)",
+   "share_premedical_higher": 0.9055
+  },
+  {
+   "compared_with": "FA / Humanities / Arts",
+   "share_premedical_higher": 0.989
+  }
+ ],
+ "fairness": {
+  "sex": [
+   {
+    "group": "male",
+    "n": 4856,
+    "top1": 0.4588138385502471,
+    "top3": 0.7598846787479407
+   },
+   {
+    "group": "female",
+    "n": 5727,
+    "top1": 0.5451370700192073,
+    "top3": 0.8334206390780513
+   }
+  ],
+  "family income (SES quintile)": [
+   {
+    "group": "Q1 lowest",
+    "n": 963,
+    "top1": 0.4755970924195223,
+    "top3": 0.7715472481827622
+   },
+   {
+    "group": "Q2",
+    "n": 1212,
+    "top1": 0.5214521452145214,
+    "top3": 0.7995049504950495
+   },
+   {
+    "group": "Q3",
+    "n": 1741,
+    "top1": 0.5020103388856979,
+    "top3": 0.7909247558874211
+   },
+   {
+    "group": "Q4",
+    "n": 2206,
+    "top1": 0.5040797824116047,
+    "top3": 0.7928377153218495
+   },
+   {
+    "group": "Q5 highest",
+    "n": 3736,
+    "top1": 0.5069593147751607,
+    "top3": 0.8147751605995718
+   }
+  ]
+ },
+ "retrieval": {
+  "method": "TF-IDF (word + bigram)",
+  "documents": 48,
+  "test_careers": 43,
+  "settings": {
+   "similarity only": {
+    "hit1": 0.9534883720930233,
+    "hit3": 1.0,
+    "recall5": 1.0,
+    "mrr": 0.9767441860465116
+   },
+   "hybrid (app)": {
+    "hit1": 1.0,
+    "hit3": 1.0,
+    "recall5": 1.0,
+    "mrr": 1.0
+   },
+   "answers only (hard)": {
+    "hit1": 0.7906976744186046,
+    "hit3": 0.9534883720930233,
+    "recall5": 0.8953488372093024,
+    "mrr": 0.8808139534883721
+   }
+  }
+ },
+ "latency": {
+  "model only (1 student, predict_proba)": {
+   "runs": 300,
+   "p50_ms": 0.6172500034153927,
+   "p95_ms": 1.0725699972681473,
+   "p99_ms": 1.7219200028193875,
+   "max_ms": 2.3122999991755933
+  },
+  "POST /predict-field (model + SHAP reasons)": {
+   "runs": 300,
+   "p50_ms": 26.84574999875622,
+   "p95_ms": 29.526195004655165,
+   "p99_ms": 36.55261999869249,
+   "max_ms": 104.17669999878854
+  },
+  "POST /career/step (next question)": {
+   "runs": 300,
+   "p50_ms": 4.325500001868932,
+   "p95_ms": 5.070434997105622,
+   "p99_ms": 5.62895499460862,
+   "max_ms": 9.592400005203672
+  },
+  "POST /programs/recommend (RAG, LLM off)": {
+   "runs": 300,
+   "p50_ms": 6.664199998340337,
+   "p95_ms": 9.357989995623939,
+   "p99_ms": 19.868508998260946,
+   "max_ms": 30.445899996266235
+  }
+ },
+ "latency_note": "In-process (FastAPI TestClient), one request at a time, LLM off, on the development PC. Network time is not included. LLM response times are in reports/07_rag_eval.md."
+}
