@@ -9,9 +9,11 @@ For each of the 7 fields:
 PROGRAMS - typical Pakistani undergraduate programs with their USUAL entry requirement.
   accepted    = intermediate groups normally accepted
   conditional = accepted at some universities with extra (deficiency) courses
+  min_pct, rule_* = minimum intermediate marks and its source (entry_rules.py), merged in below
 Requirements vary by university and change over time - the UI always says "check each university".
 This is curated guidance written for the project, not data from a survey; review it with your supervisor.
 """
+from entry_rules import entry_rule
 
 PRE_MED, PRE_ENG, ICS, ICOM, FA = ("FSc Pre-Medical", "FSc Pre-Engineering", "ICS (Computer Science)",
                                     "I.Com (Commerce)", "FA / Humanities / Arts")
@@ -81,6 +83,8 @@ PROGRAMS = {
     "film": P("BS Media & Film Studies", 4, ANY),
     "animation": P("BS Animation / Multimedia", 4, ANY, note="Portfolio helps"),
 }
+for _pid, _p in PROGRAMS.items():  # each program carries its sourced minimum-marks rule from here on
+    _p.update(entry_rule(_pid))
 
 
 def Q(qid, text, *options):

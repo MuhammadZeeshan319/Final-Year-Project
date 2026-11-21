@@ -5,8 +5,8 @@ Career stage - deterministic rules engine (the "rules" half of the hybrid).
   match %     : points earned / points that career could have earned on the questions asked
   next question (rules): the unanswered question that best separates the current top careers
   stop        : after MAX_QUESTIONS, or once MIN_QUESTIONS are answered and the leader is clear
-  programs    : from the top careers, with the usual entry requirement checked against the
-                student's intermediate group
+  eligibility : a program's usual entry requirement checked against the student's intermediate group
+                and marks (the program list itself comes from rag.py)
 
 The LLM (llm.py) may only choose among the candidate questions this module offers and rephrase
 the chosen one; it never touches scores, rankings or programs.
@@ -14,13 +14,8 @@ the chosen one; it never touches scores, rankings or programs.
 from statistics import pstdev
 
 from career_bank import BANK, PROGRAMS
-import career_extra  # noqa: F401  (adds min_pct to PROGRAMS; skill lists)
 
 MIN_QUESTIONS, MAX_QUESTIONS, CLEAR_LEAD = 3, 5, 0.25
-
-
-def fields():
-    return list(BANK)
 
 
 def _bank(field):
@@ -105,19 +100,3 @@ def eligibility(program_id, inter_group, marks=None):
     if marks is not None and marks < p["min_pct"]:
         return "below_marks"
     return status
-
-
-def programs(field, ranked, inter_group=None, top_n=3):
-    """Programs for the top careers; a program's score is the best match of any career that leads to it."""
-    bank = _bank(field)
-    seen = {}
-    for r in ranked[:top_n]:
-        for pid in bank["careers"][r["id"]]["programs"]:
-            if pid not in seen or r["match"] > seen[pid]["match"]:
-                p = PROGRAMS[pid]
-                seen[pid] = {"id": pid, "name": p["name"], "years": p["years"], "test": p["test"],
-                             "note": p["note"], "accepted": p["accepted"], "conditional": p["conditional"],
-                             "match": r["match"], "for_career": r["title"],
-                             "eligibility": eligibility(pid, inter_group)}
-    order = {"eligible": 0, "conditional": 1, "unknown": 1, "not_usual": 2, "below_marks": 2}
-    return sorted(seen.values(), key=lambda p: (order[p["eligibility"]], -p["match"]))
