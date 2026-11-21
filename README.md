@@ -6,6 +6,9 @@ Recommends an academic **field** (XGBoost), a **career** (adaptive questions: ru
 
 > The frontend (HTML/CSS/JS) is kept outside this repository.
 
+**Live:** https://edupath-ai-puce.vercel.app · API https://backend-production-06a374c0.up.railway.app/docs ·
+how it is deployed: [DEPLOYMENT.md](DEPLOYMENT.md)
+
 ## Run the API
 ```powershell
 pip install -r backend/requirements.txt
