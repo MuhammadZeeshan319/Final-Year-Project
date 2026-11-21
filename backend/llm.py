@@ -12,6 +12,8 @@ Providers (env EDUPATH_LLM):
           EDUPATH_OLLAMA_MODEL (default qwen2.5:3b), OLLAMA_URL (default http://127.0.0.1:11434)
   claude  Anthropic API via the official SDK (pip install anthropic; ANTHROPIC_API_KEY)
           EDUPATH_CLAUDE_MODEL (default claude-opus-5-5)
+  groq    Groq cloud API (OpenAI-compatible, free tier; used by the deployed site) - GROQ_API_KEY
+          EDUPATH_GROQ_MODEL (default llama-3.3-70b-versatile). No extra package: plain HTTPS with httpx.
   off     rules only
 EDUPATH_LLM_TIMEOUT seconds (default 60; local models on a GPU usually answer in a few seconds).
 """
@@ -81,12 +83,43 @@ class _Claude:
         return resp.parsed_output
 
 
+class _Groq:
+    """Groq's OpenAI-compatible chat API in JSON mode. The schema is given in the system prompt and the reply is
+    validated with pydantic, like every provider; a rate limit (free tier) or bad JSON just means the rules answer."""
+    name = "groq"
+    URL = "https://api.groq.com/openai/v1/chat/completions"
+
+    def __init__(self):
+        self.key = os.getenv("GROQ_API_KEY", "").strip()
+        if not self.key:
+            raise RuntimeError("GROQ_API_KEY is not set")
+        self.model = os.getenv("EDUPATH_GROQ_MODEL", "llama-3.3-70b-versatile")
+        self._why = "ready"
+
+    def available(self):
+        return True
+
+    def structured(self, system, user, schema):
+        spec = json.dumps(schema.model_json_schema(), separators=(",", ":"))
+        r = httpx.post(self.URL, timeout=TIMEOUT, headers={"Authorization": f"Bearer {self.key}"}, json={
+            "model": self.model, "temperature": 0.2, "response_format": {"type": "json_object"},
+            "messages": [{"role": "system", "content": f"{system}\n\nReply with ONE JSON object that matches this "
+                                                      f"JSON Schema exactly, and nothing else:\n{spec}"},
+                         {"role": "user", "content": user}]})
+        if r.status_code == 429:
+            raise RuntimeError("Groq rate limit reached")
+        r.raise_for_status()
+        return schema.model_validate_json(r.json()["choices"][0]["message"]["content"])
+
+
 def _make():
     try:
         if PROVIDER == "ollama":
             return _Ollama()
         if PROVIDER == "claude":
             return _Claude()
+        if PROVIDER == "groq":
+            return _Groq()
     except Exception as e:
         log.warning("LLM provider %s unavailable: %s", PROVIDER, e)
     return None
