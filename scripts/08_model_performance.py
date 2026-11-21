@@ -124,6 +124,9 @@ def main():
         per_fold["ece"].append(ece(P, y[te])[0])
         b = m05.baseline(y[tr], y[te])
         per_fold["base_top1"].append(b["top1"]); per_fold["base_top3"].append(b["top3"])
+        shares = np.tile(np.bincount(y[tr], minlength=len(fields)) / len(tr), (len(te), 1))  # predict field shares
+        per_fold.setdefault("base_logloss", []).append(log_loss(y[te], shares, labels=range(len(fields))))
+        per_fold.setdefault("base_brier", []).append(brier(shares, y[te]))
         if i < FOLDS:
             oof[te] = P
             fold_models.append((mdl, te))
@@ -345,7 +348,7 @@ def write_md(R):
          f"| top-1 accuracy | {f(a['top1'])} | {f(a['base_top1'])} |",
          f"| top-3 accuracy | {f(a['top3'])} | {f(a['base_top3'])} |",
          f"| macro-F1 | {f(a['macroF1'])} | |", f"| NDCG@3 | {f(a['NDCG3'])} | |",
-         f"| log loss | {f(a['logloss'])} | |", f"| Brier score | {f(a['brier'])} | |",
+         f"| log loss | {f(a['logloss'])} | {f(a['base_logloss'])} |", f"| Brier score | {f(a['brier'])} | {f(a['base_brier'])} |",
          f"| expected calibration error | {f(a['ece'])} | |", "",
          "## 3. Per field (out-of-fold, first repeat)", "",
          "| field | n | precision | recall | F1 | top-3 recall |", "|---|---|---|---|---|---|"]

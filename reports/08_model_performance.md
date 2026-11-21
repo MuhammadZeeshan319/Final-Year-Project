@@ -13,8 +13,8 @@ Retraining with the step-5 settings gives the shipped model: max probability dif
 | top-3 accuracy | 0.798 [0.787-0.812] | 0.573 [0.573-0.573] |
 | macro-F1 | 0.468 [0.449-0.490] | |
 | NDCG@3 | 0.675 [0.662-0.692] | |
-| log loss | 1.392 [1.353-1.425] | |
-| Brier score | 0.645 [0.625-0.661] | |
+| log loss | 1.392 [1.353-1.425] | 1.852 [1.851-1.852] |
+| Brier score | 0.645 [0.625-0.661] | 0.833 [0.833-0.833] |
 | expected calibration error | 0.026 [0.016-0.037] | |
 
 ## 3. Per field (out-of-fold, first repeat)
@@ -66,7 +66,7 @@ In-process (FastAPI TestClient), one request at a time, LLM off, on the developm
 
 | operation | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|
-| model only (1 student, predict_proba) | 0.62 | 1.07 | 1.72 |
-| POST /predict-field (model + SHAP reasons) | 26.85 | 29.53 | 36.55 |
-| POST /career/step (next question) | 4.33 | 5.07 | 5.63 |
-| POST /programs/recommend (RAG, LLM off) | 6.66 | 9.36 | 19.87 |
+| model only (1 student, predict_proba) | 0.55 | 0.72 | 2.12 |
+| POST /predict-field (model + SHAP reasons) | 23.35 | 26.50 | 32.35 |
+| POST /career/step (next question) | 4.23 | 5.39 | 8.37 |
+| POST /programs/recommend (RAG, LLM off) | 5.07 | 5.80 | 6.32 |
