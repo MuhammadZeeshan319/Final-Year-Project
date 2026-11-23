@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 APP = REPO.parent / "Final-Year-Project"
-SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".env", ".env.*", "data", "*.db", "test_api.py",
+SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".env", ".env.*", "data", "*.db", "test_*.py",
                               "AUTH_HANDOFF.md", "setup_postgres.sql", "copy_sqlite_to_postgres.py")
 
 DOCKERFILE = """FROM python:3.12-slim
