@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>How It Works · Edu Path AI</title>
+  <meta name="description" content="How Edu Path AI turns 12 questions into a ranked list of academic fields, how accurate it is, and its limits.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/info.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/dark-app.css">
+</head>
+<body class="dark">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3 3 0 0 0 6.6 6.1 3 3 0 0 0 4.5 11a3 3 0 0 0 1.4 4.6A3 3 0 0 0 9.5 21a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3a3 3 0 0 1 2.9 3.1 3 3 0 0 1 2.1 4.9 3 3 0 0 1-1.4 4.6A3 3 0 0 1 14.5 21a2.5 2.5 0 0 1-2.5-2.5"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Edu Path AI home"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a class="active" href="how-it-works.html" aria-current="page">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-cta-mobile"><a class="btn btn-primary" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <a class="btn btn-primary nav-cta" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- ===== Hero ===== -->
+  <section class="ihero blue" aria-labelledby="h-title">
+    <div class="ihero-copy">
+      <span class="pill ld" style="--d:.05s"><svg><use href="#i-sparkle"/></svg>AI-powered guidance</span>
+      <h1 id="h-title" class="ld" style="--d:.15s">How Edu Path<br><span class="hl">Finds Your Path</span></h1>
+      <p class="ld" style="--d:.28s">From 12 quick questions to your best-fit academic fields — and the reasons behind them.</p>
+      <div class="ihero-actions ld" style="--d:.4s">
+        <a class="btn btn-primary btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline btn-lg" href="#accuracy"><svg><use href="#i-target"/></svg>See the Accuracy</a>
+      </div>
+    </div>
+
+    <div class="ihero-art" aria-hidden="true">
+      <div class="compass-wrap">
+        <svg class="compass" viewBox="0 0 400 420">
+          <defs>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#0f45d8"/></linearGradient>
+            <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6b78"/><stop offset="1" stop-color="#d9303f"/></linearGradient>
+            <linearGradient id="blu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b84ff"/><stop offset="1" stop-color="#1747c9"/></linearGradient>
+            <radialGradient id="face" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8f0ff"/></radialGradient>
+          </defs>
+          <circle class="orbit" cx="200" cy="212" r="186"/>
+          <rect x="186" y="68" width="28" height="30" rx="8" fill="url(#ring)"/>
+          <circle cx="200" cy="64" r="11" fill="none" stroke="#2a63f0" stroke-width="6"/>
+          <circle cx="200" cy="212" r="122" fill="url(#ring)"/>
+          <circle cx="200" cy="212" r="100" fill="url(#face)"/>
+          <g stroke="#9db6ee" stroke-width="3" stroke-linecap="round">
+            <path d="M200 124v12M200 288v12M112 212h12M276 212h12"/>
+            <path d="M138 150l7 7M262 150l-7 7M138 274l7-7M262 274l-7-7" stroke-width="2.5"/>
+          </g>
+          <g class="needle">
+            <polygon points="200,130 215,212 185,212" fill="url(#red)"/>
+            <polygon points="200,294 215,212 185,212" fill="url(#blu)"/>
+            <circle cx="200" cy="212" r="11" fill="#fff" stroke="#0a1636" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="chip-card c-white" style="left:6%;top:9%;--r:-8deg;--d:.6s"><span class="tile blue"><svg><use href="#i-chat"/></svg></span>Your Answers</div>
+      <div class="chip-card c-white" style="right:3%;top:5%;--r:-6deg;--d:.75s"><span class="tile violet"><svg><use href="#i-brain"/></svg></span><span>AI Analysis<small>XGBoost model</small></span></div>
+      <div class="chip-card c-white" style="left:2%;bottom:16%;--r:-6deg;--d:.9s"><span class="tile violet"><svg><use href="#i-bars"/></svg></span><span>Reasons<small>SHAP explanations</small></span></div>
+      <div class="chip-card c-white" style="right:5%;bottom:12%;--r:-7deg;--d:1.05s"><span class="tile yellow"><svg><use href="#i-trophy"/></svg></span>Top 3 Fields</div>
+      <span class="inote hand" style="right:4%;top:34%;font-size:21px">Same Goals<br>Brighter Futures
+        <svg viewBox="0 0 80 50"><path d="M50 4c10 18 6 32-20 40"/><path d="m36 36-8 8 10 3"/></svg></span>
+      <span class="sparks" style="right:27%;top:24%;rotate:60deg"><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+  <!-- ===== 4 steps ===== -->
+  <section class="panel" aria-labelledby="s-title">
+    <div class="panel-head rv"><div><h2 id="s-title">A Simple <span class="hl">4-Step</span> Process</h2><p>Profile → Field → Career → Program. Each step uses the one before it.</p></div></div>
+    <ol class="flow">
+      <li class="bg-blue rv"><div class="flow-top"><b class="num2 blue">01</b><span class="tile blue"><svg><use href="#i-doc"/></svg></span></div>
+        <h3>Profile</h3><p>Answer 12 quick questions about your subjects, interests, skills and goals.</p></li>
+      <li class="bg-violet rv" style="--d:.12s"><div class="flow-top"><b class="num2 violet">02</b><span class="tile violet"><svg><use href="#i-brain"/></svg></span></div>
+        <h3>Field</h3><p>The AI ranks 7 academic fields and shows which answers shaped each one.</p></li>
+      <li class="bg-mint rv" style="--d:.24s"><div class="flow-top"><b class="num2 mint">03</b><span class="tile mint"><svg><use href="#i-chat"/></svg></span></div>
+        <h3>Career</h3><p>A few adaptive questions find the careers in that field that fit you.</p></li>
+      <li class="bg-yellow rv" style="--d:.36s"><div class="flow-top"><b class="num2 yellow">04</b><span class="tile yellow"><svg><use href="#i-cap"/></svg></span></div>
+        <h3>Program</h3><p>Degree programs matched to your career, marks and group, with reasons.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== Accuracy (numbers filled live from /model-info by js/pages.js) ===== -->
+  <section class="panel dark" id="accuracy" aria-labelledby="a-title">
+    <div class="panel-head rv">
+      <div><h2 id="a-title">How <span class="hl">Accurate</span> is It?</h2><p>Tested on students the model never saw during training.</p></div>
+      <span class="inote hand">Real data.<br>Real results.</span>
+    </div>
+    <div class="acc">
+      <div class="stat2 rv"><span class="tile round blue"><svg><use href="#i-target"/></svg></span>
+        <span class="big2" data-m="top1">50%</span><b>Top choice correct</b><small><span data-m="ratio">2×</span> better than guessing (<span data-m="b1">25%</span>)</small></div>
+      <div class="stat2 rv" style="--d:.1s"><span class="tile round violet"><svg><use href="#i-bars"/></svg></span>
+        <span class="big2" data-m="top3">80%</span><b>Real field in our top 3</b><small>Guessing gets <span data-m="b3">57%</span></small></div>
+      <div class="stat2 rv" style="--d:.2s"><span class="tile round mint"><svg><use href="#i-users"/></svg></span>
+        <span class="big2" data-m="n">10,585</span><b>Student records (HSLS:09)</b><small>What the AI learned from — not Edu Path users</small></div>
+      <div class="cmp2 rv" style="--d:.3s">
+        <h3>Right field in the top 3</h3><small>Edu Path vs. always suggesting the 3 most common fields</small>
+        <div class="cmp-line"><div class="lbl"><span>Edu Path AI</span><b data-m="top3">80%</b></div><div class="cmp-track"><span data-w="top3"></span></div></div>
+        <div class="cmp-line"><div class="lbl"><span>Guessing</span><b data-m="b3">57%</b></div><div class="cmp-track grey"><span data-w="b3"></span></div></div>
+      </div>
+    </div>
+    <p class="note-bar rv"><span class="tile round yellow"><svg><use href="#i-help"/></svg></span>
+      <span><b>No career goal yet?</b> (1 in 5 students) Top choice right <b data-m="u1">34%</b> of the time (guessing <span data-m="ub1">18%</span>), top 3 <b data-m="u3">69%</b> (guessing <span data-m="ub3">55%</span>). Harder, but still better than a guess.</span></p>
+  </section>
+
+  <!-- ===== Inputs + limits ===== -->
+  <section class="panel lilac looks2" aria-labelledby="l-title">
+    <div class="rv">
+      <div class="panel-head"><div><h2 id="l-title">What the AI <span class="hl">Looks At</span></h2><p>Accuracy using only one group of questions.</p></div></div>
+      <div class="grp2"><span class="tile blue"><svg><use href="#i-target"/></svg></span>
+        <div><div class="name">Career goals<small>4 questions</small></div><div class="grp-track"><span data-w2="48.4"></span><i style="left:25.2%"></i></div></div><span class="val">48%</span></div>
+      <div class="grp2"><span class="tile violet"><svg><use href="#i-doc"/></svg></span>
+        <div><div class="name">Subjects &amp; grades<small>Intermediate group</small></div><div class="grp-track"><span data-w2="35.2"></span><i style="left:25.2%"></i></div></div><span class="val">35%</span></div>
+      <div class="grp2"><span class="tile pink"><svg><use href="#i-heart"/></svg></span>
+        <div><div class="name">Interests<small>6 questions</small></div><div class="grp-track"><span data-w2="35.1"></span><i style="left:25.2%"></i></div></div><span class="val">35%</span></div>
+      <div class="grp2"><span class="tile mint"><svg><use href="#i-star"/></svg></span>
+        <div><div class="name">Skills<small>Maths confidence</small></div><div class="grp-track"><span data-w2="26.3"></span><i style="left:25.2%"></i></div></div><span class="val">26%</span></div>
+      <div class="legend2"><span><i class="sw"></i>Top-choice accuracy</span><span><i class="gs"></i>Guessing (25%)</span></div>
+    </div>
+
+    <aside class="limits2 rv" style="--d:.15s">
+      <h3><svg><use href="#i-bulb"/></svg>Honest Limits</h3>
+      <ul>
+        <li><svg><use href="#i-check-c"/></svg>Trained on US student data — not yet tested on Pakistani students.</li>
+        <li><svg><use href="#i-check-c"/></svg>Biology, Chemistry and Physics count as one "Science" answer.</li>
+        <li><svg><use href="#i-check-c"/></svg>Students change fields over time, so we show 3 fields, not 1.</li>
+        <li><svg><use href="#i-check-c"/></svg>Decision support, not a guarantee.</li>
+      </ul>
+      <details class="details2">
+        <summary>Model details <svg><use href="#i-down"/></svg></summary>
+        <dl>
+          <div><dt>Model</dt><dd>XGBoost (gradient-boosted trees) scoring 7 academic fields.</dd></div>
+          <div><dt>Testing</dt><dd>5-fold cross-validation, repeated 5 times. Duplicates removed before testing.</dd></div>
+          <div><dt>Explanations</dt><dd>SHAP values show how much each answer pushed a field up or down.</dd></div>
+          <div><dt>Data</dt><dd>HSLS:09, US National Center for Education Statistics — 10,585 real students.</dd></div>
+          <div><dt>Career step</dt><dd>Rules score the careers inside your field. The AI picks and rephrases the next question from our curated question bank; if it is unavailable, the bank's own order is used.</dd></div>
+          <div><dt>Program step (RAG)</dt><dd>Program documents for your field and career are retrieved, filtered by your group and marks, and the AI ranks and explains only those retrieved programs.</dd></div>
+        </dl>
+      </details>
+    </aside>
+  </section>
+</main>
+
+<section class="cta-band rv" aria-labelledby="cta-title">
+  <span class="cta-ic" aria-hidden="true"><svg><use href="#i-rocket"/></svg></span>
+  <div><h2 id="cta-title">Ready to Find Your Path?</h2><p>12 questions, about 2 minutes, and you'll see exactly why.</p></div>
+  <a class="btn btn-white btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+</section>
+
+<footer class="footer-big">
+  <div class="fb-inner">
+    <div class="fb-brand">
+      <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+      <p>Helping students in Pakistan who have finished intermediate choose the right field, career and degree program - with reasons you can see.</p>
+      <a class="btn btn-primary btn-sm" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <nav class="fb-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <a href="questionnaire.html">Field questionnaire</a>
+      <a href="fields.html">Explore fields &amp; careers</a>
+      <a href="skill-gap.html">Skill gap analysis</a>
+      <a href="universities.html">Universities <em>Next semester</em></a>
+    </nav>
+    <nav class="fb-col" aria-label="Project">
+      <h3>Project</h3>
+      <a href="how-it-works.html">How it works</a>
+      <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
+      <a href="about.html">About the team</a>
+    </nav>
+    <nav class="fb-col" aria-label="Account">
+      <h3>Account</h3>
+      <a href="signup.html">Create free account</a>
+      <a href="login.html">Log in</a>
+      <a href="dashboard.html">My dashboard</a>
+    </nav>
+  </div>
+  <div class="fb-bottom">
+    <span>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
+    <span>Decision support, not a guarantee - always check each university's official requirements.</span>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
