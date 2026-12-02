@@ -1,0 +1,9 @@
+# Binary files: never convert line endings (core.autocrlf would corrupt them on checkout)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gz binary
+*.xlsx binary
+*.pptx binary
+*.docx binary
