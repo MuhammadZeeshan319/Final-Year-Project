@@ -1,0 +1,62 @@
+/* ===== Edu Path AI - Skill Gap Analysis ===== */
+.dash-center[hidden], .dash-right[hidden] { display: none !important; }
+.sg-head { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: end; }
+.sg-head h1 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; margin: 12px 0 8px; }
+.sg-head p { margin: 0; }
+.career-pick { display: grid; gap: 6px; }
+.career-pick > span { font-size: 13px; font-weight: 600; color: var(--navy); }
+.career-pick select { font: 600 15px var(--font); color: var(--navy); padding: 12px 14px; border: 1.5px solid #c9d8fb; border-radius: 12px; background: #fff; cursor: pointer; }
+.career-pick select:focus { outline: 3px solid #9bb8ff; border-color: var(--blue); }
+.career-pick small { min-height: 18px; }
+
+.sg-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; }
+.readiness { display: flex; gap: 24px; align-items: center; }
+.readiness h2 { font-size: 20px; margin-bottom: 6px; }
+.readiness p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.5; }
+.legend3 { display: flex; flex-wrap: wrap; gap: 8px; }
+.legend3 span { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 99px; }
+.l2 { background: #e1f6ee; color: #0f7f5d; } .l1 { background: #fff1d9; color: #a35f0c; } .l0 { background: #f1f3f8; color: #6b7690; }
+.how-sg { background: #f6f9ff; }
+.how-sg h3 { display: flex; gap: 8px; align-items: center; font-size: 16px; }
+.how-sg h3 svg { width: 18px; height: 18px; color: var(--blue); }
+.how-sg ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--navy); line-height: 1.5; }
+
+.sk-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.sk-row:first-child { border-top: 0; }
+.sk-name b { display: block; color: var(--navy); font-size: 15.5px; }
+.sk-name small { color: var(--blue); font-size: 12px; }
+.seg { display: inline-flex; background: #f1f4fa; border-radius: 12px; padding: 4px; gap: 4px; flex: none; }
+.seg button { font: 600 13.5px var(--font); color: var(--text); background: none; border: 0; border-radius: 9px; padding: 8px 14px; cursor: pointer; transition: .15s; }
+.seg button:hover { background: #fff; }
+.seg .lv0.on { background: #fff; color: #6b7690; box-shadow: 0 2px 6px rgba(24, 56, 140, .12); }
+.seg .lv1.on { background: #ffb547; color: #fff; }
+.seg .lv2.on { background: #16a07a; color: #fff; }
+
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: p; }
+.plan li { display: flex; gap: 16px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); }
+.plan li.p0 { border-left: 4px solid #e2574c; }
+.plan li.p1 { border-left: 4px solid #ffb547; }
+.plan li.done { border-left: 4px solid #16a07a; }
+.plan .when { flex: none; width: 112px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: 2px; }
+.plan .p0 .when { color: #c23d33; } .plan .p1 .when { color: #a35f0c; }
+.plan b { color: var(--navy); font-size: 15px; }
+.plan p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; }
+.sg-note { display: flex; gap: 8px; align-items: flex-start; }
+
+.close-row { display: block; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; margin-top: 4px; }
+.close-row:hover { background: #f6f9ff; border-color: var(--line); }
+.close-row.cur { background: var(--blue-50); border-color: #c9d8fb; }
+.close-row .lbl { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.close-row b { display: block; color: var(--navy); font-size: 14px; }
+.close-row small { color: var(--muted); font-size: 12px; }
+.close-row em { font-style: normal; font-weight: 700; color: var(--blue); }
+.close-row .bar { margin-top: 8px; }
+
+@media (max-width: 1280px) { .sg-head { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .sg-grid { grid-template-columns: 1fr; }
+  .readiness { flex-direction: column; text-align: center; }
+  .legend3 { justify-content: center; }
+  .sk-row { flex-direction: column; align-items: flex-start; }
+  .plan li { flex-direction: column; gap: 6px; }
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Skill Gap Analysis · Edu Path AI</title>
+  <meta name="description" content="Compare the skills a career needs with the skills you have, and get a plan to close the gap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/skillgap.css">
+</head>
+<body class="quiz-page" data-auth="required">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-3M11 16v-6M15 16v-4M19 16V8"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="avatar avatar-initials" href="dashboard.html" aria-label="My dashboard" data-initials><svg><use href="#i-user"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main class="dash">
+  <aside class="card dash-side" id="side" aria-label="Features"></aside>
+
+  <div class="dash-center">
+    <section class="card sg-head">
+      <div>
+        <span class="eyebrow sm">Skill Gap Analysis</span>
+        <h1>What do you need to learn for your career?</h1>
+        <p class="muted">Pick a career, rate the skills it needs, and get a plan for the ones you're missing.</p>
+      </div>
+      <label class="career-pick">
+        <span>Target career</span>
+        <select id="career-select" aria-label="Target career"></select>
+        <small id="career-hint" class="muted"></small>
+      </label>
+    </section>
+
+    <section class="sg-grid">
+      <article class="card readiness">
+        <div class="ring lg" id="ready-ring" style="--p:0"><span><b id="ready-pct">0%</b><small>ready</small></span></div>
+        <div>
+          <h2 id="ready-label">—</h2>
+          <p class="muted" id="ready-desc"></p>
+          <div class="legend3"><span class="l2" id="n2">0 confident</span><span class="l1" id="n1">0 learning</span><span class="l0" id="n0">0 not yet</span></div>
+        </div>
+      </article>
+
+      <article class="card how-sg">
+        <h3><svg><use href="#i-info"/></svg>How this works</h3>
+        <ol>
+          <li>Each career needs a few <b>core skills</b>.</li>
+          <li>You rate yourself: <b>Not yet</b>, <b>Learning</b> or <b>Confident</b>. Some ratings start from your questionnaire answers.</li>
+          <li>The <b>gap</b> is what's left - your action plan, with a first step for each skill.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="card">
+      <header class="sec-head"><span class="q-icon small"><svg><use href="#i-chart"/></svg></span>
+        <div><h2>Skills this career needs</h2><p class="muted">Be honest - this is for you, not a test.</p></div></header>
+      <div id="skill-rows"></div>
+    </section>
+
+    <section class="card">
+      <header class="sec-head"><span class="q-icon small"><svg><use href="#i-flag"/></svg></span>
+        <div><h2>Your action plan</h2><p class="muted">Close the gap one skill at a time, starting at the top.</p></div></header>
+      <ol class="plan" id="plan"></ol>
+    </section>
+
+    <p class="fine sg-note"><svg><use href="#i-info"/></svg><span id="sg-note">Typical skills per career (curated guidance, not verified). Your ratings are self-assessed and saved only in this browser.</span></p>
+  </div>
+
+  <aside class="dash-right">
+    <section class="card">
+      <header class="sec-head"><span class="q-icon small"><svg><use href="#i-target"/></svg></span>
+        <div><h2>Careers you're closest to</h2><p class="muted">Using the skills you've rated so far</p></div></header>
+      <div id="closest"></div>
+    </section>
+  </aside>
+
+  <section class="card error-card" id="sg-error" hidden>
+    <h1>We couldn't reach the Edu Path server</h1>
+    <p class="muted" id="sg-err-msg"></p>
+    <pre>python -m uvicorn backend.main:app --reload</pre>
+  </section>
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/skillgap.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Explore Fields · Edu Path AI</title>
+  <meta name="description" content="Explore 7 academic fields, find a career that fits you and the degree programs that lead to it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/fields.css">
+</head>
+<body class="quiz-page" data-auth="required">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="fields.html" aria-current="page">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="avatar avatar-initials" href="dashboard.html" aria-label="My dashboard" data-initials><svg><use href="#i-user"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main class="page fields-page">
+
+  <!-- MODE 1: all fields -->
+  <section id="view-grid" hidden>
+    <div class="grid-head">
+      <div>
+        <h1 class="h2 big">Explore 7 academic fields</h1>
+        <p class="sub">See what each field is about, the careers it leads to and its degree programs. Pick one to find the career that fits you.</p>
+      </div>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search fields, careers or programs"></label>
+    </div>
+    <div class="field-grid" id="field-grid"></div>
+  </section>
+
+  <!-- MODE 2: one field - career conversation -->
+  <section id="view-field" hidden>
+    <a class="back-link" href="fields.html"><svg><use href="#i-back"/></svg>All fields</a>
+    <div class="career-layout">
+      <aside class="card field-side" id="field-side"></aside>
+
+      <div class="convo-col">
+        <article class="card convo" id="convo">
+          <header class="convo-head">
+            <span class="q-icon small"><svg><use href="#i-spark"/></svg></span>
+            <div><h2>Let's find your career</h2><p class="muted" id="convo-progress">A few quick questions</p></div>
+          </header>
+          <div class="progress"><span class="progress-fill" id="convo-bar"></span></div>
+          <div class="thread" id="thread" aria-live="polite"></div>
+          <div class="thinking" id="thinking" hidden><span></span><span></span><span></span></div>
+          <div class="answer-opts" id="answer-opts"></div>
+          <footer class="convo-foot">
+            <button class="link-btn" id="btn-undo" hidden><svg style="width:16px;height:16px;vertical-align:-3px"><use href="#i-back"/></svg> Change last answer</button>
+            <span class="src-note" id="src-note"></span>
+          </footer>
+        </article>
+
+        <div id="result" hidden></div>
+      </div>
+
+      <aside class="card live" id="live">
+        <h3>Careers that fit you</h3>
+        <p class="muted small">Updates as you answer</p>
+        <div id="live-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="card error-card" id="view-error" hidden>
+    <h1>We couldn't reach the Edu Path server</h1>
+    <p class="muted" id="err-msg"></p>
+    <p class="muted">Start it from the project folder and keep the terminal open:</p>
+    <pre>python -m uvicorn backend.main:app --reload</pre>
+    <p class="muted">Then open <a href="http://127.0.0.1:8000/fields.html" style="color:var(--blue);font-weight:600">http://127.0.0.1:8000</a>.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+  <div>© 2026 Edu Path AI · Final Year Project, Riphah International University</div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/fields.js"></script>
+</body>
+</html>

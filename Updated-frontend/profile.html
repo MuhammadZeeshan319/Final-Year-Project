@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>My Profile · Edu Path AI</title>
+  <meta name="description" content="Your student profile: academic background, interests, skills and goals.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/dark-app.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body class="dark" data-auth="required">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Edu Path AI home"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-cta-mobile"><a class="btn btn-primary" href="dashboard.html">My Dashboard <svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <a class="btn btn-primary nav-cta" href="dashboard.html">My Dashboard <svg><use href="#i-arrow"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<div class="app-side">
+  <aside class="card dash-side" id="side" aria-label="Menu"></aside>
+  <main class="pf">
+  <nav id="jbar" class="jbar" data-stage="profile"></nav>
+
+  <section class="pf-head card">
+    <span class="pf-av" id="pf-av">?</span>
+    <div class="pf-id">
+      <span class="pill">Stage 1 · Your profile</span>
+      <h1 id="pf-name">Student</h1>
+      <p id="pf-email"></p>
+    </div>
+    <div class="pf-done">
+      <span class="ring-box"><svg class="pf-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="pf-ring-fill" id="pf-ring" cx="22" cy="22" r="18"/></svg><b id="pf-pct">0%</b></span>
+      <small id="pf-pct-sub">Profile complete</small>
+    </div>
+    <a class="btn btn-ghost" href="questionnaire.html?review=1"><svg><use href="#i-edit"/></svg>Edit Profile</a>
+  </section>
+
+  <p class="pf-loading muted" id="pf-loading">Loading your profile…</p>
+  <section class="pf-grid" id="pf-grid" aria-label="Your answers"></section>
+
+  <section class="pf-next card" id="pf-next">
+    <div>
+      <h2 id="pf-next-title">Next: see your recommended fields</h2>
+      <p id="pf-next-text">The AI used these answers to rank 7 academic fields. See your top 3 and why each one fits you.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" id="pf-next-btn" href="results.html">See My Recommended Fields <svg><use href="#i-arrow"/></svg></a>
+  </section>
+</main>
+</div>
+
+<footer class="site-foot">
+  <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+  <div>© 2026 Edu Path AI · Final Year Project, Riphah International University</div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

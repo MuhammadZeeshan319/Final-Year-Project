@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>About · Edu Path AI</title>
+  <meta name="description" content="Edu Path AI is a Final Year Project at Riphah International University helping intermediate students choose the right academic field.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="quiz-page">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-check-sq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 1 1 4 0v4M11 10V4a2 2 0 1 1 4 0v6M15 10V6a2 2 0 1 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L3 14a2 2 0 0 1 3.4-2L8 14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a class="active" href="about.html" aria-current="page">About</a></li>
+    </ul>
+    <a class="avatar avatar-initials" href="dashboard.html" aria-label="My dashboard" data-initials><svg><use href="#i-user"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="split-hero">
+    <div>
+      <span class="eyebrow sm">Final Year Project</span>
+      <h1>Built to help every student choose with confidence</h1>
+      <p>A Final Year Project at Riphah International University, Faculty of Computing — for students in Pakistan who have just finished intermediate.</p>
+    </div>
+    <div class="hero-art">
+      <img src="images/about-hero.png" alt="" onerror="this.remove()">
+      <svg class="art-svg" viewBox="0 0 420 300" aria-hidden="true">
+        <ellipse cx="210" cy="250" rx="190" ry="40" fill="#e3ecff"/>
+        <path d="M210 260 C 150 230, 90 225, 30 240" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M210 260 C 270 230, 330 225, 392 240" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M210 262 L 210 290" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+        <rect x="203" y="36" width="14" height="222" rx="5" fill="#0b1533"/>
+        <g font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#fff">
+          <path d="M217 52h118l20 18-20 18H217z" fill="#1f5ef6"/><text x="236" y="76">Field</text>
+          <path d="M203 104H85l-20 18 20 18h118z" fill="#16a07a"/><text x="96" y="128">Program</text>
+          <path d="M217 156h148l20 18-20 18H217z" fill="#6a59e6"/><text x="234" y="180">University</text>
+        </g>
+        <g fill="#b9cdfa"><circle cx="70" cy="60" r="5"/><circle cx="360" cy="230" r="4"/><circle cx="48" cy="190" r="3"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="card mission">
+    <div class="mission-text">
+      <h2 class="h2"><svg style="width:30px;height:30px;color:var(--blue)"><use href="#i-target"/></svg>Our mission</h2>
+      <p>Every year thousands of students finish FSc, ICS, I.Com or FA and must pick a field with little guidance.
+        Edu Path brings together what they study, enjoy and hope to become — and shows them which fields fit, and why.</p>
+    </div>
+    <div class="mini-card"><span class="icon-sq orange"><svg><use href="#i-puzzle"/></svg></span>
+      <h3>The problem</h3><p>Information is scattered across university sites, counsellors and word of mouth.</p></div>
+    <div class="mini-card"><span class="icon-sq pink"><svg><use href="#i-chip"/></svg></span>
+      <h3>Our approach</h3><p>An AI model trained on real students, combined with your own answers.</p></div>
+    <div class="mini-card"><span class="icon-sq green"><svg><use href="#i-flag"/></svg></span>
+      <h3>The goal</h3><p>Field → program → university, chosen with confidence and clear reasons.</p></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><svg><use href="#i-users"/></svg><h2 class="h2">The team</h2></div>
+    <div class="team">
+      <div class="card member"><span class="ini c1">FA</span><h3>Farhan Ahmed</h3><p>Team Lead · Frontend · System Testing</p></div>
+      <div class="card member"><span class="ini c2">SA</span><h3>Subhan Ahmed</h3><p>ML Developer · Research Lead · Datasets</p></div>
+      <div class="card member"><span class="ini c3">MZ</span><h3>Muhammad Zeeshan</h3><p>Backend · NLP · Data Pipeline</p></div>
+      <div class="card member lead"><span class="ini c4">NK</span><h3>Mr. Nadeem Khan</h3><p>Project Supervisor · Lecturer</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><svg><use href="#i-db"/></svg><h2 class="h2">Where our data comes from</h2></div>
+    <div class="sources">
+      <div class="card source"><span class="icon-sq"><svg><use href="#i-db"/></svg></span>
+        <h3>HSLS:09</h3><p>High School Longitudinal Study, US National Center for Education Statistics. 10,585 real students followed from school into higher education — used to train the AI.</p>
+        <span class="tag">In use</span></div>
+      <div class="card source"><span class="icon-sq green"><svg><use href="#i-award"/></svg></span>
+        <h3>HEC Pakistan</h3><p>The Higher Education Commission's list of recognised universities and degree programs.</p>
+        <span class="tag tag-soon">Next semester</span></div>
+      <div class="card source"><span class="icon-sq violet"><svg><use href="#i-globe"/></svg></span>
+        <h3>Official university websites</h3><p>Programs, fees, eligibility and deadlines, each stored with the date it was last verified.</p>
+        <span class="tag tag-soon">Next semester</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><svg><use href="#i-shield"/></svg><h2 class="h2">Our promise</h2></div>
+    <div class="promise">
+      <div class="card"><span class="icon-sq green"><svg><use href="#i-check-sq"/></svg></span>
+        <div><h3>Real data only</h3><p>No generated or synthetic records. We screened 10 datasets and rejected 8 that failed our checks.</p></div></div>
+      <div class="card"><span class="icon-sq"><svg><use href="#i-bulb"/></svg></span>
+        <div><h3>Explains every recommendation</h3><p>Each result lists the answers that pushed a field up or pulled it down.</p></div></div>
+      <div class="card"><span class="icon-sq violet"><svg><use href="#i-hand"/></svg></span>
+        <div><h3>Honest about limits</h3><p>Our measured accuracy and known limitations are published on <a href="how-it-works.html" style="color:var(--blue)">How It Works</a>.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+  <div>© 2026 Edu Path AI · Final Year Project, Riphah International University</div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>Find My Path · Edu Path AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="quiz-page" data-auth="required">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fields.html">Explore Fields</a></li>
+      <li><a href="universities.html">Universities</a></li>
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="avatar avatar-initials" href="dashboard.html" aria-label="My dashboard" data-initials><svg><use href="#i-user"/></svg></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main class="quiz-main">
+
+  <!-- 1. Intro -->
+  <section class="screen" id="screen-intro" hidden>
+    <div class="intro card">
+      <div class="intro-art" aria-hidden="true">
+        <img src="images/intro-student.png" alt="" onerror="this.remove()">
+        <span class="orb o1">🎓</span><span class="orb o2">💻</span><span class="orb o3">🏛️</span><span class="orb o4">⚙️</span>
+        <span class="intro-compass">🧭</span>
+      </div>
+      <div class="intro-text">
+        <h1>Find your path<br>in <span class="accent">2 minutes</span></h1>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg><span id="intro-count">12 quick questions</span></li>
+          <li><svg><use href="#i-check"/></svg>No typing, just tap</li>
+          <li><svg><use href="#i-check"/></svg>See why each field fits you</li>
+        </ul>
+        <button class="btn btn-primary btn-lg btn-block" id="btn-start">Start <svg><use href="#i-arrow"/></svg></button>
+        <button class="link-btn" id="btn-resume" hidden>Continue where you left off</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Questions -->
+  <section class="screen" id="screen-quiz" hidden>
+    <div class="stepper-wrap">
+      <ol class="stepper" id="stepper"></ol>
+      <div class="progress"><span class="progress-fill" id="progress-fill"></span></div>
+      <p class="progress-text" id="progress-text"></p>
+    </div>
+    <div class="quiz-grid">
+      <article class="card q-card" id="q-card" aria-live="polite">
+        <header class="q-head">
+          <span class="q-icon" id="q-icon"></span>
+          <div>
+            <h1 class="q-title" id="q-title"></h1>
+            <p class="q-hint" id="q-hint"></p>
+          </div>
+        </header>
+        <div id="q-options" role="radiogroup"></div>
+        <p class="milestone" id="milestone" hidden></p>
+        <footer class="q-foot">
+          <button class="btn btn-outline btn-back" id="btn-back"><svg><use href="#i-back"/></svg> Back</button>
+          <button class="link-btn" id="btn-skip">Skip</button>
+        </footer>
+      </article>
+      <aside class="card profile-card">
+        <header class="profile-head">
+          <span class="q-icon small"><svg><use href="#i-user"/></svg></span>
+          <h2>Your profile so far</h2>
+        </header>
+        <p class="muted">This helps us give you better recommendations.</p>
+        <div class="chips" id="profile-chips"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. Review -->
+  <section class="screen" id="screen-review" hidden>
+    <div class="review card">
+      <h1>Review your answers</h1>
+      <p class="muted">Take a moment to check your responses. You can edit anything before we find your best matches.</p>
+      <div id="review-groups"></div>
+      <button class="btn btn-primary btn-lg btn-block" id="btn-submit">See my results <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 4. Loading -->
+  <section class="screen" id="screen-loading" hidden>
+    <div class="loading card">
+      <div class="ring-spin" aria-hidden="true"><span>🧠</span></div>
+      <h1>Analysing your profile…</h1>
+      <p class="muted">Our AI is reviewing your answers to find the academic fields that fit you best.</p>
+      <ol class="steps" id="load-steps">
+        <li>Reading your answers</li>
+        <li>Comparing with 10,585 students</li>
+        <li>Ranking fields</li>
+      </ol>
+      <p class="almost">✦ Almost there! <small>Great things are coming.</small></p>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <section class="screen" id="screen-error" hidden>
+    <div class="card error-card">
+      <h1>We couldn't reach the Edu Path server</h1>
+      <p class="muted" id="error-msg"></p>
+      <p class="muted">The backend is not running. Open a terminal in the project folder (the one containing
+        <code>backend</code> and <code>frontend</code>), run this and keep the terminal open:</p>
+      <pre>python -m uvicorn backend.main:app --reload</pre>
+      <p class="muted">Then open <a href="http://127.0.0.1:8000" style="color:var(--blue);font-weight:600">http://127.0.0.1:8000</a> and press Try again.</p>
+      <button class="btn btn-primary" id="btn-retry">Try again</button>
+    </div>
+  </section>
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

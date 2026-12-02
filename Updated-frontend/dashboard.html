@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <title>My Dashboard · Edu Path AI</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/dash.css">
+</head>
+<body class="dark db-page" data-auth="required">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 7V5.5A1.5 1.5 0 0 0 14.5 4h-5A1.5 1.5 0 0 0 8 5.5V7M3 12.5h18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></symbol>
+    <symbol id="i-journey" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7 6.5 15.8M13.5 7l4 8.8M7.5 18h9"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<div class="db">
+  <!-- ===== sidebar ===== -->
+  <aside class="db-side" id="db-side" aria-label="Dashboard menu">
+    <a class="db-logo" href="index.html" aria-label="Edu Path AI home"><img src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <nav id="side" class="db-nav"></nav>
+    <span class="db-side-art" aria-hidden="true"><i class="o"></i><i class="p"></i></span>
+  </aside>
+  <div class="db-scrim" id="db-scrim" hidden></div>
+
+  <div class="db-body">
+    <!-- ===== top bar ===== -->
+    <header class="db-top">
+      <button class="db-menu-btn" id="db-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="db-side"><svg><use href="#i-menu"/></svg></button>
+      <a class="db-step-pill" id="db-step-pill" href="#journey"><svg><use href="#i-journey"/></svg><span id="db-step-text">Your journey</span></a>
+      <div class="db-user">
+        <button class="db-user-btn" id="db-user-btn" aria-haspopup="menu" aria-expanded="false">
+          <span class="db-av" id="db-av">?</span>
+          <span class="db-user-txt"><b id="db-name">Student</b><small>Student</small></span>
+          <svg class="db-caret"><use href="#i-down"/></svg>
+        </button>
+        <div class="db-menu" id="db-menu" role="menu" hidden>
+          <p class="db-menu-mail" id="db-email"></p>
+          <a role="menuitem" href="profile.html"><svg><use href="#i-user"/></svg>My answers</a>
+          <a role="menuitem" href="index.html"><svg><use href="#i-home"/></svg>Home page</a>
+          <button role="menuitem" id="db-logout"><svg><use href="#i-logout"/></svg>Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="db-grid">
+      <main class="db-main">
+        <!-- welcome -->
+        <section class="db-welcome">
+          <h1>Welcome Back, <span class="grad-purple" id="db-first">Student</span>! <span class="wave" aria-hidden="true">👋</span></h1>
+          <p>Continue your academic journey with AI-powered guidance.</p>
+          <span class="db-deco" aria-hidden="true"><i class="dot"></i><i class="half-p"></i><i class="half-o"></i></span>
+        </section>
+
+        <!-- summary cards (all values from the student's saved data) -->
+        <section class="db-stats" aria-label="Your progress">
+          <article class="stat s-purple">
+            <header><span class="st-ic"><svg><use href="#i-book"/></svg></span>Profile Status</header>
+            <div class="st-row st-row-ring">
+              <span class="ring-box"><svg class="st-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17"/><circle class="st-ring-fill" id="st-ring" cx="22" cy="22" r="17"/></svg><b id="st-profile">0%</b></span>
+              <small id="st-profile-sub">Not started</small></div>
+          </article>
+          <article class="stat s-orange">
+            <header><span class="st-ic"><svg><use href="#i-layers"/></svg></span>Fields Explored</header>
+            <b id="st-fields">0</b><small>with career questions</small>
+          </article>
+          <article class="stat s-cyan">
+            <header><span class="st-ic"><svg><use href="#i-cap"/></svg></span>Programs Saved</header>
+            <b id="st-programs">0</b><small>in your shortlist</small>
+          </article>
+          <article class="stat s-pink">
+            <header><span class="st-ic"><svg><use href="#i-brief"/></svg></span>Career Match</header>
+            <b id="st-career">—</b><small id="st-career-sub">Not found yet</small>
+          </article>
+        </section>
+
+        <!-- field match chart: the model's real scores for all 7 fields -->
+        <section class="db-panel db-chart" aria-labelledby="chart-title">
+          <header class="db-panel-head">
+            <h2 id="chart-title"><svg><use href="#i-bars"/></svg>Your Field Match</h2>
+            <span class="db-chip" id="chart-chip">From your questionnaire</span>
+          </header>
+          <div id="chart"></div>
+        </section>
+
+        <!-- the three stages -->
+        <section class="db-cards" aria-label="Your recommendations">
+          <a class="dcard dc-pink" id="dc-fields" href="results.html">
+            <svg class="dc-ic"><use href="#i-target"/></svg>
+            <h3>Academic<br>Fields</h3><p>Fields that match your profile.</p>
+            <span class="dc-go"><svg><use href="#i-arrow"/></svg></span>
+            <svg class="dc-art" viewBox="0 0 160 120" aria-hidden="true">
+              <g transform="rotate(-12 80 60)"><rect x="30" y="64" width="110" height="26" rx="6" fill="#ffd6e6"/><rect x="30" y="64" width="110" height="8" rx="4" fill="#fff"/><rect x="34" y="72" width="102" height="14" fill="#ff9cc2"/></g>
+              <g transform="rotate(-12 80 60)"><rect x="22" y="36" width="104" height="28" rx="6" fill="#ff6fa8"/><rect x="22" y="36" width="104" height="9" rx="4" fill="#ffd6e6"/><rect x="26" y="45" width="96" height="14" fill="#e84a8a"/></g>
+            </svg>
+          </a>
+          <a class="dcard dc-cyan" id="dc-career" href="fields.html">
+            <svg class="dc-ic"><use href="#i-brief"/></svg>
+            <h3>Career<br>Paths</h3><p>Careers that fit you in your field.</p>
+            <span class="dc-go"><svg><use href="#i-arrow"/></svg></span>
+            <svg class="dc-art" viewBox="0 0 160 120" aria-hidden="true">
+              <circle cx="78" cy="66" r="46" fill="#e9fbff"/><circle cx="78" cy="66" r="34" fill="#a879ff"/><circle cx="78" cy="66" r="22" fill="#e9fbff"/><circle cx="78" cy="66" r="11" fill="#7c4dff"/>
+              <path d="M80 64 140 18" stroke="#3b2a7a" stroke-width="5" stroke-linecap="round"/><path d="m132 12 14-4-4 14z" fill="#3b2a7a"/>
+            </svg>
+          </a>
+          <a class="dcard dc-orange" id="dc-programs" href="programs.html">
+            <svg class="dc-ic"><use href="#i-cap"/></svg>
+            <h3>Degree<br>Programs</h3><p>Programs matched to your career.</p>
+            <span class="dc-go"><svg><use href="#i-arrow"/></svg></span>
+            <svg class="dc-art" viewBox="0 0 160 120" aria-hidden="true">
+              <rect x="34" y="78" width="104" height="18" rx="5" fill="#fff3e0"/><rect x="40" y="62" width="92" height="18" rx="5" fill="#ffd28a"/>
+              <path d="M86 18 140 40 86 62 32 40z" fill="#3a2a5e"/><path d="M58 50v16c14 10 42 10 56 0V50L86 62z" fill="#2b1f47"/><path d="M140 40v24" stroke="#ffd28a" stroke-width="4"/><circle cx="140" cy="68" r="5" fill="#ffd28a"/>
+            </svg>
+          </a>
+        </section>
+
+        <a class="db-all" href="fields.html">Explore All Fields <svg><use href="#i-arrow"/></svg></a>
+      </main>
+
+      <!-- ===== right panel ===== -->
+      <aside class="db-right" aria-label="Guidance">
+        <section class="db-ai">
+          <h2><svg><use href="#i-sparkle"/></svg>AI Academic Guidance</h2>
+          <p>Get personalized academic recommendations based on your profile.</p>
+          <p class="db-next" id="db-next-txt"></p>
+          <svg class="db-robot" viewBox="0 0 140 140" aria-hidden="true">
+            <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dcef"/></linearGradient></defs>
+            <ellipse cx="70" cy="128" rx="34" ry="6" fill="rgba(0,0,0,.25)"/>
+            <rect x="42" y="94" width="56" height="30" rx="14" fill="url(#rb)"/>
+            <rect x="24" y="44" width="92" height="62" rx="28" fill="url(#rb)"/>
+            <rect x="34" y="56" width="72" height="38" rx="19" fill="#1d1640"/>
+            <ellipse cx="56" cy="75" rx="7" ry="8" fill="#b48cff"><animate attributeName="ry" values="8;1;8" dur="4s" begin="1s" repeatCount="indefinite" keyTimes="0;.05;.1"/></ellipse>
+            <ellipse cx="84" cy="75" rx="7" ry="8" fill="#b48cff"><animate attributeName="ry" values="8;1;8" dur="4s" begin="1s" repeatCount="indefinite" keyTimes="0;.05;.1"/></ellipse>
+            <rect x="16" y="66" width="10" height="20" rx="5" fill="#cfd3ea"/><rect x="114" y="66" width="10" height="20" rx="5" fill="#cfd3ea"/>
+            <path d="M70 14 112 30 70 46 28 30z" fill="#2b2250"/><path d="M48 38v10c12 8 32 8 44 0V38L70 46z" fill="#211a3f"/>
+            <path d="M112 30v18" stroke="#ffaa35" stroke-width="3"/><circle cx="112" cy="51" r="4" fill="#ffaa35"/>
+          </svg>
+          <a class="btn btn-primary db-continue" id="db-continue" href="questionnaire.html">Continue Your Journey <svg><use href="#i-arrow"/></svg></a>
+        </section>
+
+        <section class="db-panel db-journey" id="journey" aria-labelledby="j-title">
+          <header class="db-panel-head">
+            <h2 id="j-title"><svg><use href="#i-journey"/></svg>Your Journey</h2>
+            <span class="db-chip" id="j-step"></span>
+          </header>
+          <ol class="tl" id="timeline"></ol>
+        </section>
+
+        <section class="db-panel db-history" id="history-box" hidden aria-labelledby="h-title">
+          <header class="db-panel-head"><h2 id="h-title"><svg><use href="#i-history"/></svg>Saved Results</h2></header>
+          <ul class="hist" id="history"></ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
