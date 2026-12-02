@@ -5,3 +5,41 @@ venv/
 node_modules/
 dist/
 *.csv
+# ---- not in this repository ----
+
+# datasets: 1 GB (GitHub limit is 100 MB per file); public data - rebuild with scripts/ (see README)
+datasets/
+
+# project documents contain personal details (phone numbers, SAP IDs, emails)
+docs/
+
+# local database: user accounts and password hashes - NEVER commit
+backend/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Python / tooling ----
+*.py[cod]
+.pytest_cache/
+env/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+
+# Neon tooling (local project link, agent skills) - not part of the app
+.neon
+.agents/
+neon.ts
+package.json
+package-lock.json
