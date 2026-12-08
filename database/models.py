@@ -9,6 +9,7 @@ Edu Path tables. All are created automatically on startup (database.migrate.init
   assessments    activity history: kind = field | career | programs | skillgap | university
   journeys       ONE ROW PER FIELD a student explores: its career answers and result, its program profile and
                  recommendation, and the programs shortlisted for it - a second field gets its own row
+  feedback       complaints, feedback, problem reports and suggestions; status, the admin's reply
 """
 from datetime import datetime
 
@@ -31,6 +32,8 @@ class User(Base):
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     avatar: Mapped[str | None] = mapped_column(Text, nullable=True)  # data:image/...;base64 (resized, max ~200 KB)
+    auth_provider: Mapped[str] = mapped_column(String(20), default="password", server_default=text("'password'"))
+    google_id: Mapped[str | None] = mapped_column(String(64), nullable=True, unique=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -87,5 +90,26 @@ class Journey(Base):
     program_inputs: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # marks, preferences, own words
     program_result: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # the full recommendation shown
     shortlist: Mapped[list | None] = mapped_column(JSON, nullable=True)  # programs the student saved for THIS field
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
+
+
+class Feedback(Base):
+    """A complaint, feedback, problem report or suggestion. From a logged-in student (user_id set) or a visitor
+    (user_id empty, email typed in). Admins read it on the admin dashboard and can reply; the reply is emailed."""
+    __tablename__ = "feedback"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    email: Mapped[str] = mapped_column(String(255), index=True)
+    kind: Mapped[str] = mapped_column(String(20))         # complaint | feedback | problem | suggestion
+    topic: Mapped[str] = mapped_column(String(30))        # field | careers | programs | skillgap | account | other
+    message: Mapped[str] = mapped_column(Text)
+    rating: Mapped[int | None] = mapped_column(Integer, nullable=True)  # 1-5, feedback only
+    page: Mapped[str | None] = mapped_column(String(120), nullable=True)  # the page it was sent from
+    status: Mapped[str] = mapped_column(String(20), default="new", index=True)  # new | in_progress | resolved
+    admin_reply: Mapped[str | None] = mapped_column(Text, nullable=True)
+    replied_by: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    replied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)

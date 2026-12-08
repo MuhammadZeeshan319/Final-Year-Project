@@ -23,6 +23,12 @@ def init_db():
                              f"{'TIMESTAMP WITH TIME ZONE' if engine.dialect.name == 'postgresql' else 'DATETIME'}"))
         if "avatar" not in have:
             con.execute(text("ALTER TABLE users ADD COLUMN avatar TEXT"))
+        # databases made before "Continue with Google" existed (e.g. the deployed Neon database)
+        if "auth_provider" not in have:
+            con.execute(text("ALTER TABLE users ADD COLUMN auth_provider VARCHAR(20) NOT NULL DEFAULT 'password'"))
+        if "google_id" not in have:
+            con.execute(text("ALTER TABLE users ADD COLUMN google_id VARCHAR(64)"))
+        con.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_users_google_id ON users (google_id)"))
         # journeys made before per-field shortlists existed
         if "shortlist" not in {c["name"] for c in inspect(engine).get_columns("journeys")}:
             con.execute(text("ALTER TABLE journeys ADD COLUMN shortlist JSON"))
