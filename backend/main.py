@@ -93,6 +93,10 @@ def predict_field(req: FieldRequest, user=Depends(auth.optional_user), db=Depend
     unknown = sorted(set(req.answers) - known)
     if unknown:
         raise HTTPException(422, f"Unknown question id(s): {unknown}")
+    # The favourite subject cannot also be the least favourite one. If both are the same, the least-favourite
+    # answer is ignored (treated as not answered). Tested with 5x5 CV on HSLS: accuracy unchanged.
+    if req.answers.get("least_subject") and req.answers.get("least_subject") == req.answers.get("fav_subject"):
+        req.answers.pop("least_subject")
     try:
         row = Q.answers_to_hsls(req.answers)
     except ValueError as e:
