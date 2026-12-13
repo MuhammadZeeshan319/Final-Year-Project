@@ -1,4 +1,4 @@
-// Edu Path AI - info pages: live model numbers (how-it-works), progress strip (universities), bar animation.
+// Edu Path AI - info pages: live model numbers (how-it-works), bar animation.
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 
@@ -24,22 +24,6 @@ if (document.querySelector("[data-m]")) {
     fillModelInfo(m);
     document.querySelectorAll("[data-shown]").forEach(grow); // bars already on screen take the measured value
   }).catch(() => {});
-}
-
-// Universities page: "Your path so far" reflects what this student has actually done
-const strip = document.getElementById("path");
-if (strip) {
-  const result = EP.store.get("ep_result");
-  const shortlist = EP.store.get("ep_shortlist") || [];
-  const field = document.getElementById("ps-field"), prog = document.getElementById("ps-prog");
-  if (result?.result) {
-    field.querySelector("small").textContent = `Completed · ${EP.field(result.result.top_fields[0].field).name}`;
-  } else {
-    field.classList.add("todo");
-    field.querySelector("small").innerHTML = '<a href="questionnaire.html">Start here →</a>';
-  }
-  if (shortlist.length) prog.querySelector("small").textContent = `${shortlist.length} shortlisted`;
-  else if (!result?.result) { prog.classList.add("todo"); prog.querySelector("small").textContent = "After your field"; }
 }
 
 // grow bars when they scroll into view
