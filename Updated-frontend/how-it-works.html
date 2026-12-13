@@ -5,223 +5,212 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <title>How It Works · Edu Path AI</title>
-  <meta name="description" content="How Edu Path AI turns 12 questions into a ranked list of academic fields, how accurate it is, and its limits.">
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="How Edu Path AI turns 12 questions into your best-fit academic fields, careers and degree programs, and how accurate it is.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/info.css">
-  <link rel="stylesheet" href="css/dark.css">
-  <link rel="stylesheet" href="css/dark-app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/sections.css">
 </head>
-<body class="dark">
+<body class="ln">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></symbol>
-    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3 3 0 0 0 6.6 6.1 3 3 0 0 0 4.5 11a3 3 0 0 0 1.4 4.6A3 3 0 0 0 9.5 21a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3a3 3 0 0 1 2.9 3.1 3 3 0 0 1 2.1 4.9 3 3 0 0 1-1.4 4.6A3 3 0 0 1 14.5 21a2.5 2.5 0 0 1-2.5-2.5"/></symbol>
-    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
-    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   </defs>
 </svg>
 
-<header class="nav-wrap">
+<header class="top">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="Edu Path AI home"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <a class="brand" href="index.html" aria-label="Edu Path AI home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 2 11.5 16 18l14-6.5z"/><path d="M8 15v6.5c4.5 3.4 11.5 3.4 16 0V15l-8 3.7z"/></svg>
+      Edu Path AI
+    </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="fields.html">Explore Fields</a></li>
       <li><a href="universities.html">Universities</a></li>
-      <li><a class="active" href="how-it-works.html" aria-current="page">How It Works</a></li>
+      <li><a href="how-it-works.html" aria-current="page">How It Works</a></li>
       <li><a href="about.html">About</a></li>
-      <li class="nav-cta-mobile"><a class="btn btn-primary" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a></li>
     </ul>
-    <a class="btn btn-primary nav-cta" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+    <a class="btn btn-mark nav-cta" href="?auth=signup&next=questionnaire.html" data-get-started>Find My Path</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg><use href="#i-menu"/></svg>
+    </button>
   </nav>
 </header>
 
-<main class="wrap">
-  <!-- ===== Hero ===== -->
-  <section class="ihero blue" aria-labelledby="h-title">
-    <div class="ihero-copy">
-      <span class="pill ld" style="--d:.05s"><svg><use href="#i-sparkle"/></svg>AI-powered guidance</span>
-      <h1 id="h-title" class="ld" style="--d:.15s">How Edu Path<br><span class="hl">Finds Your Path</span></h1>
-      <p class="ld" style="--d:.28s">From 12 quick questions to your best-fit academic fields — and the reasons behind them.</p>
-      <div class="ihero-actions ld" style="--d:.4s">
-        <a class="btn btn-primary btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-outline btn-lg" href="#accuracy"><svg><use href="#i-target"/></svg>See the Accuracy</a>
+<main>
+  <!-- ===== hero ===== -->
+  <div class="u-top">
+    <section class="u-hero" aria-labelledby="h-title">
+      <div class="u-copy">
+        <h1 id="h-title">How Edu Path <span class="hl">Finds Your Path</span></h1>
+        <p class="u-lead">From 12 quick questions to your best-fit academic fields, with the reasons behind them.</p>
+        <div class="u-actions">
+          <a class="btn btn-mark btn-lg" href="?auth=signup&next=questionnaire.html" data-get-started>Find My Path <svg class="btn-ic"><use href="#i-arrow"/></svg></a>
+          <button type="button" class="btn btn-mark btn-lg btn-video" data-video-open><svg class="ic"><use href="#i-play"/></svg>See How It Works</button>
+          <a class="btn btn-line btn-lg" href="#accuracy"><svg class="ic"><use href="#i-target"/></svg>See the Accuracy</a>
+        </div>
       </div>
-    </div>
-
-    <div class="ihero-art" aria-hidden="true">
-      <div class="compass-wrap">
-        <svg class="compass" viewBox="0 0 400 420">
-          <defs>
-            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#0f45d8"/></linearGradient>
-            <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6b78"/><stop offset="1" stop-color="#d9303f"/></linearGradient>
-            <linearGradient id="blu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b84ff"/><stop offset="1" stop-color="#1747c9"/></linearGradient>
-            <radialGradient id="face" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8f0ff"/></radialGradient>
-          </defs>
-          <circle class="orbit" cx="200" cy="212" r="186"/>
-          <rect x="186" y="68" width="28" height="30" rx="8" fill="url(#ring)"/>
-          <circle cx="200" cy="64" r="11" fill="none" stroke="#2a63f0" stroke-width="6"/>
-          <circle cx="200" cy="212" r="122" fill="url(#ring)"/>
-          <circle cx="200" cy="212" r="100" fill="url(#face)"/>
-          <g stroke="#9db6ee" stroke-width="3" stroke-linecap="round">
-            <path d="M200 124v12M200 288v12M112 212h12M276 212h12"/>
-            <path d="M138 150l7 7M262 150l-7 7M138 274l7-7M262 274l-7-7" stroke-width="2.5"/>
-          </g>
-          <g class="needle">
-            <polygon points="200,130 215,212 185,212" fill="url(#red)"/>
-            <polygon points="200,294 215,212 185,212" fill="url(#blu)"/>
-            <circle cx="200" cy="212" r="11" fill="#fff" stroke="#0a1636" stroke-width="4"/>
-          </g>
-        </svg>
+      <!-- what happens to your answers -->
+      <div class="pipe-art" aria-hidden="true">
+        <ol class="pipe">
+          <li><span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span><span><b>Your Answers</b><small>12 quick questions</small></span></li>
+          <li><span class="tile"><svg class="ic"><use href="#i-cpu"/></svg></span><span><b>AI Analysis</b><small>XGBoost model</small></span></li>
+          <li><span class="tile"><svg class="ic"><use href="#i-bulb"/></svg></span><span><b>Reasons</b><small>SHAP explanations</small></span></li>
+          <li class="last"><span class="tile"><svg class="ic"><use href="#i-star"/></svg></span><span><b>Top 3 Fields</b><small>Ranked for you</small></span></li>
+        </ol>
       </div>
-      <div class="chip-card c-white" style="left:6%;top:9%;--r:-8deg;--d:.6s"><span class="tile blue"><svg><use href="#i-chat"/></svg></span>Your Answers</div>
-      <div class="chip-card c-white" style="right:3%;top:5%;--r:-6deg;--d:.75s"><span class="tile violet"><svg><use href="#i-brain"/></svg></span><span>AI Analysis<small>XGBoost model</small></span></div>
-      <div class="chip-card c-white" style="left:2%;bottom:16%;--r:-6deg;--d:.9s"><span class="tile violet"><svg><use href="#i-bars"/></svg></span><span>Reasons<small>SHAP explanations</small></span></div>
-      <div class="chip-card c-white" style="right:5%;bottom:12%;--r:-7deg;--d:1.05s"><span class="tile yellow"><svg><use href="#i-trophy"/></svg></span>Top 3 Fields</div>
-      <span class="inote hand" style="right:4%;top:34%;font-size:21px">Same Goals<br>Brighter Futures
-        <svg viewBox="0 0 80 50"><path d="M50 4c10 18 6 32-20 40"/><path d="m36 36-8 8 10 3"/></svg></span>
-      <span class="sparks" style="right:27%;top:24%;rotate:60deg"><i></i><i></i><i></i></span>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- ===== 4 steps ===== -->
-  <section class="panel" aria-labelledby="s-title">
-    <div class="panel-head rv"><div><h2 id="s-title">A Simple <span class="hl">4-Step</span> Process</h2><p>Profile → Field → Career → Program. Each step uses the one before it.</p></div></div>
-    <ol class="flow">
-      <li class="bg-blue rv"><div class="flow-top"><b class="num2 blue">01</b><span class="tile blue"><svg><use href="#i-doc"/></svg></span></div>
+  <section class="sec u-how" aria-labelledby="s-title">
+    <div class="u-how-head"><div>
+      <h2 id="s-title">A Simple <span class="hl">4-Step</span> Process</h2>
+    </div></div>
+    <ol class="u-steps">
+      <li><div class="u-step-top"><span class="tile"><svg class="ic"><use href="#i-user"/></svg></span><span class="num">1</span></div>
         <h3>Profile</h3><p>Answer 12 quick questions about your subjects, interests, skills and goals.</p></li>
-      <li class="bg-violet rv" style="--d:.12s"><div class="flow-top"><b class="num2 violet">02</b><span class="tile violet"><svg><use href="#i-brain"/></svg></span></div>
+      <li><div class="u-step-top"><span class="tile"><svg class="ic"><use href="#i-layers"/></svg></span><span class="num">2</span></div>
         <h3>Field</h3><p>The AI ranks 7 academic fields and shows which answers shaped each one.</p></li>
-      <li class="bg-mint rv" style="--d:.24s"><div class="flow-top"><b class="num2 mint">03</b><span class="tile mint"><svg><use href="#i-chat"/></svg></span></div>
+      <li><div class="u-step-top"><span class="tile"><svg class="ic"><use href="#i-brief"/></svg></span><span class="num">3</span></div>
         <h3>Career</h3><p>A few adaptive questions find the careers in that field that fit you.</p></li>
-      <li class="bg-yellow rv" style="--d:.36s"><div class="flow-top"><b class="num2 yellow">04</b><span class="tile yellow"><svg><use href="#i-cap"/></svg></span></div>
+      <li><div class="u-step-top"><span class="tile"><svg class="ic"><use href="#i-cap"/></svg></span><span class="num">4</span></div>
         <h3>Program</h3><p>Degree programs matched to your career, marks and group, with reasons.</p></li>
     </ol>
   </section>
 
-  <!-- ===== Accuracy (numbers filled live from /model-info by js/pages.js) ===== -->
-  <section class="panel dark" id="accuracy" aria-labelledby="a-title">
-    <div class="panel-head rv">
-      <div><h2 id="a-title">How <span class="hl">Accurate</span> is It?</h2><p>Tested on students the model never saw during training.</p></div>
-      <span class="inote hand">Real data.<br>Real results.</span>
-    </div>
-    <div class="acc">
-      <div class="stat2 rv"><span class="tile round blue"><svg><use href="#i-target"/></svg></span>
-        <span class="big2" data-m="top1">50%</span><b>Top choice correct</b><small><span data-m="ratio">2×</span> better than guessing (<span data-m="b1">25%</span>)</small></div>
-      <div class="stat2 rv" style="--d:.1s"><span class="tile round violet"><svg><use href="#i-bars"/></svg></span>
-        <span class="big2" data-m="top3">80%</span><b>Real field in our top 3</b><small>Guessing gets <span data-m="b3">57%</span></small></div>
-      <div class="stat2 rv" style="--d:.2s"><span class="tile round mint"><svg><use href="#i-users"/></svg></span>
-        <span class="big2" data-m="n">10,585</span><b>Student records (HSLS:09)</b><small>What the AI learned from — not Edu Path users</small></div>
-      <div class="cmp2 rv" style="--d:.3s">
-        <h3>Right field in the top 3</h3><small>Edu Path vs. always suggesting the 3 most common fields</small>
-        <div class="cmp-line"><div class="lbl"><span>Edu Path AI</span><b data-m="top3">80%</b></div><div class="cmp-track"><span data-w="top3"></span></div></div>
-        <div class="cmp-line"><div class="lbl"><span>Guessing</span><b data-m="b3">57%</b></div><div class="cmp-track grey"><span data-w="b3"></span></div></div>
+  <!-- ===== accuracy (numbers filled live from /model-info by js/pages.js) ===== -->
+  <section class="sec" id="accuracy" aria-labelledby="a-title">
+    <div class="acc-panel">
+      <div class="acc-head">
+        <div>
+          <h2 id="a-title">How <span class="hl">Accurate</span> Is It?</h2>
+          <p>Tested on students the model never saw during training.</p>
+        </div>
+      </div>
+      <div class="acc">
+        <div class="stat"><span class="tile"><svg class="ic"><use href="#i-target"/></svg></span>
+          <span class="big" data-m="top1">50%</span><b>Top choice correct</b><small><span data-m="ratio">2×</span> better than guessing (<span data-m="b1">25%</span>)</small></div>
+        <div class="stat"><span class="tile"><svg class="ic"><use href="#i-star"/></svg></span>
+          <span class="big" data-m="top3">80%</span><b>Real field in our top 3</b><small>Guessing gets <span data-m="b3">57%</span></small></div>
+        <div class="stat"><span class="tile"><svg class="ic"><use href="#i-data"/></svg></span>
+          <span class="big" data-m="n">10,585</span><b>Student records (HSLS:09)</b><small>What the AI learned from</small></div>
+        <div class="cmp">
+          <h3>Right field in the top 3</h3>
+          <small>Edu Path vs. always suggesting the 3 most common fields</small>
+          <div class="cmp-line"><div class="lbl"><span>Edu Path AI</span><b data-m="top3">80%</b></div><div class="track"><span data-w="top3"></span></div></div>
+          <div class="cmp-line"><div class="lbl"><span>Guessing</span><b data-m="b3">57%</b></div><div class="track grey"><span data-w="b3"></span></div></div>
+        </div>
       </div>
     </div>
-    <p class="note-bar rv"><span class="tile round yellow"><svg><use href="#i-help"/></svg></span>
-      <span><b>No career goal yet?</b> (1 in 5 students) Top choice right <b data-m="u1">34%</b> of the time (guessing <span data-m="ub1">18%</span>), top 3 <b data-m="u3">69%</b> (guessing <span data-m="ub3">55%</span>). Harder, but still better than a guess.</span></p>
   </section>
 
-  <!-- ===== Inputs + limits ===== -->
-  <section class="panel lilac looks2" aria-labelledby="l-title">
-    <div class="rv">
-      <div class="panel-head"><div><h2 id="l-title">What the AI <span class="hl">Looks At</span></h2><p>Accuracy using only one group of questions.</p></div></div>
-      <div class="grp2"><span class="tile blue"><svg><use href="#i-target"/></svg></span>
-        <div><div class="name">Career goals<small>4 questions</small></div><div class="grp-track"><span data-w2="48.4"></span><i style="left:25.2%"></i></div></div><span class="val">48%</span></div>
-      <div class="grp2"><span class="tile violet"><svg><use href="#i-doc"/></svg></span>
-        <div><div class="name">Subjects &amp; grades<small>Intermediate group</small></div><div class="grp-track"><span data-w2="35.2"></span><i style="left:25.2%"></i></div></div><span class="val">35%</span></div>
-      <div class="grp2"><span class="tile pink"><svg><use href="#i-heart"/></svg></span>
-        <div><div class="name">Interests<small>6 questions</small></div><div class="grp-track"><span data-w2="35.1"></span><i style="left:25.2%"></i></div></div><span class="val">35%</span></div>
-      <div class="grp2"><span class="tile mint"><svg><use href="#i-star"/></svg></span>
-        <div><div class="name">Skills<small>Maths confidence</small></div><div class="grp-track"><span data-w2="26.3"></span><i style="left:25.2%"></i></div></div><span class="val">26%</span></div>
-      <div class="legend2"><span><i class="sw"></i>Top-choice accuracy</span><span><i class="gs"></i>Guessing (25%)</span></div>
+  <!-- ===== what the AI looks at ===== -->
+  <section class="sec" aria-labelledby="l-title">
+    <div class="u-how-head"><div>
+      <h2 id="l-title">What the AI <span class="hl">Looks At</span></h2>
+      <p>Accuracy using only one group of questions.</p>
+    </div></div>
+    <div class="looks">
+      <div class="grp"><span class="tile"><svg class="ic"><use href="#i-target"/></svg></span>
+        <div><div class="name">Career goals<small>4 questions</small></div><div class="track"><span data-w2="48.4"></span><i style="left:25.2%"></i></div></div><span class="val">48%</span></div>
+      <div class="grp"><span class="tile"><svg class="ic"><use href="#i-book"/></svg></span>
+        <div><div class="name">Subjects &amp; grades<small>Intermediate group</small></div><div class="track"><span data-w2="35.2"></span><i style="left:25.2%"></i></div></div><span class="val">35%</span></div>
+      <div class="grp"><span class="tile"><svg class="ic"><use href="#i-heart"/></svg></span>
+        <div><div class="name">Interests<small>6 questions</small></div><div class="track"><span data-w2="35.1"></span><i style="left:25.2%"></i></div></div><span class="val">35%</span></div>
+      <div class="grp"><span class="tile"><svg class="ic"><use href="#i-chart"/></svg></span>
+        <div><div class="name">Skills<small>Maths confidence</small></div><div class="track"><span data-w2="26.3"></span><i style="left:25.2%"></i></div></div><span class="val">26%</span></div>
     </div>
-
-    <aside class="limits2 rv" style="--d:.15s">
-      <h3><svg><use href="#i-bulb"/></svg>Honest Limits</h3>
-      <ul>
-        <li><svg><use href="#i-check-c"/></svg>Trained on US student data — not yet tested on Pakistani students.</li>
-        <li><svg><use href="#i-check-c"/></svg>Biology, Chemistry and Physics count as one "Science" answer.</li>
-        <li><svg><use href="#i-check-c"/></svg>Students change fields over time, so we show 3 fields, not 1.</li>
-        <li><svg><use href="#i-check-c"/></svg>Decision support, not a guarantee.</li>
-      </ul>
-      <details class="details2">
-        <summary>Model details <svg><use href="#i-down"/></svg></summary>
-        <dl>
-          <div><dt>Model</dt><dd>XGBoost (gradient-boosted trees) scoring 7 academic fields.</dd></div>
-          <div><dt>Testing</dt><dd>5-fold cross-validation, repeated 5 times. Duplicates removed before testing.</dd></div>
-          <div><dt>Explanations</dt><dd>SHAP values show how much each answer pushed a field up or down.</dd></div>
-          <div><dt>Data</dt><dd>HSLS:09, US National Center for Education Statistics — 10,585 real students.</dd></div>
-          <div><dt>Career step</dt><dd>Rules score the careers inside your field. The AI picks and rephrases the next question from our curated question bank; if it is unavailable, the bank's own order is used.</dd></div>
-          <div><dt>Program step (RAG)</dt><dd>Program documents for your field and career are retrieved, filtered by your group and marks, and the AI ranks and explains only those retrieved programs.</dd></div>
-        </dl>
-      </details>
-    </aside>
+    <p class="legend"><span><i class="sw"></i>Top-choice accuracy</span><span><i class="gs"></i>Guessing (25%)</span></p>
   </section>
 </main>
 
-<section class="cta-band rv" aria-labelledby="cta-title">
-  <span class="cta-ic" aria-hidden="true"><svg><use href="#i-rocket"/></svg></span>
-  <div><h2 id="cta-title">Ready to Find Your Path?</h2><p>12 questions, about 2 minutes, and you'll see exactly why.</p></div>
-  <a class="btn btn-white btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
-</section>
-
-<footer class="footer-big">
-  <div class="fb-inner">
-    <div class="fb-brand">
-      <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
-      <p>Helping students in Pakistan who have finished intermediate choose the right field, career and degree program - with reasons you can see.</p>
-      <a class="btn btn-primary btn-sm" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+<footer class="foot">
+  <div class="foot-box">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 2 11.5 16 18l14-6.5z"/><path d="M8 15v6.5c4.5 3.4 11.5 3.4 16 0V15l-8 3.7z"/></svg>Edu Path <span>AI</span></a>
+        <a class="btn btn-mark" href="?auth=signup&next=questionnaire.html" data-get-started>Find My Path <svg class="btn-ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <nav aria-label="Explore"><h3>Explore</h3>
+        <a href="questionnaire.html">Field questionnaire</a>
+        <a href="fields.html">Explore fields &amp; careers</a>
+        <a href="skill-gap.html">Skill gap analysis</a>
+        <a href="universities.html">Universities <span class="soon">Next semester</span></a>
+      </nav>
+      <nav aria-label="Project"><h3>Project</h3>
+        <a href="how-it-works.html">How it works</a>
+        <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
+        <a href="about.html">About the team</a>
+        <a href="feedback.html">Feedback &amp; complaints</a>
+      </nav>
+      <nav aria-label="Account"><h3>Account</h3>
+        <a href="?auth=signup">Create free account</a>
+        <a href="?auth=login">Log in</a>
+        <a href="dashboard.html">My dashboard</a>
+      </nav>
     </div>
-    <nav class="fb-col" aria-label="Explore">
-      <h3>Explore</h3>
-      <a href="questionnaire.html">Field questionnaire</a>
-      <a href="fields.html">Explore fields &amp; careers</a>
-      <a href="skill-gap.html">Skill gap analysis</a>
-      <a href="universities.html">Universities <em>Next semester</em></a>
-    </nav>
-    <nav class="fb-col" aria-label="Project">
-      <h3>Project</h3>
-      <a href="how-it-works.html">How it works</a>
-      <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
-      <a href="about.html">About the team</a>
-    </nav>
-    <nav class="fb-col" aria-label="Account">
-      <h3>Account</h3>
-      <a href="signup.html">Create free account</a>
-      <a href="login.html">Log in</a>
-      <a href="dashboard.html">My dashboard</a>
-    </nav>
-  </div>
-  <div class="fb-bottom">
-    <span>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
-    <span>Decision support, not a guarantee - always check each university's official requirements.</span>
+    <svg class="foot-leaf" viewBox="0 0 200 190" aria-hidden="true"><path d="M200 64C150 92 108 136 70 190h130z" fill="#e3f1e7"/><path d="M200 104c-40 16-74 46-98 86h98z" fill="#d3eadb"/><path d="M152 118c-10-18-30-26-50-22 8 18 28 28 50 22z" fill="#b9dcc5"/><path d="M160 104c12-16 14-34 6-48-14 14-16 32-6 48z" fill="#a7d3b6"/></svg>
+    <div class="foot-base">
+      <span><svg class="ic"><use href="#i-shield"/></svg>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
+      <span><svg class="ic"><use href="#i-info"/></svg>Decision support, not a guarantee. Always check each university's official requirements.</span>
+    </div>
   </div>
 </footer>
 
 <script src="js/content.js"></script>
 <script src="js/main.js"></script>
 <script src="js/pages.js"></script>
+<script src="js/landing.js"></script>
+<!-- how it works video -->
+<div class="vid-modal" id="vid-modal" hidden>
+  <div class="vid-box" role="dialog" aria-modal="true" aria-label="How Edu Path works (video)">
+    <button type="button" class="vid-close" data-video-close aria-label="Close video"><svg class="ic"><use href="#i-close"/></svg></button>
+    <video id="hiw-video" controls playsinline preload="none" poster="videos/how-it-works-poster.jpg">
+      <source src="videos/how-it-works.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+<script src="js/video-modal.js"></script>
 </body>
 </html>

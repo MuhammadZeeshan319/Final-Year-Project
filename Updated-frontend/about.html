@@ -5,182 +5,296 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <title>About · Edu Path AI</title>
-  <meta name="description" content="Edu Path AI is a Final Year Project at Riphah International University helping intermediate students choose the right academic field.">
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="Edu Path AI is a Final Year Project at Riphah International University: the team and the data behind it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/info.css">
-  <link rel="stylesheet" href="css/dark.css">
-  <link rel="stylesheet" href="css/dark-app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/sections.css">
 </head>
-<body class="dark">
+<body class="ln">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.8 8.2-2.3 5.3-5.3 2.3 2.3-5.3z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
-    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3 3 0 0 0 6.6 6.1 3 3 0 0 0 4.5 11a3 3 0 0 0 1.4 4.6A3 3 0 0 0 9.5 21a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 9.5 3z"/><path d="M14.5 3a3 3 0 0 1 2.9 3.1 3 3 0 0 1 2.1 4.9 3 3 0 0 1-1.4 4.6A3 3 0 0 1 14.5 21a2.5 2.5 0 0 1-2.5-2.5"/></symbol>
-    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
-    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></symbol>
-    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   </defs>
 </svg>
 
-<header class="nav-wrap">
+<header class="top">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="Edu Path AI home"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+    <a class="brand" href="index.html" aria-label="Edu Path AI home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 2 11.5 16 18l14-6.5z"/><path d="M8 15v6.5c4.5 3.4 11.5 3.4 16 0V15l-8 3.7z"/></svg>
+      Edu Path AI
+    </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="fields.html">Explore Fields</a></li>
       <li><a href="universities.html">Universities</a></li>
       <li><a href="how-it-works.html">How It Works</a></li>
-      <li><a class="active" href="about.html" aria-current="page">About</a></li>
-      <li class="nav-cta-mobile"><a class="btn btn-primary" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
     </ul>
-    <a class="btn btn-primary nav-cta" href="signup.html?next=questionnaire.html" data-get-started>Get Started <svg><use href="#i-arrow"/></svg></a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg><use href="#i-menu"/></svg></button>
+    <a class="btn btn-mark nav-cta" href="?auth=signup&next=questionnaire.html" data-get-started>Find My Path</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg><use href="#i-menu"/></svg>
+    </button>
   </nav>
 </header>
 
-<main class="wrap">
-  <!-- ===== Hero ===== -->
-  <section class="ihero blue" aria-labelledby="ab-title">
-    <div class="ihero-copy">
-      <span class="pill ld" style="--d:.05s">Final Year Project</span>
-      <h1 id="ab-title" class="ld" style="--d:.15s">Built to help every student choose<br><span class="hl">with confidence.</span></h1>
-      <p class="ld" style="--d:.28s">A Final Year Project at Riphah International University for students in Pakistan who have just finished intermediate.</p>
-      <div class="ihero-actions ld" style="--d:.4s">
-        <a class="btn btn-primary btn-lg" href="#mission">Our Story <svg><use href="#i-arrow"/></svg></a>
+<main>
+  <!-- ===== hero ===== -->
+  <div class="u-top">
+    <section class="u-hero ab-hero" aria-labelledby="ab-title">
+      <div class="u-copy">
+        <h1 id="ab-title">Built to help every student choose <span class="hl">with confidence.</span></h1>
+        <p class="u-lead">Edu Path AI helps students in Pakistan who have finished intermediate pick a field, a career and a degree program, and shows why.</p>
+        <ul class="ab-facts">
+          <li><b>12</b><span>questions</span></li>
+          <li><b>7</b><span>academic fields</span></li>
+          <li><b data-m="n">10,585</b><span>student records</span></li>
+        </ul>
       </div>
-    </div>
+      <div class="ab-art ab-art-ill" aria-hidden="true">
+        <svg class="ab-ill" viewBox="0 0 600 470" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <radialGradient id="abGlow" cx="55%" cy="58%" r="55%"><stop offset="0" stop-color="#6fd39a" stop-opacity=".32"/><stop offset=".55" stop-color="#3aa56b" stop-opacity=".12"/><stop offset="1" stop-color="#1e8a52" stop-opacity="0"/></radialGradient>
+            <radialGradient id="abFloor" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8cf0b6" stop-opacity=".45"/><stop offset="1" stop-color="#8cf0b6" stop-opacity="0"/></radialGradient>
+            <linearGradient id="abArc" x1="0" x2="1"><stop offset="0" stop-color="#b9f5d2" stop-opacity="0"/><stop offset=".25" stop-color="#b9f5d2" stop-opacity=".9"/><stop offset=".75" stop-color="#6fd39a" stop-opacity=".7"/><stop offset="1" stop-color="#6fd39a" stop-opacity="0"/></linearGradient>
+            <linearGradient id="abBoard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5288"/><stop offset="1" stop-color="#1f3160"/></linearGradient>
+            <linearGradient id="abSkull" x1="0" x2="1"><stop offset="0" stop-color="#1b2b52"/><stop offset=".5" stop-color="#2c4175"/><stop offset="1" stop-color="#18264a"/></linearGradient>
+            <linearGradient id="abLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5677b8"/><stop offset="1" stop-color="#2a3f72"/></linearGradient>
+            <linearGradient id="abDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a78b4"/><stop offset="1" stop-color="#34497e"/></linearGradient>
+            <linearGradient id="abCoverA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86e0"/><stop offset="1" stop-color="#2c5cb0"/></linearGradient>
+            <linearGradient id="abCoverB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f74cf"/><stop offset="1" stop-color="#22498f"/></linearGradient>
+            <linearGradient id="abPages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e6de"/></linearGradient>
+            <linearGradient id="abScroll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3df"/><stop offset=".55" stop-color="#ead9b4"/><stop offset="1" stop-color="#cdb784"/></linearGradient>
+            <linearGradient id="abGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25e"/><stop offset="1" stop-color="#e59a1d"/></linearGradient>
+            <filter id="abBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="abShadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#04140b" flood-opacity=".45"/></filter>
+          </defs>
+        
+          <!-- soft light behind everything -->
+          <ellipse cx="330" cy="270" rx="300" ry="230" fill="url(#abGlow)"/>
+        
+          <!-- faint university building -->
+          <g fill="#9fe7bd" opacity=".12">
+            <rect x="466" y="40" width="2.5" height="34"/><path d="M468.5 40h16l-4 6 4 6h-16z"/>
+            <path d="M392 120 468 78l76 42z"/><rect x="386" y="120" width="164" height="12" rx="2"/>
+            <rect x="404" y="140" width="11" height="74"/><rect x="428" y="140" width="11" height="74"/><rect x="452" y="140" width="11" height="74"/>
+            <rect x="476" y="140" width="11" height="74"/><rect x="500" y="140" width="11" height="74"/><rect x="524" y="140" width="11" height="74"/>
+            <rect x="380" y="214" width="176" height="12" rx="2"/><rect x="372" y="226" width="192" height="10" rx="2"/>
+          </g>
+        
+          <!-- glowing orbit arcs -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M40 392C120 250 390 168 584 214" stroke="url(#abArc)" stroke-width="6" filter="url(#abBlur)" opacity=".7"/>
+            <path d="M40 392C120 250 390 168 584 214" stroke="url(#abArc)" stroke-width="2.2"/>
+            <path d="M92 430C210 330 420 300 560 330" stroke="url(#abArc)" stroke-width="1.6" opacity=".55"/>
+          </g>
+        
+          <!-- floor light -->
+          <ellipse cx="330" cy="408" rx="230" ry="34" fill="url(#abFloor)"/>
+        
+          <!-- floating icon tiles: book, signpost, chart -->
+          <g transform="translate(206 44)"><rect width="58" height="58" rx="15" fill="#6fd39a" fill-opacity=".14" stroke="#9fe7bd" stroke-opacity=".35"/>
+            <path d="M15 20c5-2 10-2 14 1v19c-4-3-9-3-14-1zM43 20c-5-2-10-2-14 1v19c4-3 9-3 14-1z" fill="#dff7ea" opacity=".92"/></g>
+          <g transform="translate(96 196)"><rect width="58" height="58" rx="15" fill="#6fd39a" fill-opacity=".14" stroke="#9fe7bd" stroke-opacity=".35"/>
+            <g fill="#dff7ea" opacity=".92"><rect x="27" y="12" width="4" height="34" rx="2"/><path d="M14 18h26l5 5-5 5H14z"/><path d="M44 31H18l-5 5 5 5h26z" opacity=".8"/></g></g>
+          <g transform="translate(528 236)"><rect width="58" height="58" rx="15" fill="#6fd39a" fill-opacity=".14" stroke="#9fe7bd" stroke-opacity=".35"/>
+            <g fill="#dff7ea" opacity=".92"><rect x="15" y="34" width="6" height="10" rx="1.5"/><rect x="25" y="28" width="6" height="16" rx="1.5"/><rect x="35" y="22" width="6" height="22" rx="1.5"/>
+            <path d="M14 27l10-7 8 5 11-10" fill="none" stroke="#dff7ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        
+          <!-- laptop (behind the books) -->
+          <g filter="url(#abShadow)">
+            <path d="M404 388 438 280l118 10-30 98z" fill="url(#abLid)"/>
+            <path d="M414 381 444 290l102 9-26 82z" fill="#22345f" opacity=".55"/>
+            <path d="M300 392h238l26 14H278z" fill="url(#abDeck)"/>
+            <path d="M278 406h286v6a6 6 0 0 1-6 6H284a6 6 0 0 1-6-6z" fill="#1f2f58"/>
+            <path d="M330 398h170l8 4H322z" fill="#2c4278" opacity=".7"/>
+          </g>
+        
+          <!-- stack of books -->
+          <g filter="url(#abShadow)">
+            <rect x="148" y="346" width="236" height="12" rx="5" fill="url(#abCoverB)"/>
+            <rect x="158" y="356" width="212" height="30" fill="url(#abPages)"/>
+            <path d="M162 363h204M162 370h204M162 377h204" stroke="#cfd2c6" stroke-width="1.4"/>
+            <rect x="148" y="384" width="236" height="12" rx="5" fill="#1d3f80"/>
+            <rect x="366" y="346" width="22" height="50" rx="9" fill="url(#abCoverB)"/>
+            <path d="M370 352v38" stroke="#7fa7ee" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M250 384h14v26l-7-6-7 6z" fill="url(#abGold)"/>
+            <rect x="176" y="302" width="194" height="11" rx="5" fill="url(#abCoverA)"/>
+            <rect x="185" y="311" width="172" height="27" fill="url(#abPages)"/>
+            <path d="M189 318h164M189 325h164M189 332h164" stroke="#cfd2c6" stroke-width="1.3"/>
+            <rect x="176" y="336" width="194" height="11" rx="5" fill="#2650a0"/>
+            <rect x="352" y="302" width="21" height="45" rx="9" fill="url(#abCoverA)"/>
+            <path d="M356 308v34" stroke="#a9c6f7" stroke-opacity=".5" stroke-width="2"/>
+          </g>
+        
+          <!-- graduation cap -->
+          <g filter="url(#abShadow)">
+            <path d="M206 212v40c0 22 150 22 150 0v-40z" fill="url(#abSkull)"/>
+            <path d="M150 197 282 153l132 44-132 46z" fill="#16244a"/>
+            <path d="M150 190 282 146l132 44-132 46z" fill="url(#abBoard)"/>
+            <path d="M168 190 282 152l114 38" fill="none" stroke="#7d9bd9" stroke-opacity=".35" stroke-width="2"/>
+            <ellipse cx="282" cy="190" rx="9" ry="5" fill="#ffd25e"/>
+            <path d="M282 190 196 206v40" fill="none" stroke="#ffc43d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M190 244h12l3 24c-1 5-17 5-18 0z" fill="url(#abGold)"/>
+            <rect x="189" y="240" width="14" height="7" rx="3" fill="#f0a92a"/>
+          </g>
+        
+          <!-- diploma scroll -->
+          <g filter="url(#abShadow)">
+            <rect x="228" y="414" width="172" height="34" rx="17" fill="url(#abScroll)"/>
+            <ellipse cx="398" cy="431" rx="11" ry="17" fill="#f4e7c6"/><ellipse cx="398" cy="431" rx="5" ry="9" fill="#cdb784"/>
+            <rect x="302" y="412" width="18" height="38" rx="3" fill="url(#abGold)"/>
+            <path d="M304 446l-12 22 10-3 6 9 4-26zM318 446l12 22-10-3-6 9-4-26z" fill="#f0a92a"/>
+          </g>
+        
+          <!-- sparkles -->
+          <g fill="#b9f5d2"><path d="M140 120l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/><path d="M380 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".6"/><circle cx="560" cy="120" r="2.5" opacity=".5"/><circle cx="90" cy="320" r="2" opacity=".5"/></g>
+        </svg>
+      </div>
+    </section>
+  </div>
 
-    <div class="ihero-art about-art" aria-hidden="true">
-      <div class="photo-circle about-photo"><img src="images/student-boy.png" alt="" width="636" height="1100" onerror="this.remove()"></div>
-      <div class="chip-card c-violet" style="right:2%;top:8%;--r:-8deg;--d:.6s"><span class="tile solid-violet"><svg><use href="#i-cap"/></svg></span>Field<br>Recommendations</div>
-      <div class="chip-card c-yellow hide-sm" style="right:0;top:40%;--r:-7deg;--d:.75s"><span class="tile yellow"><svg><use href="#i-bank"/></svg></span>Degree<br>Programs</div>
-      <div class="chip-card c-mint" style="right:4%;bottom:12%;--r:-6deg;--d:.9s"><span class="tile solid-mint"><svg><use href="#i-compass"/></svg></span>A Smarter<br>Tomorrow</div>
-      <span class="inote hand" style="left:2%;top:6%">Same Goals<br>Brighter Futures
-        <svg viewBox="0 0 80 50"><path d="M8 6c4 22 22 36 58 34"/><path d="m58 32 9 8-10 6"/></svg></span>
-      <span class="sparks" style="left:6%;bottom:22%;rotate:-60deg"><i></i><i></i><i></i></span>
+  <!-- ===== mission ===== -->
+  <section class="sec u-how" id="mission" aria-labelledby="m-title">
+    <div class="u-how-head"><div>
+      <h2 id="m-title">Our <span class="hl">Mission</span></h2>
+      <p>Make the choice after intermediate easier, with advice students can understand.</p>
+    </div></div>
+    <div class="ab-cards">
+      <article><span class="tile"><svg class="ic"><use href="#i-help"/></svg></span><div><h3>The Problem</h3><p>Information is scattered, and most students get little guidance on which field suits them.</p></div></article>
+      <article><span class="tile"><svg class="ic"><use href="#i-cpu"/></svg></span><div><h3>Our Approach</h3><p>An AI model trained on real student data reads your answers and explains its choice.</p></div></article>
+      <article><span class="tile"><svg class="ic"><use href="#i-flag"/></svg></span><div><h3>The Goal</h3><p>Field, then program, then university, each chosen with clear reasons.</p></div></article>
     </div>
   </section>
 
-  <!-- ===== Mission ===== -->
-  <section class="panel" id="mission" aria-labelledby="m-title">
-    <div class="panel-head rv">
-      <div><h2 id="m-title">Our <span class="hl">Mission</span></h2><p>Make field, program and career decisions easier for Pakistani students — with AI that explains itself.</p></div>
-      <span class="inote hand">Students today,<br>a brighter tomorrow</span>
+  <!-- ===== what you get ===== -->
+  <section class="sec" aria-labelledby="w-title">
+    <div class="u-how-head"><div>
+      <h2 id="w-title">What You <span class="hl">Get</span></h2>
+      <p>Free, and each step builds on the one before it.</p>
+    </div></div>
+    <ul class="ab-get">
+      <li><span class="tile"><svg class="ic"><use href="#i-layers"/></svg></span><h3>Field recommendation</h3><p>Your top 3 of 7 fields, with the answers that shaped each one.</p></li>
+      <li><span class="tile"><svg class="ic"><use href="#i-brief"/></svg></span><h3>Career recommendation</h3><p>A few questions inside your field find the careers that fit you.</p></li>
+      <li><span class="tile"><svg class="ic"><use href="#i-cap"/></svg></span><h3>Program recommendation</h3><p>Degree programs for your career, checked against your group and marks.</p></li>
+      <li><span class="tile"><svg class="ic"><use href="#i-chart"/></svg></span><h3>Skill gap analysis</h3><p>The skills your career needs, which you have, and a plan for the rest.</p></li>
+    </ul>
+  </section>
+
+  <!-- ===== team ===== -->
+  <section class="sec" aria-labelledby="t-title">
+    <div class="u-how-head">
+      <div>
+        <h2 id="t-title">The <span class="hl">Team</span></h2>
+        <p>Final year students, Faculty of Computing, Riphah International University.</p>
+      </div>
+      <a class="btn btn-line" href="https://www.riphah.edu.pk" target="_blank" rel="noopener">Riphah International University <svg class="ic"><use href="#i-out"/></svg></a>
     </div>
-    <div class="g3">
-      <div class="tcard bg-dark rv"><span class="tile blue"><svg><use href="#i-users"/></svg></span>
-        <div><h3>The Problem</h3><p>Scattered information and little guidance on which field to choose.</p></div></div>
-      <div class="tcard bg-peach rv" style="--d:.1s"><span class="tile violet"><svg><use href="#i-brain"/></svg></span>
-        <div><h3>Our Approach</h3><p>An AI model trained on real student data, combined with your own answers.</p></div></div>
-      <div class="tcard bg-lime rv" style="--d:.2s"><span class="tile mint"><svg><use href="#i-flag"/></svg></span>
-        <div><h3>The Goal</h3><p>Field → program → university, chosen with confidence and clear reasons.</p></div></div>
+    <ul class="team">
+      <li><span class="avatar">FA</span><h3>Farhan Ahmed</h3><span class="role">Team Lead</span><p>Frontend and testing</p></li>
+      <li><span class="avatar">SA</span><h3>Subhan Ahmed</h3><span class="role">ML Developer</span><p>Research and datasets</p></li>
+      <li><span class="avatar">MZ</span><h3>Muhammad Zeeshan</h3><span class="role">Backend</span><p>NLP and data pipeline</p></li>
+      <li><span class="avatar">NK</span><h3>Mr. Nadeem Khan</h3><span class="role">Supervisor</span><p>Lecturer</p></li>
+    </ul>
+  </section>
+
+  <!-- ===== data ===== -->
+  <section class="sec" aria-label="Our data">
+    <div class="ab-cards ab-one">
+      <article><span class="tile"><svg class="ic"><use href="#i-data"/></svg></span><div><h3>HSLS:09</h3><p>A US government study that followed 10,585 real students from school into college. It trains the AI.</p><span class="status live">In use</span></div></article>
     </div>
   </section>
 
-  <!-- ===== Team ===== -->
-  <section class="panel lilac" aria-labelledby="t-title">
-    <div class="panel-head rv">
-      <div><h2 id="t-title">The <span class="hl">Team</span></h2><p>Final year students at Riphah International University, Faculty of Computing.</p></div>
-      <a class="link-pill" href="https://www.riphah.edu.pk" target="_blank" rel="noopener"><svg><use href="#i-bank"/></svg>Riphah International University <svg><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="g4 team">
-      <div class="member2 rv"><span class="avatar2 av-blue" aria-hidden="true">FA</span>
-        <h3>Farhan Ahmed</h3><p class="role">Team Lead</p><p>Frontend · System Testing</p></div>
-      <div class="member2 rv" style="--d:.1s"><span class="avatar2 av-mint" aria-hidden="true">SA</span>
-        <h3>Subhan Ahmed</h3><p class="role">ML Developer</p><p>Research Lead · Datasets</p></div>
-      <div class="member2 rv" style="--d:.2s"><span class="avatar2 av-violet" aria-hidden="true">MZ</span>
-        <h3>Muhammad Zeeshan</h3><p class="role">Backend</p><p>NLP · Data Pipeline</p></div>
-      <div class="member2 rv" style="--d:.3s"><span class="avatar2 av-yellow" aria-hidden="true">NK</span>
-        <h3>Mr. Nadeem Khan</h3><p class="role">Project Supervisor</p><p>Lecturer</p></div>
-    </div>
-  </section>
-
-  <!-- ===== Data sources ===== -->
-  <section class="panel dark" aria-labelledby="d-title">
-    <div class="panel-head rv"><div><h2 id="d-title">Where Our <span class="hl">Data Comes</span> From</h2><p>Real, documented sources — and what each is used for.</p></div></div>
-    <div class="g3">
-      <div class="tcard src bg-blue rv"><span class="tile solid-blue"><svg><use href="#i-db"/></svg></span>
-        <div><h3>HSLS:09</h3><p>US National Center for Education Statistics: 10,585 real students followed from school into higher education. Trains the AI.</p></div>
-        <span class="status live">In use</span></div>
-      <div class="tcard src bg-mint rv" style="--d:.1s"><span class="tile solid-mint"><svg><use href="#i-file"/></svg></span>
-        <div><h3>HEC Pakistan</h3><p>The Higher Education Commission's list of recognised universities and degree programs.</p></div>
-        <span class="status soon">Next semester</span></div>
-      <div class="tcard src bg-violet rv" style="--d:.2s"><span class="tile solid-violet"><svg><use href="#i-globe"/></svg></span>
-        <div><h3>University Websites</h3><p>Programs, fees and eligibility, each stored with the date it was last verified.</p></div>
-        <span class="status soon">Next semester</span></div>
-    </div>
-  </section>
-
-  <!-- ===== Promise ===== -->
-  <section class="panel lime" aria-labelledby="p-title">
-    <div class="panel-head rv"><div><h2 id="p-title">Our <span class="hl">Promise</span></h2><p>A responsible, student-first recommendation system.</p></div></div>
-    <div class="g3">
-      <div class="tcard bg-white rv"><span class="tile yellow"><svg><use href="#i-shield"/></svg></span>
-        <div><h3>Real Student Data</h3><p>No synthetic records. We screened 10 datasets and rejected 8 that failed our checks.</p></div></div>
-      <div class="tcard bg-white rv" style="--d:.1s"><span class="tile blue"><svg><use href="#i-bulb"/></svg></span>
-        <div><h3>Clear Explanations</h3><p>Every result shows the answers that pushed a field up or down.</p></div></div>
-      <div class="tcard bg-white rv" style="--d:.2s"><span class="tile pink"><svg><use href="#i-bars"/></svg></span>
-        <div><h3>Transparent &amp; Honest</h3><p>Accuracy and limits are published on <a class="hl" href="how-it-works.html#accuracy">How It Works</a>.</p></div></div>
+  <!-- ===== built with ===== -->
+  <section class="sec" aria-labelledby="b-title">
+    <div class="ab-stack">
+      <div>
+        <h2 id="b-title">Built <span class="hl">With</span></h2>
+        <p>The tools behind each part of Edu Path AI.</p>
+      </div>
+      <dl>
+        <div><dt>AI model</dt><dd>XGBoost, explained with SHAP</dd></div>
+        <div><dt>Programs</dt><dd>Document search (RAG) and a language model</dd></div>
+        <div><dt>Backend</dt><dd>Python and FastAPI</dd></div>
+        <div><dt>Database</dt><dd>PostgreSQL</dd></div>
+        <div><dt>Website</dt><dd>HTML, CSS and JavaScript</dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
-<section class="cta-band rv" aria-labelledby="cta-title">
-  <span class="cta-ic" aria-hidden="true"><svg><use href="#i-rocket"/></svg></span>
-  <div><h2 id="cta-title">Ready to Find Your Path?</h2><p>12 questions, about 2 minutes, and you'll see exactly why.</p></div>
-  <a class="btn btn-white btn-lg" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
-</section>
-
-<footer class="footer-big">
-  <div class="fb-inner">
-    <div class="fb-brand">
-      <a class="brand" href="index.html"><img class="brand-icon" src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
-      <p>Helping students in Pakistan who have finished intermediate choose the right field, career and degree program - with reasons you can see.</p>
-      <a class="btn btn-primary btn-sm" href="signup.html?next=questionnaire.html" data-get-started>Find My Path <svg><use href="#i-arrow"/></svg></a>
+<footer class="foot">
+  <div class="foot-box">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 2 11.5 16 18l14-6.5z"/><path d="M8 15v6.5c4.5 3.4 11.5 3.4 16 0V15l-8 3.7z"/></svg>Edu Path <span>AI</span></a>
+        <a class="btn btn-mark" href="?auth=signup&next=questionnaire.html" data-get-started>Find My Path <svg class="btn-ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <nav aria-label="Explore"><h3>Explore</h3>
+        <a href="questionnaire.html">Field questionnaire</a>
+        <a href="fields.html">Explore fields &amp; careers</a>
+        <a href="skill-gap.html">Skill gap analysis</a>
+        <a href="universities.html">Universities <span class="soon">Next semester</span></a>
+      </nav>
+      <nav aria-label="Project"><h3>Project</h3>
+        <a href="how-it-works.html">How it works</a>
+        <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
+        <a href="about.html">About the team</a>
+        <a href="feedback.html">Feedback &amp; complaints</a>
+      </nav>
+      <nav aria-label="Account"><h3>Account</h3>
+        <a href="?auth=signup">Create free account</a>
+        <a href="?auth=login">Log in</a>
+        <a href="dashboard.html">My dashboard</a>
+      </nav>
     </div>
-    <nav class="fb-col" aria-label="Explore">
-      <h3>Explore</h3>
-      <a href="questionnaire.html">Field questionnaire</a>
-      <a href="fields.html">Explore fields &amp; careers</a>
-      <a href="skill-gap.html">Skill gap analysis</a>
-      <a href="universities.html">Universities <em>Next semester</em></a>
-    </nav>
-    <nav class="fb-col" aria-label="Project">
-      <h3>Project</h3>
-      <a href="how-it-works.html">How it works</a>
-      <a href="how-it-works.html#accuracy">Accuracy &amp; limits</a>
-      <a href="about.html">About the team</a>
-    </nav>
-    <nav class="fb-col" aria-label="Account">
-      <h3>Account</h3>
-      <a href="signup.html">Create free account</a>
-      <a href="login.html">Log in</a>
-      <a href="dashboard.html">My dashboard</a>
-    </nav>
-  </div>
-  <div class="fb-bottom">
-    <span>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
-    <span>Decision support, not a guarantee - always check each university's official requirements.</span>
+    <svg class="foot-leaf" viewBox="0 0 200 190" aria-hidden="true"><path d="M200 64C150 92 108 136 70 190h130z" fill="#e3f1e7"/><path d="M200 104c-40 16-74 46-98 86h98z" fill="#d3eadb"/><path d="M152 118c-10-18-30-26-50-22 8 18 28 28 50 22z" fill="#b9dcc5"/><path d="M160 104c12-16 14-34 6-48-14 14-16 32-6 48z" fill="#a7d3b6"/></svg>
+    <div class="foot-base">
+      <span><svg class="ic"><use href="#i-shield"/></svg>© 2026 Edu Path AI · Final Year Project, Faculty of Computing, Riphah International University</span>
+      <span><svg class="ic"><use href="#i-info"/></svg>Decision support, not a guarantee. Always check each university's official requirements.</span>
+    </div>
   </div>
 </footer>
 
 <script src="js/content.js"></script>
 <script src="js/main.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/landing.js"></script>
 </body>
 </html>
