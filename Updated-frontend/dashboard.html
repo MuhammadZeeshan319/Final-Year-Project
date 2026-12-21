@@ -5,181 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <title>My Dashboard · Edu Path AI</title>
-  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/dark.css">
-  <link rel="stylesheet" href="css/dash.css">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/student-dashboard.css">
 </head>
-<body class="dark db-page" data-auth="required">
+<body class="ln dbx" data-auth="required">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
-    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 7V5.5A1.5 1.5 0 0 0 14.5 4h-5A1.5 1.5 0 0 0 8 5.5V7M3 12.5h18"/></symbol>
-    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
-    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-9"/></symbol>
-    <symbol id="i-journey" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.5 7 6.5 15.8M13.5 7l4 8.8M7.5 18h9"/></symbol>
-    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
   </defs>
 </svg>
 
-<div class="db">
-  <!-- ===== sidebar ===== -->
-  <aside class="db-side" id="db-side" aria-label="Dashboard menu">
-    <a class="db-logo" href="index.html" aria-label="Edu Path AI home"><img src="images/logo-mark.svg" alt=""><span>Edu Path <b>AI</b></span></a>
+<div class="dbx-shell">
+  <!-- ===== left menu (links drawn by js/sidebar.js) ===== -->
+  <aside class="dbx-side" id="db-side" aria-label="Dashboard menu">
+    <a class="brand" href="index.html" aria-label="Edu Path AI home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 2 11.5 16 18l14-6.5z"/><path d="M8 15v6.5c4.5 3.4 11.5 3.4 16 0V15l-8 3.7z"/></svg>
+      Edu Path <span>AI</span>
+    </a>
     <nav id="side" class="db-nav"></nav>
-    <span class="db-side-art" aria-hidden="true"><i class="o"></i><i class="p"></i></span>
   </aside>
-  <div class="db-scrim" id="db-scrim" hidden></div>
+  <div class="dbx-scrim" id="db-scrim" hidden></div>
 
-  <div class="db-body">
+  <div class="dbx-body">
     <!-- ===== top bar ===== -->
-    <header class="db-top">
-      <button class="db-menu-btn" id="db-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="db-side"><svg><use href="#i-menu"/></svg></button>
-      <a class="db-step-pill" id="db-step-pill" href="#journey"><svg><use href="#i-journey"/></svg><span id="db-step-text">Your journey</span></a>
-      <div class="db-user">
-        <button class="db-user-btn" id="db-user-btn" aria-haspopup="menu" aria-expanded="false">
-          <span class="db-av" id="db-av">?</span>
-          <span class="db-user-txt"><b id="db-name">Student</b><small>Student</small></span>
-          <svg class="db-caret"><use href="#i-down"/></svg>
+    <header class="dbx-top">
+      <button class="dbx-menu-btn" id="db-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="db-side"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="dbx-user">
+        <button class="dbx-user-btn" id="db-user-btn" aria-haspopup="menu" aria-expanded="false">
+          <span class="dbx-av" id="db-av">?</span>
+          <span class="dbx-user-txt"><b id="db-name">Student</b><small>Student</small></span>
+          <svg class="ic dbx-caret"><use href="#i-down"/></svg>
         </button>
-        <div class="db-menu" id="db-menu" role="menu" hidden>
-          <p class="db-menu-mail" id="db-email"></p>
-          <a role="menuitem" href="profile.html"><svg><use href="#i-user"/></svg>My answers</a>
-          <a role="menuitem" href="index.html"><svg><use href="#i-home"/></svg>Home page</a>
-          <button role="menuitem" id="db-logout"><svg><use href="#i-logout"/></svg>Log out</button>
+        <div class="dbx-menu" id="db-menu" role="menu" hidden>
+          <p class="dbx-menu-mail" id="db-email"></p>
+          <a role="menuitem" href="profile.html"><svg class="ic"><use href="#i-user"/></svg>My answers</a>
+          <a role="menuitem" href="settings.html"><svg class="ic"><use href="#i-gear"/></svg>Settings</a>
+          <a role="menuitem" href="index.html"><svg class="ic"><use href="#i-home"/></svg>Home page</a>
+          <button role="menuitem" id="db-logout"><svg class="ic"><use href="#i-logout"/></svg>Log out</button>
         </div>
       </div>
     </header>
 
-    <div class="db-grid">
-      <main class="db-main">
-        <!-- welcome -->
-        <section class="db-welcome">
-          <h1>Welcome Back, <span class="grad-purple" id="db-first">Student</span>! <span class="wave" aria-hidden="true">👋</span></h1>
-          <p>Continue your academic journey with AI-powered guidance.</p>
-          <span class="db-deco" aria-hidden="true"><i class="dot"></i><i class="half-p"></i><i class="half-o"></i></span>
-        </section>
+    <main class="dbx-main">
+      <section class="dbx-welcome">
+        <div>
+          <h1>Welcome back, <span class="hl" id="db-first">Student</span></h1>
+          <p>Here's where you are and what to do next.</p>
+        </div>
+        <button class="dbx-reset" id="db-reset" type="button"><svg class="ic"><use href="#i-reset"/></svg>Start over</button>
+      </section>
 
-        <!-- summary cards (all values from the student's saved data) -->
-        <section class="db-stats" aria-label="Your progress">
-          <article class="stat s-purple">
-            <header><span class="st-ic"><svg><use href="#i-book"/></svg></span>Profile Status</header>
-            <div class="st-row st-row-ring">
-              <span class="ring-box"><svg class="st-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17"/><circle class="st-ring-fill" id="st-ring" cx="22" cy="22" r="17"/></svg><b id="st-profile">0%</b></span>
-              <small id="st-profile-sub">Not started</small></div>
-          </article>
-          <article class="stat s-orange">
-            <header><span class="st-ic"><svg><use href="#i-layers"/></svg></span>Fields Explored</header>
-            <b id="st-fields">0</b><small>with career questions</small>
-          </article>
-          <article class="stat s-cyan">
-            <header><span class="st-ic"><svg><use href="#i-cap"/></svg></span>Programs Saved</header>
-            <b id="st-programs">0</b><small>in your shortlist</small>
-          </article>
-          <article class="stat s-pink">
-            <header><span class="st-ic"><svg><use href="#i-brief"/></svg></span>Career Match</header>
-            <b id="st-career">—</b><small id="st-career-sub">Not found yet</small>
-          </article>
-        </section>
+      <dialog class="dbx-confirm" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-text">
+        <span class="dbx-confirm-ic" aria-hidden="true"><svg class="ic"><use href="#i-alert"/></svg></span>
+        <h2 id="reset-title">Start over?</h2>
+        <p id="reset-text">This deletes your field, careers, programs, skill gap and history. You can't undo it.
+          Your account stays, and you start again from <b>Find my path</b>.</p>
+        <p class="dbx-confirm-err" id="reset-err" role="alert" hidden></p>
+        <div class="dbx-confirm-btns">
+          <button class="btn btn-line" type="button" id="reset-cancel">Cancel</button>
+          <button class="btn dbx-danger" type="button" id="reset-yes">Yes, delete and start over</button>
+        </div>
+      </dialog>
 
-        <!-- field match chart: the model's real scores for all 7 fields -->
-        <section class="db-panel db-chart" aria-labelledby="chart-title">
-          <header class="db-panel-head">
-            <h2 id="chart-title"><svg><use href="#i-bars"/></svg>Your Field Match</h2>
-            <span class="db-chip" id="chart-chip">From your questionnaire</span>
+      <!-- the one thing to do next -->
+      <section class="dbx-next" aria-labelledby="next-title">
+        <span class="dbx-next-ic" aria-hidden="true"><svg class="ic"><use href="#i-route"/></svg></span>
+        <div>
+          <p class="dbx-next-step" id="next-step">Step 1 of 4</p>
+          <h2 id="next-title">Answer 12 quick questions</h2>
+        </div>
+        <a class="btn btn-mark btn-lg" id="next-go" href="questionnaire.html">Continue <svg class="btn-ic"><use href="#i-arrow"/></svg></a>
+      </section>
+
+      <!-- summary: all values from the student's saved data -->
+      <section class="dbx-stats" aria-label="Your progress">
+        <a class="dbx-stat" href="profile.html">
+          <span class="tile"><svg class="ic"><use href="#i-doc"/></svg></span>
+          <span class="dbx-stat-lbl">Profile</span>
+          <b id="st-profile">0%</b>
+          <span class="dbx-bar"><i id="st-profile-bar"></i></span>
+          <small id="st-profile-sub">Not started</small>
+        </a>
+        <a class="dbx-stat" href="fields.html">
+          <span class="tile"><svg class="ic"><use href="#i-layers"/></svg></span>
+          <span class="dbx-stat-lbl">Fields explored</span>
+          <b><span id="st-fields">0</span><em> of 7</em></b>
+          <small>with career questions</small>
+        </a>
+        <a class="dbx-stat" href="programs.html" id="st-programs-link">
+          <span class="tile"><svg class="ic"><use href="#i-cap"/></svg></span>
+          <span class="dbx-stat-lbl">Programs saved</span>
+          <b id="st-programs">0</b>
+          <small>in your shortlist</small>
+        </a>
+        <a class="dbx-stat" href="fields.html" id="st-career-link">
+          <span class="tile"><svg class="ic"><use href="#i-brief"/></svg></span>
+          <span class="dbx-stat-lbl">Top career match</span>
+          <b class="dbx-career" id="st-career">Not found yet</b>
+          <small id="st-career-sub">Answer the career questions</small>
+        </a>
+      </section>
+
+      <div class="dbx-grid">
+        <!-- the model's real scores for all 7 fields -->
+        <section class="dbx-panel dbx-chart" aria-labelledby="chart-title">
+          <header class="dbx-head">
+            <h2 id="chart-title"><svg class="ic"><use href="#i-bars"/></svg>Your Field Match</h2>
+            <span class="dbx-chip" id="chart-chip">From your questionnaire</span>
           </header>
           <div id="chart"></div>
         </section>
 
-        <!-- the three stages -->
-        <section class="db-cards" aria-label="Your recommendations">
-          <a class="dcard dc-pink" id="dc-fields" href="results.html">
-            <svg class="dc-ic"><use href="#i-target"/></svg>
-            <h3>Academic<br>Fields</h3><p>Fields that match your profile.</p>
-            <span class="dc-go"><svg><use href="#i-arrow"/></svg></span>
-            <svg class="dc-art" viewBox="0 0 160 120" aria-hidden="true">
-              <g transform="rotate(-12 80 60)"><rect x="30" y="64" width="110" height="26" rx="6" fill="#ffd6e6"/><rect x="30" y="64" width="110" height="8" rx="4" fill="#fff"/><rect x="34" y="72" width="102" height="14" fill="#ff9cc2"/></g>
-              <g transform="rotate(-12 80 60)"><rect x="22" y="36" width="104" height="28" rx="6" fill="#ff6fa8"/><rect x="22" y="36" width="104" height="9" rx="4" fill="#ffd6e6"/><rect x="26" y="45" width="96" height="14" fill="#e84a8a"/></g>
-            </svg>
-          </a>
-          <a class="dcard dc-cyan" id="dc-career" href="fields.html">
-            <svg class="dc-ic"><use href="#i-brief"/></svg>
-            <h3>Career<br>Paths</h3><p>Careers that fit you in your field.</p>
-            <span class="dc-go"><svg><use href="#i-arrow"/></svg></span>
-            <svg class="dc-art" viewBox="0 0 160 120" aria-hidden="true">
-              <circle cx="78" cy="66" r="46" fill="#e9fbff"/><circle cx="78" cy="66" r="34" fill="#a879ff"/><circle cx="78" cy="66" r="22" fill="#e9fbff"/><circle cx="78" cy="66" r="11" fill="#7c4dff"/>
-              <path d="M80 64 140 18" stroke="#3b2a7a" stroke-width="5" stroke-linecap="round"/><path d="m132 12 14-4-4 14z" fill="#3b2a7a"/>
-            </svg>
-          </a>
-          <a class="dcard dc-orange" id="dc-programs" href="programs.html">
-            <svg class="dc-ic"><use href="#i-cap"/></svg>
-            <h3>Degree<br>Programs</h3><p>Programs matched to your career.</p>
-            <span class="dc-go"><svg><use href="#i-arrow"/></svg></span>
-            <svg class="dc-art" viewBox="0 0 160 120" aria-hidden="true">
-              <rect x="34" y="78" width="104" height="18" rx="5" fill="#fff3e0"/><rect x="40" y="62" width="92" height="18" rx="5" fill="#ffd28a"/>
-              <path d="M86 18 140 40 86 62 32 40z" fill="#3a2a5e"/><path d="M58 50v16c14 10 42 10 56 0V50L86 62z" fill="#2b1f47"/><path d="M140 40v24" stroke="#ffd28a" stroke-width="4"/><circle cx="140" cy="68" r="5" fill="#ffd28a"/>
-            </svg>
-          </a>
-        </section>
+        <div class="dbx-side-col">
+          <section class="dbx-panel" id="journey" aria-labelledby="j-title">
+            <header class="dbx-head">
+              <h2 id="j-title"><svg class="ic"><use href="#i-route"/></svg>Your Journey</h2>
+              <span class="dbx-chip" id="j-step"></span>
+            </header>
+            <ol class="dbx-tl" id="timeline"></ol>
+          </section>
 
-        <a class="db-all" href="fields.html">Explore All Fields <svg><use href="#i-arrow"/></svg></a>
-      </main>
-
-      <!-- ===== right panel ===== -->
-      <aside class="db-right" aria-label="Guidance">
-        <section class="db-ai">
-          <h2><svg><use href="#i-sparkle"/></svg>AI Academic Guidance</h2>
-          <p>Get personalized academic recommendations based on your profile.</p>
-          <p class="db-next" id="db-next-txt"></p>
-          <svg class="db-robot" viewBox="0 0 140 140" aria-hidden="true">
-            <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dcef"/></linearGradient></defs>
-            <ellipse cx="70" cy="128" rx="34" ry="6" fill="rgba(0,0,0,.25)"/>
-            <rect x="42" y="94" width="56" height="30" rx="14" fill="url(#rb)"/>
-            <rect x="24" y="44" width="92" height="62" rx="28" fill="url(#rb)"/>
-            <rect x="34" y="56" width="72" height="38" rx="19" fill="#1d1640"/>
-            <ellipse cx="56" cy="75" rx="7" ry="8" fill="#b48cff"><animate attributeName="ry" values="8;1;8" dur="4s" begin="1s" repeatCount="indefinite" keyTimes="0;.05;.1"/></ellipse>
-            <ellipse cx="84" cy="75" rx="7" ry="8" fill="#b48cff"><animate attributeName="ry" values="8;1;8" dur="4s" begin="1s" repeatCount="indefinite" keyTimes="0;.05;.1"/></ellipse>
-            <rect x="16" y="66" width="10" height="20" rx="5" fill="#cfd3ea"/><rect x="114" y="66" width="10" height="20" rx="5" fill="#cfd3ea"/>
-            <path d="M70 14 112 30 70 46 28 30z" fill="#2b2250"/><path d="M48 38v10c12 8 32 8 44 0V38L70 46z" fill="#211a3f"/>
-            <path d="M112 30v18" stroke="#ffaa35" stroke-width="3"/><circle cx="112" cy="51" r="4" fill="#ffaa35"/>
-          </svg>
-          <a class="btn btn-primary db-continue" id="db-continue" href="questionnaire.html">Continue Your Journey <svg><use href="#i-arrow"/></svg></a>
-        </section>
-
-        <section class="db-panel db-journey" id="journey" aria-labelledby="j-title">
-          <header class="db-panel-head">
-            <h2 id="j-title"><svg><use href="#i-journey"/></svg>Your Journey</h2>
-            <span class="db-chip" id="j-step"></span>
-          </header>
-          <ol class="tl" id="timeline"></ol>
-        </section>
-
-        <section class="db-panel db-history" id="history-box" hidden aria-labelledby="h-title">
-          <header class="db-panel-head"><h2 id="h-title"><svg><use href="#i-history"/></svg>Saved Results</h2></header>
-          <ul class="hist" id="history"></ul>
-        </section>
-      </aside>
-    </div>
+          <section class="dbx-panel" aria-labelledby="h-title">
+            <header class="dbx-head">
+              <h2 id="h-title"><svg class="ic"><use href="#i-clock"/></svg>Recent Results</h2>
+              <a class="dbx-more" href="history.html">View all <svg class="ic"><use href="#i-arrow"/></svg></a>
+            </header>
+            <ul class="dbx-hist" id="history"><li class="dbx-empty">Your saved results will appear here.</li></ul>
+          </section>
+        </div>
+      </div>
+    </main>
   </div>
 </div>
 
 <script src="js/content.js"></script>
 <script src="js/sidebar.js"></script>
+<script src="js/app-shell.js"></script>
 <script src="js/dashboard.js"></script>
 </body>
 </html>
