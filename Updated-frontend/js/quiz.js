@@ -71,7 +71,7 @@ function renderQuestion() {
   const ms = $("#milestone");
   const half = Math.floor(n / 2);
   ms.hidden = !(state.pos === half || state.pos === n - 1);
-  ms.textContent = state.pos === n - 1 ? "🏁 Last question!" : "🎉 Halfway there!";
+  ms.textContent = state.pos === n - 1 ? "Last question" : "Halfway there";
 
   $("#btn-back").disabled = false;
   renderChips();
@@ -183,7 +183,7 @@ async function submit() {
 }
 
 function showError(e) {
-  $("#error-msg").textContent = `${e.message || e} (API: ${EP.API})`;
+  $("#error-msg").textContent = "Please check your connection and try again.";
   show("screen-error");
 }
 
