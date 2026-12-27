@@ -26,10 +26,7 @@ function render(questions) {
   const pctDone = result?.result ? 100 : Math.round((done / Math.max(visible.length, 1)) * 100);
   $("#pf-pct").textContent = `${pctDone}%`;
   $("#pf-pct-sub").textContent = pctDone === 100 ? "Profile complete" : `${done} of ${visible.length} answered`;
-  const ring = $("#pf-ring"), C = 2 * Math.PI * 18;
-  ring.style.strokeDasharray = `${C}`;
-  ring.style.strokeDashoffset = `${C * (1 - pctDone / 100)}`;
-  ring.style.setProperty("--from", `${C}`);
+  requestAnimationFrame(() => { $("#pf-ring").style.width = `${pctDone}%`; });
 
   $("#pf-grid").innerHTML = EP.SECTIONS.map((s, i) => {
     const qs = visible.filter((q) => q.group === s.id);
@@ -48,13 +45,12 @@ function render(questions) {
 
   if (!result?.result) {
     $("#pf-next-title").textContent = done ? "Finish your profile" : "Start your profile";
-    $("#pf-next-text").textContent = "Answer the 12 quick questions. Then the AI ranks 7 academic fields for you.";
     const b = $("#pf-next-btn");
     b.href = "questionnaire.html";
-    b.innerHTML = `${done ? "Continue the questions" : "Start the questions"} <svg><use href="#i-arrow"/></svg>`;
+    b.innerHTML = `${done ? "Continue the questions" : "Start the questions"} <svg class="btn-ic"><use href="#i-arrow"/></svg>`;
   }
 }
 
 fetch(`${EP.API}/questions`).then((r) => r.json()).then(render).catch(() => {
-  $("#pf-loading").textContent = `We couldn't reach the Edu Path server (API: ${EP.API}). Start it and refresh this page.`;
+  $("#pf-loading").textContent = "Can't reach the server right now. Please refresh the page.";
 });
