@@ -18,16 +18,16 @@ async function api(path, body) {
   if (!res.ok) throw new Error(`Server replied ${res.status}: ${await res.text()}`);
   return res.json();
 }
-function fail(e) { $("#err-msg").textContent = `${e.message || e} (API: ${EP.API})`; show("view-error"); }
+function fail() { $("#err-msg").textContent = "Please check your connection and try again."; show("view-error"); }
 
 // ---------- context ----------
 function renderHead() {
   const m = EP.field(F);
   $("#prog-head").innerHTML = `
-    <span class="field-art sm tone-${m.tone}">${m.icon}</span>
-    <div><span class="eyebrow sm">Program Recommendation</span>
-      <h1>Degree programs for ${career ? esc(career.career) : esc(m.name)}</h1>
-      <p class="muted">${career ? `Your career match in ${esc(m.name)} (${pct(career.match)}). ` : ""}<a class="link-btn" href="fields.html#${encodeURIComponent(F)}">Change career</a></p></div>`;
+    <div>
+      <h1>Degree programs for <span class="hl">${career ? esc(career.career) : esc(m.name)}</span></h1>
+      <p>${esc(m.name)}${career ? ` · ${pct(career.match)} career match` : ""} · <a class="link-btn" href="field.html#${encodeURIComponent(F)}">Change career</a></p>
+    </div>`;
 }
 
 // ---------- questions ----------
@@ -35,7 +35,7 @@ function buildSteps() {
   steps = [
     { id: "marks", text: "What percentage did you get (or expect) in intermediate?", hint: "Used to check each program's usual minimum marks.", kind: "marks" },
     ...QUESTIONS.map((q) => ({ ...q, kind: "choice", hint: HINTS[q.id] || "" })),
-    { id: "free_text", text: "Anything specific you'd like to study? (optional)", hint: "In your own words - e.g. \"I want to work with AI in healthcare\". This is used to search programs too.", kind: "text" },
+    { id: "free_text", text: "Anything specific you'd like to study? (optional)", hint: "", kind: "text" },
   ];
 }
 const HINTS = {
@@ -51,14 +51,13 @@ function renderQ() {
   $("#pq-step").textContent = `Question ${pos + 1} of ${n}`;
   $("#pq-bar").style.width = `${Math.round((pos / n) * 100)}%`;
   $("#pq-title").textContent = s.text;
-  $("#pq-hint").textContent = s.hint;
   $("#pq-skip").hidden = s.kind !== "text";
   $("#pq-back").disabled = pos === 0;
   const body = $("#pq-body");
   if (s.kind === "marks") {
     body.innerHTML = `<form class="pq-inline" id="pq-form"><span class="pct-box big"><input id="pq-marks" type="number" min="33" max="100" step="0.1"
       inputmode="decimal" placeholder="e.g. 78" value="${profile.marks ?? ""}" required><b>%</b></span>
-      <button class="btn btn-primary" type="submit">Next <svg><use href="#i-arrow"/></svg></button></form>
+      <button class="btn btn-mark" type="submit">Next <svg class="btn-ic"><use href="#i-arrow"/></svg></button></form>
       <p class="err" id="pq-err" hidden></p>`;
     $("#pq-marks").focus();
     $("#pq-form").onsubmit = (e) => {
@@ -78,7 +77,7 @@ function renderQ() {
   } else {
     body.innerHTML = `<form class="pq-inline" id="pq-form"><input class="pq-text" id="pq-text" maxlength="500" value="${esc(profile.free_text)}"
       placeholder="e.g. I like drawing and want to make video games">
-      <button class="btn btn-primary" type="submit">Next <svg><use href="#i-arrow"/></svg></button></form>`;
+      <button class="btn btn-mark" type="submit">Next <svg class="btn-ic"><use href="#i-arrow"/></svg></button></form>`;
     $("#pq-text").focus();
     $("#pq-form").onsubmit = (e) => { e.preventDefault(); profile.free_text = $("#pq-text").value.trim(); next(); };
   }
@@ -138,50 +137,33 @@ function renderResults(res) {
   const row = (p) => {
     const [cls, txt] = p.eligibility === "below_marks" ? ["no", `Below usual minimum (${p.min_pct}%)`] : (ELIG[p.eligibility] || ELIG.unknown);
     const on = shortlist.has(p.name);
-    const meta = [`${p.years} years`, `usual minimum ${p.min_pct}%`, p.test && `entry test: ${p.test}`].filter(Boolean).map(esc).join(" · ");
+    const meta = [`${p.years} years`, `Min. ${p.min_pct}%`, p.test && `Test: ${p.test}`].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
     const cross = p.field !== F ? `<span class="xfield">${esc(EP.field(p.field).name)}</span>` : "";
-    const src = p.reason_source === "llm"
-      ? `<span class="why-src ai"><svg><use href="#i-spark"/></svg>AI explanation</span>`
-      : `<span class="why-src"><svg><use href="#i-search"/></svg>Matched by search</span>`;
-    return `<div class="prog">
-      <div class="prog-main"><strong>${p.rank ? `${p.rank}. ` : ""}${esc(p.name)} ${cross}</strong>
-        <p class="prog-why">${esc(p.reason)} ${src}</p>
-        ${(p.pref_notes || []).map((n) => `<p class="pref-note"><svg><use href="#i-warn"/></svg>${esc(n)}</p>`).join("")}
-        <small>${meta}</small>
-        <details><summary>What you'll study</summary>
-          <p>${esc(p.doc.summary)}</p><p><b>Subjects:</b> ${esc(p.doc.studies)}</p><p><b>Careers:</b> ${esc(p.doc.careers)}</p>
-          <p class="doc-src">Source: ${p.doc.verified ? `verified ${esc(p.doc.verified)}` : "draft description - not yet verified"}</p></details>
+    return `<article class="prog">
+      <div class="prog-top">
+        <h3>${p.rank ? `<span class="prog-rank">${p.rank}</span>` : ""}${esc(p.name)} ${cross}</h3>
+        <button class="sl ${on ? "on" : ""}" data-p="${esc(p.name)}" aria-pressed="${on}" aria-label="Shortlist ${esc(p.name)}"><svg><use href="#${on ? "i-check" : "i-plus"}"/></svg><span>${on ? "Saved" : "Save"}</span></button>
       </div>
-      <span class="elig ${cls}">${txt}</span>
-      <button class="sl ${on ? "on" : ""}" data-p="${esc(p.name)}" aria-pressed="${on}" aria-label="Shortlist ${esc(p.name)}"><svg><use href="#${on ? "i-check" : "i-plus"}"/></svg></button>
-    </div>`;
+      <div class="prog-meta"><span class="elig ${cls}">${txt}</span>${meta}</div>
+      <p class="prog-why">${esc(p.reason)}</p>
+      ${(p.pref_notes || []).map((n) => `<p class="pref-note"><svg><use href="#i-warn"/></svg>${esc(n)}</p>`).join("")}
+      <details><summary>What you'll study</summary>
+        <p>${esc(p.doc.summary)}</p><p><b>Subjects:</b> ${esc(p.doc.studies)}</p><p><b>Careers:</b> ${esc(p.doc.careers)}</p></details>
+    </article>`;
   };
-  const r = res.retrieval || {};
   $("#view-results").innerHTML = `
-    <article class="card programs">
-      <header class="sec-head"><span class="q-icon small"><svg><use href="#i-book"/></svg></span>
-        <div><h2>Programs for you</h2><p class="muted">Matched to your career, profile and eligibility.</p></div>
-        <span class="counter" id="sl-count"></span></header>
-      ${res.notice ? `<div class="notice"><svg><use href="#i-info"/></svg><p>${esc(res.notice)}</p></div>` : ""}
-      <div id="prog-list">${res.programs.map(row).join("")}</div>
-      ${res.alternatives?.length ? `<div class="alt"><h3>Related programs open to you</h3>
-        <p class="muted small">Not your closest match, but usually open to your group and marks.</p>${res.alternatives.map(row).join("")}</div>` : ""}
-    </article>
-    <article class="card rag-box">
-      <h3><svg><use href="#i-spark"/></svg>How these were chosen (RAG)</h3>
-      <ol>
-        <li><b>Retrieve:</b> searched ${r.n_documents || "?"} program documents with your profile (${esc(r.method || "")}).</li>
-        <li><b>Filter:</b> checked each program against your group${profile.marks != null ? ` and ${profile.marks}%` : ""}, study length and entry-test answers.</li>
-        <li><b>Generate:</b> ${res.llm?.enabled ? `a local AI model (${esc(res.llm.model)}) explained the retrieved programs, using only their documents and your answers.` : `AI explanations are off right now (${esc(res.llm?.detail || "")}) - reasons come from rules.`}</li>
-      </ol>
-      <p class="fine"><svg><use href="#i-info"/></svg>${esc(res.note || "")} Program descriptions are drafts until verified against official sources.</p>
-    </article>
-    <div class="result-actions">
-      <a class="btn btn-primary btn-lg" href="dashboard.html">Go to my dashboard <svg><use href="#i-arrow"/></svg></a>
-      <button class="btn btn-outline btn-lg" id="btn-again"><svg><use href="#i-edit"/></svg> Edit my profile</button>
+    <div class="pg-card-head prog-head2"><h2>Programs for you</h2><span class="fr-saved" id="sl-count"></span></div>
+    ${res.notice ? `<p class="fr-note">${esc(res.notice)}</p>` : ""}
+    <div class="prog-list" id="prog-list">${res.programs.map(row).join("")}</div>
+    ${res.alternatives?.length ? `<div class="pg-card-head prog-head2"><h2>Also open to you</h2></div>
+      <div class="prog-list">${res.alternatives.map(row).join("")}</div>` : ""}
+    <p class="pg-fine">Program details are a guide. Always check each university's official requirements.</p>
+    <div class="fr-actions">
+      <a class="btn btn-mark" href="dashboard.html">My dashboard <svg class="btn-ic"><use href="#i-arrow"/></svg></a>
+      <button class="btn btn-line" id="btn-again"><svg><use href="#i-edit"/></svg>Edit my answers</button>
     </div>`;
   show("view-results");
-  const paint = () => { $("#sl-count").textContent = `${res.programs.filter((p) => shortlist.has(p.name)).length} shortlisted`; };
+  const paint = () => { $("#sl-count").textContent = `${res.programs.filter((p) => shortlist.has(p.name)).length} saved`; };
   paint();
   document.querySelectorAll(".sl").forEach((b) => b.onclick = () => {
     const p = b.dataset.p; shortlist.has(p) ? shortlist.delete(p) : shortlist.add(p);
@@ -190,8 +172,12 @@ function renderResults(res) {
     const all = new Set(EP.store.get(SL) || []);
     on ? all.add(p) : all.delete(p);
     EP.store.set(SL, [...all]);
-    b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
-    b.querySelector("use").setAttribute("href", on ? "#i-check" : "#i-plus"); paint();
+    document.querySelectorAll(`.sl[data-p="${CSS.escape(p)}"]`).forEach((x) => {
+      x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on));
+      x.querySelector("use").setAttribute("href", on ? "#i-check" : "#i-plus");
+      x.querySelector("span").textContent = on ? "Saved" : "Save";
+    });
+    paint();
   });
   $("#btn-again").onclick = () => renderSummary();
   if (career) EP.store.set("ep_career", { ...career, programs: res.programs.map((p) => p.name) });
@@ -215,7 +201,7 @@ function renderResults(res) {
   fieldShortlist = journey?.shortlist || [];
   renderHead();
   if (!career || !careerState?.answers || !Object.keys(careerState.answers).length) {
-    $("#none-link").href = `fields.html#${encodeURIComponent(F)}`; show("view-none"); return;
+    $("#none-link").href = `field.html#${encodeURIComponent(F)}`; show("view-none"); return;
   }
   try { QUESTIONS = await api("/programs/questions"); } catch (e) { fail(e); return; }
   buildSteps();
