@@ -23,9 +23,12 @@ Endpoints
   POST /auth/reset-password {email, code, new_password}     -> {reset: true}  (logs out every device)
   POST /auth/login          {email, password}               -> {token, user}  · 403 if the email is not verified
   POST /auth/logout
+  GET  /auth/config                              -> {google_client_id}  (null = Google sign-in not set up)
+  POST /auth/google   {credential}               -> {token, user}  Google ID token; new accounts are created
   GET  /auth/me                                  -> user
   GET  /me/state                                 -> {key: value} saved progress
   PUT  /me/state      {items: {key: value|null}} -> save (null deletes)
+  DELETE /me/progress                            -> start over: remove saved progress, history and journeys (account kept)
   GET  /me/history?kind=                         -> activity history (newest first): field, career, programs,
                                                     skillgap, university. /me/assessments is the same list.
   GET  /me/history/{id}                          -> one saved activity in full (inputs + result)
@@ -35,9 +38,14 @@ Endpoints
 import base64
 import hashlib
 import hmac
+import json
+import os
 import re
 import secrets
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import timedelta
 
 import mailer
@@ -46,14 +54,14 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from db import Assessment, AuthSession, EmailCode, User, UserState, aware, get_db, now
+from db import Assessment, AuthSession, EmailCode, Journey, User, UserState, aware, get_db, now
 
 router = APIRouter()
-ITERATIONS = 200_000
+ITERATIONS = 600_000  # PBKDF2-HMAC-SHA256 rounds (OWASP 2023). Older hashes are upgraded at the next log-in.
 SESSION_DAYS = 30
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 # progress keys the browser may store on the server (mirrors localStorage keys)
-STATE_KEY_RE = re.compile(r"^ep_(result|quiz|shortlist|career|career_.{1,40}|skill_levels|skillgap|marks|progprefs)$")
+STATE_KEY_RE = re.compile(r"^ep_(result|quiz|riasec|shortlist|career|career_.{1,40}|skill_levels|skillgap|myskills|marks|progprefs)$")
 MAX_STATE_BYTES = 64_000
 _failed = {}  # email -> [timestamps] (in memory; resets on restart)
 CODE_MINUTES = 10
@@ -76,6 +84,17 @@ def verify_password(password: str, stored: str) -> bool:
         return algo == "pbkdf2_sha256" and hmac.compare_digest(dk, base64.b64decode(hash_b64))
     except (ValueError, TypeError):
         return False
+
+
+def needs_rehash(stored: str) -> bool:
+    try:
+        return int(stored.split("$")[1]) < ITERATIONS
+    except (IndexError, ValueError):
+        return True
+
+
+# checked when the email has no account, so a wrong email takes as long as a wrong password
+_DUMMY_HASH = hash_password(secrets.token_urlsafe(16))
 
 
 def _token_hash(token: str) -> str:
@@ -285,10 +304,15 @@ def login(body: LoginIn, db: Session = Depends(get_db)):
     if len(recent) >= 5:
         raise HTTPException(429, "Too many attempts. Please wait 15 minutes and try again.")
     user = db.scalar(select(User).where(User.email == email))
+    if user is None:
+        verify_password(body.password, _DUMMY_HASH)
     if user is None or not verify_password(body.password, user.password_hash):
         _failed[email] = recent + [time.time()]
         raise HTTPException(401, "Email or password is incorrect.")
     _failed.pop(email, None)
+    if needs_rehash(user.password_hash):  # stored with fewer rounds than today's setting
+        user.password_hash = hash_password(body.password)
+        db.commit()
     if not user.email_verified:
         try:
             _send_code(db, email, "verify")
@@ -314,10 +338,163 @@ def me(user: User = Depends(current_user)):
     return _public(user)
 
 
+# ---------------- continue with Google ----------------
+# GOOGLE_CLIENT_ID (backend/.env) = the OAuth "Web application" client ID from Google Cloud Console.
+# Without it the button stays hidden: /auth/config returns google_client_id = null.
+GOOGLE_ISSUERS = {"accounts.google.com", "https://accounts.google.com"}
+
+
+class GoogleIn(BaseModel):
+    credential: str = Field(..., max_length=4096)  # the ID token Google's sign-in button returns
+
+
+@router.get("/auth/config")
+def auth_config():
+    return {"google_client_id": os.getenv("GOOGLE_CLIENT_ID") or None}
+
+
+def _google_claims(credential: str) -> dict:
+    """Ask Google to check the ID token's signature and expiry; then check it was issued for this app."""
+    client_id = os.getenv("GOOGLE_CLIENT_ID")
+    if not client_id:
+        raise HTTPException(503, "Google sign-in is not set up on this server.")
+    url = "https://oauth2.googleapis.com/tokeninfo?" + urllib.parse.urlencode({"id_token": credential})
+    try:
+        with urllib.request.urlopen(url, timeout=8) as r:
+            claims = json.loads(r.read())
+    except urllib.error.HTTPError:
+        raise HTTPException(401, "Google sign-in failed. Please try again.")
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        raise HTTPException(502, "Could not reach Google. Please try again.")
+    if claims.get("aud") != client_id or claims.get("iss") not in GOOGLE_ISSUERS:
+        raise HTTPException(401, "Google sign-in failed. Please try again.")
+    if str(claims.get("email_verified")).lower() != "true" or not EMAIL_RE.match(claims.get("email", "")):
+        raise HTTPException(401, "Your Google account has no verified email address.")
+    return claims
+
+
+@router.post("/auth/google")
+def google_login(body: GoogleIn, db: Session = Depends(get_db)):
+    claims = _google_claims(body.credential)
+    email = claims["email"].strip().lower()
+    name = (claims.get("name") or email.split("@")[0])[:80]
+    gid = str(claims.get("sub") or "")[:64] or None  # Google's permanent id: stays the same if the email changes
+    user = db.scalar(select(User).where(User.google_id == gid)) if gid else None
+    if user is None:
+        user = db.scalar(select(User).where(User.email == email))
+    if user is None:
+        # no password of their own: a random one nobody knows (they can set one with "Forgot password")
+        user = User(name=name, email=email, password_hash=hash_password(secrets.token_urlsafe(32)),
+                    email_verified=True, verified_at=now(), auth_provider="google", google_id=gid)
+        db.add(user)
+    elif not user.email_verified:
+        # an unfinished email sign-up: Google has now proved who owns this address, so the unproven
+        # password chosen during that sign-up is dropped
+        user.password_hash = hash_password(secrets.token_urlsafe(32))
+        user.email_verified, user.verified_at = True, now()
+        user.auth_provider = "google"
+    if gid and user.google_id is None:  # an email account now also uses Google: link it
+        user.google_id = gid
+    db.commit()
+    db.refresh(user)
+    return {"token": _new_session(db, user), "user": _public(user)}
+
+
+# ---------------- profile ----------------
+NAME_RE = re.compile(r"^[^\x00-\x1f<>]{1,80}$")  # printable, no angle brackets
+AVATAR_MAX = 200_000  # bytes after decoding
+AVATAR_MAGIC = {"png": b"\x89PNG\r\n\x1a\n", "jpeg": b"\xff\xd8\xff", "webp": b"RIFF"}
+
+
+@router.patch("/auth/me")
+def update_me(body: NameIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    name = " ".join(body.name.split())
+    if not NAME_RE.match(name):
+        raise HTTPException(422, "Use 1-80 characters for your name (no < or >).")
+    user.name = name
+    db.commit()
+    return _public(user)
+
+
+@router.put("/auth/me/avatar")
+def set_avatar(body: AvatarIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    if body.image is None:
+        user.avatar = None
+    else:
+        m = re.match(r"^data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$", body.image)
+        if not m:
+            raise HTTPException(422, "Upload a PNG, JPEG or WebP image.")
+        try:
+            raw = base64.b64decode(m.group(2), validate=True)
+        except (binascii.Error, ValueError):
+            raise HTTPException(422, "That image could not be read.")
+        if len(raw) > AVATAR_MAX:
+            raise HTTPException(413, "That image is too large (max 200 KB after resizing).")
+        if not raw.startswith(AVATAR_MAGIC[m.group(1)]) or (m.group(1) == "webp" and raw[8:12] != b"WEBP"):
+            raise HTTPException(422, "That file is not a real image.")
+        user.avatar = body.image
+    db.commit()
+    return _public(user)
+
+
+# ---------------- change password: current password + emailed code ----------------
+_pw_failed = {}  # user id -> [timestamps] of wrong current passwords (in memory)
+
+
+def _check_current(user: User, password: str):
+    recent = [t for t in _pw_failed.get(user.id, []) if time.time() - t < 900]
+    if len(recent) >= 5:
+        raise HTTPException(429, "Too many wrong passwords. Please wait 15 minutes and try again.")
+    if not verify_password(password, user.password_hash):
+        _pw_failed[user.id] = recent + [time.time()]
+        raise HTTPException(401, "Your current password is incorrect.")
+    _pw_failed.pop(user.id, None)
+
+
+@router.post("/auth/change-password/start")
+def change_password_start(body: PwStartIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    _check_current(user, body.current_password)
+    _send_code(db, user.email, "change")
+    return {"sent": True, "email": user.email, "expires_in": CODE_MINUTES * 60}
+
+
+@router.post("/auth/change-password")
+def change_password(body: PwChangeIn, authorization: str | None = Header(None),
+                    user: User = Depends(current_user), db: Session = Depends(get_db)):
+    _check_current(user, body.current_password)
+    problem = password_problem(body.new_password)
+    if problem:
+        raise HTTPException(422, problem)
+    if verify_password(body.new_password, user.password_hash):
+        raise HTTPException(422, "Choose a password different from your current one.")
+    _check_code(db, user.email, "change", body.code)
+    user.password_hash = hash_password(body.new_password)
+    this = _token_hash(authorization[7:].strip())
+    db.execute(delete(AuthSession).where(AuthSession.user_id == user.id, AuthSession.token_hash != this))
+    db.commit()
+    try:
+        mailer.send_notice(user.email, "Your Edu Path password was changed",
+                           "Your Edu Path password was just changed and other devices were signed out. "
+                           "If this wasn't you, use 'Forgot password?' on the log-in page right away.")
+    except mailer.MailError:
+        pass  # the change itself succeeded
+    return {"changed": True}
+
+
 @router.get("/me/state")
 def get_state(user: User = Depends(current_user), db: Session = Depends(get_db)):
     rows = db.scalars(select(UserState).where(UserState.user_id == user.id)).all()
     return {r.key: r.value for r in rows}
+
+
+@router.delete("/me/progress")
+def reset_progress(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Start over: delete this student's saved progress, results history and field journeys. The account stays."""
+    removed = {}
+    for name, model in (("progress", UserState), ("history", Assessment), ("journeys", Journey)):
+        removed[name] = db.execute(delete(model).where(model.user_id == user.id)).rowcount
+    db.commit()
+    return {"reset": True, "removed": removed}
 
 
 @router.put("/me/state")
