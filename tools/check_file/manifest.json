@@ -1,0 +1,721 @@
+{
+ "made": "2026-11-07",
+ "files": {
+  "frontend/.gitignore": {
+   "size": 277,
+   "sha256": "d50ab07e11fa4bf3b1c7c3312e1d7baeab56cca756832ccf40476823ad2a38b7"
+  },
+  "frontend/.oxlintrc.json": {
+   "size": 239,
+   "sha256": "9a11085b48d1ea2c1cdd18c3438a669abcc635f5586019e5df87161369af70ef"
+  },
+  "frontend/about.html": {
+   "size": 13498,
+   "sha256": "dc648b6ecacfbc3326be078b0bff3872c1aa5aabd5a9c96ac71ea021153df417"
+  },
+  "frontend/careers.html": {
+   "size": 4788,
+   "sha256": "6b1ed6b2ee7a1b21cff448883180b3049852bc3fe38443dfd855f29435ddf5bf"
+  },
+  "frontend/css/auth.css": {
+   "size": 6529,
+   "sha256": "508987becd1e5aa30b35f49679abddf6d0e54e65b823c1b8e938746d1b1b0645"
+  },
+  "frontend/css/dark-app.css": {
+   "size": 42675,
+   "sha256": "b2cf823c352a23bbc26f64363c5634263d934e70898e1851b629eef15d767b46"
+  },
+  "frontend/css/dark.css": {
+   "size": 5592,
+   "sha256": "869d142209295758075e571a8002d5ad4d5347b80dfd23c0298e100b89d444ec"
+  },
+  "frontend/css/dash.css": {
+   "size": 20209,
+   "sha256": "1ecb0090991bc949f202a589dfeb52630d8755b979fe83a40afbe8e39505e37d"
+  },
+  "frontend/css/dashboard.css": {
+   "size": 10363,
+   "sha256": "13ca936eec6d53a00ea344a4bdd4663a9ceefe9295845df9d8f36266b15379c5"
+  },
+  "frontend/css/explore.css": {
+   "size": 11478,
+   "sha256": "5d23f756adf555f2033b8eefab4192f5d055719f45d7474d00c87e1cf8cb2446"
+  },
+  "frontend/css/fields.css": {
+   "size": 13997,
+   "sha256": "299f6bf1506b2690c6f073387ebdbd27102a2071a0e51e3e39174557cf9e9980"
+  },
+  "frontend/css/home.css": {
+   "size": 10223,
+   "sha256": "6c51660ef84b4931b235fd88962542bbba948287d290787497019d0a1c7faf9c"
+  },
+  "frontend/css/info.css": {
+   "size": 21396,
+   "sha256": "bd7fab333f7c31fe9f49892da098477fb0efeaeae76dc7a49ae7b6707fa6cc87"
+  },
+  "frontend/css/pages.css": {
+   "size": 10431,
+   "sha256": "a38d8dda81b477a454eb86da7f95b5e96c331234d8003490a2b51946bd76f5d5"
+  },
+  "frontend/css/profile.css": {
+   "size": 4821,
+   "sha256": "5b9cc165670868a7888128d720d0a0c2003762ed15a53006db44e71c197878ac"
+  },
+  "frontend/css/programs.css": {
+   "size": 2216,
+   "sha256": "7a6017160134536a935e9bf057aaef1abcb4817504e86af9d63011fb81b5fc86"
+  },
+  "frontend/css/quiz.css": {
+   "size": 15892,
+   "sha256": "2f18eddeb33374e29b43adc0237e4d42523f6e7dac94a9a8d846da11ad52dae7"
+  },
+  "frontend/css/skillgap.css": {
+   "size": 4282,
+   "sha256": "ae3c63cfa152f6da40a14a37e0d634592102c3c762addce8d6c26ad83c0df9a3"
+  },
+  "frontend/css/styles.css": {
+   "size": 21180,
+   "sha256": "7a82e9cde91b92425bddc225a644a2a6dc3bfeddb1378ed9f0570b0d55b3d596"
+  },
+  "frontend/css/theme.css": {
+   "size": 7308,
+   "sha256": "487a0350afc6f4848625e42165578da7cc34874387a91063d07dcf02a480888b"
+  },
+  "frontend/dashboard.html": {
+   "size": 12418,
+   "sha256": "e54a4a2895ffc7ffa4ee641e41bb7190663b80d04c61e8e73dc8cde53d8f1806"
+  },
+  "frontend/fields.html": {
+   "size": 9542,
+   "sha256": "8b528498950998f3a4e8071c7dcd3b0aa9ba446405032bb745557e5ec4150433"
+  },
+  "frontend/history.html": {
+   "size": 8905,
+   "sha256": "de17402acf4f9e7c26baf80ed25e71e088e3bd16645661db70c52d4542ea2325"
+  },
+  "frontend/how-it-works.html": {
+   "size": 17814,
+   "sha256": "cc49295e59fb0fc24ea4545105c81498ca9388a2c1c383321fa74093ab293746"
+  },
+  "frontend/images/about-student.png": {
+   "size": 1266779,
+   "sha256": "0ab9935435c90e8a201dc2d0f8a2d060a93689dffa347cbab7b47ef4468fe49d"
+  },
+  "frontend/images/AI-Powered Academic Guidance Landing Page.png": {
+   "size": 1581978,
+   "sha256": "094a6ff54939d237769c4165b74bd96ed75fb8abcfad0cd04b1c24d461481937"
+  },
+  "frontend/images/Edu Path AI About Page.png": {
+   "size": 1365095,
+   "sha256": "d9644735c062f42cb63c78624f2bfc85417e9dc7178264b555a1e6208fa68b2a"
+  },
+  "frontend/images/Edu Path AI Career Goals Questionnaire.png": {
+   "size": 1296508,
+   "sha256": "9c8bd338fdfa8970991301181c6d8955894481103ff55ef0e1199eeaa70aed4f"
+  },
+  "frontend/images/Edu Path AI Math Survey.png": {
+   "size": 1117210,
+   "sha256": "c2576a218fb30d78b0e959bc5bac5a3822eaf7a36bce95a44c2dc8eae6538672"
+  },
+  "frontend/images/Edu Path AI Subject Quiz Dashboard.png": {
+   "size": 1218333,
+   "sha256": "13ef950009bcb4f2b5d97edcbcbf6e830988a3882178b32ba441e31d1900a90b"
+  },
+  "frontend/images/Edu Path AI University Matching Preview.png": {
+   "size": 1302619,
+   "sha256": "17c02bf55e06fde162024e6b988034b5e4c699ff3807372219ef5fef03d84c27"
+  },
+  "frontend/images/Edu Path AI_ How It Works.png": {
+   "size": 1355256,
+   "sha256": "1f80152f048f3b23bbd62826550b508cbefc3176785c9e342466222092435f73"
+  },
+  "frontend/images/favicon.svg": {
+   "size": 394,
+   "sha256": "9e82652c2f357ff41688ed6fc9e6817b7cb5cbd747e915e4c9a69706af66c993"
+  },
+  "frontend/images/hero-boy.png": {
+   "size": 1080239,
+   "sha256": "5ad77ea63bde60d09afad34551b7e516f0967529ef89248758db51660cf7aeee"
+  },
+  "frontend/images/hero-student.png": {
+   "size": 1110270,
+   "sha256": "4ea9639840ec0a558176dd360ed2a6494b12c7f06bb701c8b5bb6507bb931c2b"
+  },
+  "frontend/images/hero-students.png": {
+   "size": 1475942,
+   "sha256": "1f619e2f41471740da09dd49ad8b44a904881c0fc4d1b83b4a82e413fc87e2d8"
+  },
+  "frontend/images/logo-mark.svg": {
+   "size": 698,
+   "sha256": "0d9c55730af0762ecd01e30462f4c2c4ad8e3d91d359faaef4da6a34550da78a"
+  },
+  "frontend/images/logo.svg": {
+   "size": 815,
+   "sha256": "bdf43dcb112caff6463abeb8138459b8d2ca958f5f91af8b913d29c5c0c71c97"
+  },
+  "frontend/images/Personalized Student Results Dashboard.png": {
+   "size": 1438910,
+   "sha256": "6259052f669cec3bd1a5c1950c20b62aa7488351ced665174de375ca21d020e8"
+  },
+  "frontend/images/README.md": {
+   "size": 1994,
+   "sha256": "0fd24fb9df8420a6693c82813285963be6a4f250cf0429f8ae20ca851244e190"
+  },
+  "frontend/images/student-boy.png": {
+   "size": 839015,
+   "sha256": "e79c1f4ebb9bb0c50dcdf30e74ddba26c0f1249fc55cb5ddddf8dd109558f426"
+  },
+  "frontend/images/Students_holding_books_and_elect\u2026_2K_20261017231136.jpg": {
+   "size": 2654182,
+   "sha256": "4a54abd2918afc034ed8cc15303168989093b16896e532691899bdc770abb82d"
+  },
+  "frontend/index.html": {
+   "size": 11487,
+   "sha256": "d8dd59c2a2ca256ef6f4d3cd28af2f21b51d6c786638f3b51906fd0529b0c2d7"
+  },
+  "frontend/js/account.js": {
+   "size": 17692,
+   "sha256": "f467d989bbdc4ac7c637f72cf173b93d8756b303b7327485b2ee4355cdd9f286"
+  },
+  "frontend/js/auth-forms.js": {
+   "size": 9503,
+   "sha256": "24f6ff841baafa00bfd25d8961d8e707cc2b0b1c44f309df3596c625b989b5a6"
+  },
+  "frontend/js/content.js": {
+   "size": 20843,
+   "sha256": "4a2816b8c8b0735629a24ddd418fdf38e193778cd4129c4559bbd570102cfe6a"
+  },
+  "frontend/js/dashboard.js": {
+   "size": 10569,
+   "sha256": "0f11ab1d52d249a18c55ab559a81aaf3882c7d60afe1a70923674d90ce3f845f"
+  },
+  "frontend/js/fields.js": {
+   "size": 11660,
+   "sha256": "c2ae9321ccfd8211d0e5780a461fb4a3713258a41669de139407508ed1bf5ea5"
+  },
+  "frontend/js/journey.js": {
+   "size": 3334,
+   "sha256": "152764f95330872d14b06737e7ad65c0afd2e4a0dca2501f966d85213f0e7b91"
+  },
+  "frontend/js/main.js": {
+   "size": 5233,
+   "sha256": "5fe4d947f159dac691d4daff532efb87dcdcdc60f22fe404dcab9c546b8c4fed"
+  },
+  "frontend/js/pages.js": {
+   "size": 2945,
+   "sha256": "6d1f1fb44381482a171fe1d4ca74ecf0f66e3811dad100ac3804e10e285c64a3"
+  },
+  "frontend/js/profile.js": {
+   "size": 3485,
+   "sha256": "b51e2daa7dd721e09c4489179c6bf0fd6f699c2d857e263a68180848ec9f0497"
+  },
+  "frontend/js/programs.js": {
+   "size": 14908,
+   "sha256": "acc6505b0a60b627670d8aaea540fb7b104dd740fd6a1c2ec80341102de03ceb"
+  },
+  "frontend/js/quiz.js": {
+   "size": 10601,
+   "sha256": "275b5f8769d53e67360fdc3e2225df175f2733e32f3e7ad7ed5c2137242d37d1"
+  },
+  "frontend/js/results.js": {
+   "size": 4614,
+   "sha256": "5f4d3eea9b28509185fb0c1f8adf581d8ceb9a913fccf30a1b0c218cffdebdb0"
+  },
+  "frontend/js/sidebar.js": {
+   "size": 4451,
+   "sha256": "0c8bdd8b5cf288c434c00d7452c720f56c2fa4c8e8fd654d1b8661ae32ec5fd8"
+  },
+  "frontend/js/skillgap.js": {
+   "size": 7062,
+   "sha256": "3137009115631e3545f4911e3147378740ab63036452681c14cd53f75f4a4025"
+  },
+  "frontend/login.html": {
+   "size": 8233,
+   "sha256": "3d8c4f67d3694729f30d9af09e18bdc4c21f87ff337850e53f6a543c9ae1282a"
+  },
+  "frontend/package-lock.json": {
+   "size": 65575,
+   "sha256": "dfd5bc0597896a5d3b1952f6e98cf95ccce1f16569b878230e20d791b2df9f57"
+  },
+  "frontend/package.json": {
+   "size": 584,
+   "sha256": "d134b5bf79659a8fd16527c4083f92104b14f6459054d2f5a40102005984130f"
+  },
+  "frontend/profile.html": {
+   "size": 5011,
+   "sha256": "6487a018c537adaf76f7fc01c74a6a5bf2f5dfe3cf9d3f06969046735dbd6e42"
+  },
+  "frontend/programs.html": {
+   "size": 6366,
+   "sha256": "b17973f445642361883642a2b03d662b06efb55969ebc95711111bcf9afddb74"
+  },
+  "frontend/public/favicon.svg": {
+   "size": 9522,
+   "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+  },
+  "frontend/public/icons.svg": {
+   "size": 5055,
+   "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d"
+  },
+  "frontend/questionnaire.html": {
+   "size": 7320,
+   "sha256": "2f250ebc02bbf1938ae58dcfa7a86651e0739a701e4c9fec32de8641aace27ec"
+  },
+  "frontend/README.md": {
+   "size": 1025,
+   "sha256": "3fde43cae789b2a7011b266f6925d928e52d99012c7673141a22952eeef7a3c0"
+  },
+  "frontend/results.html": {
+   "size": 4102,
+   "sha256": "65f6e11989f1eda8f45f1eacea940ad208575d79094b726812c7a3366b3180dc"
+  },
+  "frontend/settings.html": {
+   "size": 8112,
+   "sha256": "c9f195e398ca64edc5ea7fb93c5fe05c0a3dfab7ef20a00529b63bfcc9215f1f"
+  },
+  "frontend/signup.html": {
+   "size": 6598,
+   "sha256": "00f5d6be107f847e4223cf0f506447358ec8b9c98931a4ff322188c05ee93bb0"
+  },
+  "frontend/skill-gap.html": {
+   "size": 6103,
+   "sha256": "1bb078def7af6027731df27965a0247ca10288c6f7ef3b39acdc0f778190a015"
+  },
+  "frontend/src/App.jsx": {
+   "size": 355,
+   "sha256": "a0ec2ea14621d880b7cd8603d51715da6273b4b624b1478e63018a0f86c417ea"
+  },
+  "frontend/src/assets/campus-bg.jpg": {
+   "size": 428088,
+   "sha256": "42129c7c12db4938be94049418e34d9e54a396f170754cc54b456a1671997fa0"
+  },
+  "frontend/src/assets/logo.png": {
+   "size": 316075,
+   "sha256": "30e2e5fe73419b51bdf627a0a932622ef5a2f2bf45f905fec97d283fa43cf23f"
+  },
+  "frontend/src/components/Logo.jsx": {
+   "size": 471,
+   "sha256": "fc334ef46094a8cfee99d3a1ca5cda042ffe796907e743629a92becba8ca24ad"
+  },
+  "frontend/src/index.css": {
+   "size": 124,
+   "sha256": "585fd2a7d2a5ee713f6691ab6fdf8d8ce42a78ad70525cfe5101f4237ba2eb2f"
+  },
+  "frontend/src/main.jsx": {
+   "size": 337,
+   "sha256": "3d003c80a02818a4c1c099b1c670e83345efe27d65dcc042dc0916fe2cb8b5be"
+  },
+  "frontend/src/pages/Login.jsx": {
+   "size": 3528,
+   "sha256": "44c24f49dc9299deb1d3cb92a69a37b246c7e9c695f20b89ba4a92e376f35ee5"
+  },
+  "frontend/tools/make_dark_css.py": {
+   "size": 7023,
+   "sha256": "757ff09d56bf5a3521c87610edd741b07a4d9b2a717cecbbcb740a3728175ba9"
+  },
+  "frontend/universities.html": {
+   "size": 15946,
+   "sha256": "5184e20296fde5dc1149c38c99966519ebbd36b4efd06ef3afc6fee59430ceef"
+  },
+  "frontend/vite.config.js": {
+   "size": 201,
+   "sha256": "40900f30b638fd28e400d4c1ba33134ff61dac5067c50d022ccc84b5aeb32ddd"
+  },
+  "backend/auth.py": {
+   "size": 23447,
+   "sha256": "beab47e283c7b407f7c00fd7b4e1a9a38d1c71f8f7bc776c283d3782e5907bff"
+  },
+  "backend/AUTH_HANDOFF.md": {
+   "size": 4649,
+   "sha256": "11bf6d09a8bcb3939c991661c05ae06eb026aa55785c3c1caf68f8ce7ce19cfa"
+  },
+  "backend/career_bank.py": {
+   "size": 24184,
+   "sha256": "b793ff3c948842033393dc9af5359c30fb27d4feb6316cf909727453aae31a6d"
+  },
+  "backend/career_extra.py": {
+   "size": 13312,
+   "sha256": "dd32683252ac4a437b7fe49788c742d70a28d2d4bf9486c7f2e5c20f9ebb4248"
+  },
+  "backend/careers.py": {
+   "size": 5310,
+   "sha256": "a5ec2a7783422f18822ed270958d002aaa1ab52111120832e2a5d00eb4c7e0ca"
+  },
+  "backend/config.py": {
+   "size": 813,
+   "sha256": "b69ff90b679140a5184efae7e2b36d85947dd51234d026ce49a1aee395dbea0a"
+  },
+  "backend/db.py": {
+   "size": 449,
+   "sha256": "9d30727e4fbf35f8abea99e587bcbf716d8ae43c6c98b1d82961fe76dc400d9a"
+  },
+  "backend/journeys_api.py": {
+   "size": 1697,
+   "sha256": "411a00246072fd6ee1770ce833ada61ed149b72a38724035f7c43cf84cfb2b7e"
+  },
+  "backend/knowledge/programs/arts.md": {
+   "size": 4157,
+   "sha256": "d9c6dc7f2c0556f4eb325f106fd66a9f39d528aeb022d9cf6ae2af224748c76e"
+  },
+  "backend/knowledge/programs/business.md": {
+   "size": 3517,
+   "sha256": "3e6f13e85284b90266bb13102c098d31538fdb93fc216ce65684e04bb1214795"
+  },
+  "backend/knowledge/programs/computing.md": {
+   "size": 4014,
+   "sha256": "775cf7e5f74d31c85ad3aafbc90ae65ea8f61c068bb14cecf5c22cf7c3ab6e5c"
+  },
+  "backend/knowledge/programs/engineering.md": {
+   "size": 3828,
+   "sha256": "71faf3a1da5c8d8a3c081347e3989e2fd5c8b3a7fe71046beeaed9e73a74f996"
+  },
+  "backend/knowledge/programs/medical.md": {
+   "size": 4541,
+   "sha256": "2852c2a355582208d5f0e58c44c5e87dc9e17ee2f782530736333c58eaadf903"
+  },
+  "backend/knowledge/programs/README.md": {
+   "size": 1139,
+   "sha256": "dfc89fcb39eadbd6800fa5beeb78e45886da225b5bbb89d1ea07331e834811b7"
+  },
+  "backend/knowledge/programs/sciences.md": {
+   "size": 4076,
+   "sha256": "e587f6413a048770de091efa0b8e93f36e3905ffb88031ea93038f9eb1c354a2"
+  },
+  "backend/knowledge/programs/social.md": {
+   "size": 4505,
+   "sha256": "c96339126b1dc4f1520bd254fef7d224b2b48d0eaacc5cec7df32e131bcac487"
+  },
+  "backend/llm.py": {
+   "size": 10753,
+   "sha256": "c1de115cd536e0e35a94a3dda2f8bc869a5f6dce47b8634257602ff1a571c12a"
+  },
+  "backend/mailer.py": {
+   "size": 3050,
+   "sha256": "3092ff031ede0152559be0f9c7e1fddbbbe0236b956ed48a14a9ab42d99ecac4"
+  },
+  "backend/main.py": {
+   "size": 14523,
+   "sha256": "d4e91dfd0d452a5e372695b4ff4475cc00d770cc5354db451f36f78452d1f5ba"
+  },
+  "backend/rag.py": {
+   "size": 16726,
+   "sha256": "381649115285e08e6fae6f6bd963d21907569de790009d88ba4e5105208c7e1d"
+  },
+  "backend/requirements.txt": {
+   "size": 324,
+   "sha256": "48415350a149e8a35a6c96ea2ceecf0cb8eab7ba1e1e0ccbf97304d0c6ca71c4"
+  },
+  "backend/test_api.py": {
+   "size": 32216,
+   "sha256": "7a6d97076dbb3c9ae99b0a33bf183eeaab7b8e01c0d7aede3a691839a865ca02"
+  },
+  "database/__init__.py": {
+   "size": 730,
+   "sha256": "6927de6ac8dc6db4cb8ed723d7b01fba1a86098798ed0e47e24110f31a6dde00"
+  },
+  "database/check_db.py": {
+   "size": 1509,
+   "sha256": "29f99bb0dfe3ba21d51b5f5aa77d81f03eafc4d185158e80b439632382d31ad4"
+  },
+  "database/connection.py": {
+   "size": 2645,
+   "sha256": "7b1dc3350fb4747cc53660b78a50d2a30267e734917178ca0e291d5eec03cbf4"
+  },
+  "database/copy_sqlite_to_postgres.py": {
+   "size": 2200,
+   "sha256": "3e5d260b5bc7ee57d22af429d3c22a31b3af54747988887f1bf8dbb0799407a3"
+  },
+  "database/create_tables.py": {
+   "size": 524,
+   "sha256": "f8ed4a9fcc6c6cb1f0c5cb29addcfab0f6a577539a7c91652801c3b243dc9740"
+  },
+  "database/journeys.py": {
+   "size": 4388,
+   "sha256": "c0bb750cccaa9b2bf2c0ff69e3a54154b9f6f07cad3a029fd33e5bd6b75cb7b1"
+  },
+  "database/migrate.py": {
+   "size": 1481,
+   "sha256": "d6237867350b1b1fc38ad8654bd79a12ae0d0395f5c4edab83c30e5656b1d777"
+  },
+  "database/models.py": {
+   "size": 5349,
+   "sha256": "f751b4b9caccf65df1143151bcdc54563ec66383273bb04aa71b0961a4336460"
+  },
+  "database/README.md": {
+   "size": 2496,
+   "sha256": "989d194eed854ebd616b2299743475fbe51efb836db9136b3530a2aa23e2147d"
+  },
+  "database/settings.py": {
+   "size": 966,
+   "sha256": "48eece13ae9afaf83742371d069f70700f3f59f11c5317c8c4dedc63b894901a"
+  },
+  "database/setup_postgres.sql": {
+   "size": 565,
+   "sha256": "567d00096448bb4039ba75203018baee36c37e81a1ae948bdfcf9d3e1b14697a"
+  },
+  "src/field_map.py": {
+   "size": 4868,
+   "sha256": "fd435cb9b335d68b94dc8435db9d5d48573172876e423b2512831d372741e451"
+  },
+  "src/questionnaire.py": {
+   "size": 9064,
+   "sha256": "f6d764dcb8785208050c3214aac7f8c2796ca7de9bd70a06737042ddadfc63a8"
+  },
+  "models/edupath_spec_A.json": {
+   "size": 2087,
+   "sha256": "bb36945b28deaccefce0d89551b37e47fdc0f1c3d3abb3e0d2567c3a897e15f0"
+  },
+  "models/edupath_spec_B.json": {
+   "size": 1875,
+   "sha256": "d78b2d2c22f4ae590306c6531b0e5fed83deada4226c5105c573ae5269c8ebef"
+  },
+  "models/edupath_xgb_A.json": {
+   "size": 5380918,
+   "sha256": "c979dec2a8569fc572421365942dfa0fe8055f2a7095398dd2c949fd4e118f5b"
+  },
+  "models/edupath_xgb_B.json": {
+   "size": 5300746,
+   "sha256": "41d9b795adc6d03c4db58b716884947fa6eb536affb51b32e038ba33a80b2222"
+  },
+  "models/questions.json": {
+   "size": 3764,
+   "sha256": "4b591a0f6fec1fa98ea616253f0895177f4d56c7c8f1aaf746df83f639654f02"
+  },
+  "models/xgb_hsls_questionnaire.json": {
+   "size": 5515642,
+   "sha256": "25a4c15992d0d359c513658215a22ae18027f2cdccf881edf40afd479513e567"
+  },
+  "models/xgb_hsls_questionnaire_features.json": {
+   "size": 5206,
+   "sha256": "c0d92e39cb741621c730b3eeeadb47376307fd49282ac79ebcabce4c71d8c03e"
+  },
+  "scripts/01_inventory.py": {
+   "size": 8585,
+   "sha256": "3e1197c824752d811cd9dc6a37918fe1f3fe5773ce4e4dbc46c827f712271236"
+  },
+  "scripts/01b_signal_check.py": {
+   "size": 4117,
+   "sha256": "21bd7a9e818f98671069b78a193a11f34044be4eb83f87dd3c1cf0be7c8d51d5"
+  },
+  "scripts/02_screen.py": {
+   "size": 9027,
+   "sha256": "f3a58d673b5d3a3250eadeaf6237257ea355fac5fda8ae4e3cbb8c687cc62540"
+  },
+  "scripts/03_evaluate.py": {
+   "size": 8237,
+   "sha256": "ab3a9363ff589c160d70ba2111a9e8b6dcc06a2df880ecb9f64ad25824008c38"
+  },
+  "scripts/03b_compare_models.py": {
+   "size": 9828,
+   "sha256": "39aa7da4acb5753866db95bb7bfe4ee10cf9b232faa4932b97b5cd9383d66474"
+  },
+  "scripts/04_explain_select.py": {
+   "size": 10470,
+   "sha256": "3a5743b860de42d154b23ec772bab8d4b35780387e9a585233cf7b96a09020d2"
+  },
+  "scripts/05_final_model.py": {
+   "size": 8921,
+   "sha256": "84553fd02f3f288d1913bcdaab43fae2fca214a44c1711eabc0e8814cc643887"
+  },
+  "scripts/06_eval_retrieval.py": {
+   "size": 4273,
+   "sha256": "5e3c747ae89f89f6fe2617cd638cf25612d5f74f9677f508eaa9cc5ffc344e6f"
+  },
+  "scripts/07_eval_rag.py": {
+   "size": 8917,
+   "sha256": "341fa71c5d3653bc5c76b5063d3ffdb0374d179c79b08ce6bf9cc33d32bda7fe"
+  },
+  "reports/01_inventory/Career_Dataset.xlsx_Sheet1.txt": {
+   "size": 3327,
+   "sha256": "056e830190b131297e3c54763722728b6557dcd22e595d4d24abe4f4b7c72a17"
+  },
+  "reports/01_inventory/career_path_in_all_field.csv_csv.txt": {
+   "size": 6222,
+   "sha256": "e031c3ecea804d8af295438f4b0348e356514711111d96da51264fc34a41bc6e"
+  },
+  "reports/01_inventory/cs_students.csv_csv.txt": {
+   "size": 4054,
+   "sha256": "ea7817caa6d0ad52b9d577638c6dfa0eace46b3d589145bd3c000604ee4d49bb"
+  },
+  "reports/01_inventory/Final_Updated_DMA_DATASET_Indian_Names_1_.xlsx_Final_Updated_DMA_DATASET_India.txt": {
+   "size": 6059,
+   "sha256": "ce00af3ea1421965fc2b287b0587c54e910782a3da685cac185578f082672a89"
+  },
+  "reports/01_inventory/hsls09_16_student_pets_pear_v1_0.csv_csv.txt": {
+   "size": 2208031,
+   "sha256": "b14550a0e5ea456262535d7ef9b92bd22800525b7db493f05864740b0b021c3d"
+  },
+  "reports/01_inventory/hsls_slim.csv_csv.txt": {
+   "size": 24925,
+   "sha256": "256cfcb0fc64a634e01a59cf1e71a537a9926ba59ee5f557076ac6986e128d7a"
+  },
+  "reports/01_inventory/roo_data.csv_csv.txt": {
+   "size": 13635,
+   "sha256": "7e96953f799649a9ed3ccf6c7afe0fdf1b2f6f2f923479673074badc64a19392"
+  },
+  "reports/01_inventory/student-scores-6k.csv_csv.txt": {
+   "size": 5595,
+   "sha256": "324c8a8bcd573f0af7ea8ef7731fd73b5c6cc4a4984555cc23d6b612de1c0b3b"
+  },
+  "reports/01_inventory/Student_Data1.csv_csv.txt": {
+   "size": 4772,
+   "sha256": "2fef15bbc9a2992f4bccd7add6d7c40327a2fdf67bc0611c971fdaae68cb8d31"
+  },
+  "reports/01_inventory/Student_Employability_Dataset.csv_csv.txt": {
+   "size": 12619,
+   "sha256": "fd5965abb44645b5baf497014bcef5da0202a0335e1f0c3adb521c22f1c3f94b"
+  },
+  "reports/01_inventory/uci_dropout_academic_success.csv_csv.txt": {
+   "size": 12082,
+   "sha256": "b862945d23f08be17c79ae1d060c33168a1795d958cc51cc93576952a57a50a8"
+  },
+  "reports/02_hsls_columns.csv": {
+   "size": 605249,
+   "sha256": "7065a869c0875f3f15f99db6b63bdbd6cd26c87b4e32238645434df60f17b075"
+  },
+  "reports/02_hsls_field_counts.csv": {
+   "size": 214,
+   "sha256": "659d19176603c1ca93b6b8c944d20dfee059e0045201948bd77eceaf68155123"
+  },
+  "reports/02_hsls_S3_vs_S4.csv": {
+   "size": 409,
+   "sha256": "a74980bcd82e0b5b9b0386ba5074cc2d7b029ebb316a5fdf06cbddfe95241df5"
+  },
+  "reports/02_hsls_S3FIELD2_codes.csv": {
+   "size": 873,
+   "sha256": "7959cf2f26488b45d7ab7421c20c8aba8ea113373dc0f23b41f08f3d1c4eb0a8"
+  },
+  "reports/02_hsls_S4FIELD2_codes.csv": {
+   "size": 873,
+   "sha256": "8a42be901b1058729c7eec26a561a08fb759eb1d4ec22016257d9c08ca6fcbf9"
+  },
+  "reports/02_uci_field_counts.csv": {
+   "size": 210,
+   "sha256": "5211f21905f7aec99fec6ca064bba53085b13bda2f1c1987e432e3e337fd98af"
+  },
+  "reports/03_confusion_HSLS_all_pre_choice_cols_ceiling_not_askable_.csv": {
+   "size": 416,
+   "sha256": "1a963852d934b859765a13e4e02f9538b832a9f406f0453ae967fdb35e75907c"
+  },
+  "reports/03_confusion_HSLS_questionnaire_set_what_Edu_Path_can_ask_.csv": {
+   "size": 420,
+   "sha256": "b2f1fc7256da6517ae8fce822955c3d6f4504330fd19701cf493a79ed4e0a9a0"
+  },
+  "reports/03_confusion_UCI_Portugal_16_pre_enrolment_cols_.csv": {
+   "size": 387,
+   "sha256": "d9e30bdebe4c5788a9f19baf62c83551f6f4a910f5b79e1a8178cfa03fb39579"
+  },
+  "reports/03_hsls_questionnaire_cols.csv": {
+   "size": 3457,
+   "sha256": "333a3456801e25de2524ed3ed8650f795a4f6678aaa638a922ddb15d7a331ac7"
+  },
+  "reports/03_per_field_HSLS_all_pre_choice_cols_ceiling_not_askable_.csv": {
+   "size": 211,
+   "sha256": "6b3346840c345f71339e3c3fd427d50260ef9bf0abad01fa2497566b88587bfb"
+  },
+  "reports/03_per_field_HSLS_questionnaire_set_what_Edu_Path_can_ask_.csv": {
+   "size": 209,
+   "sha256": "675dcee36b34c563b264b2e7f69fe6d235d4d1d20b41844b65e8b4324ba62cac"
+  },
+  "reports/03_per_field_UCI_Portugal_16_pre_enrolment_cols_.csv": {
+   "size": 204,
+   "sha256": "fb0e070e2306b01fb91fda70ac7696ddeb44c487c99eccea1a035a31c787a469"
+  },
+  "reports/03_results.csv": {
+   "size": 1576,
+   "sha256": "9bf3b92764e1949bfde708b0ab5c92a304eb5ba1ed06933a856c7058f326bda4"
+  },
+  "reports/03_results.md": {
+   "size": 2447,
+   "sha256": "198884d8822544315bb241282c05dd49f2f9300c8a24af6c485dd6835ef69dc0"
+  },
+  "reports/03b_model_comparison.csv": {
+   "size": 692,
+   "sha256": "fe9df492245b62636b03fe400545304eae3bc8523acee95e39bf50e4ce97ed30"
+  },
+  "reports/03b_model_comparison.md": {
+   "size": 2171,
+   "sha256": "28a438354673e27378a8c051d183654c19146d440fad33b8f34d723778b0a87e"
+  },
+  "reports/03b_per_field_recall.csv": {
+   "size": 326,
+   "sha256": "88922f01b2ba8462d5ef0b348f063eab1fb1bbe965363d01e0229cfef7c932c5"
+  },
+  "reports/04_group_ablation.csv": {
+   "size": 1219,
+   "sha256": "0f4f52785aa1e3c4de0b5fc50cc3c2af223e7094d1c70ccab6c8d64a06a47ed8"
+  },
+  "reports/04_shap_by_field.csv": {
+   "size": 544,
+   "sha256": "b3b6ff81e6e7db64f23424ddb0d6794dc8d9b3c12ff0d2de2a0e455e0685a683"
+  },
+  "reports/04_shap_by_group.csv": {
+   "size": 415,
+   "sha256": "38dfdf3bc2491f0ec2428260f1a3c6ccbe9acd2855ca39d2766221ed1073bf7c"
+  },
+  "reports/04_shap_importance.csv": {
+   "size": 14238,
+   "sha256": "954ec3725fb15ad7ab557965def45903a59bb69beb77f83c34b4a7f8037b4c43"
+  },
+  "reports/04_summary.md": {
+   "size": 4330,
+   "sha256": "59a3344e2689e011def02dbe535867d1105e32aab3d3ba2e0b73fbdf36010b73"
+  },
+  "reports/04_topN_curve.csv": {
+   "size": 635,
+   "sha256": "8367556ce3cb97cb1fdeb5981f9d1322fe2abdd949e4603e7ed7128cafd2eebf"
+  },
+  "reports/04_topN_selection_freq.csv": {
+   "size": 1079,
+   "sha256": "139a34a0c293c7dd4a777a68e5e73101d3ff408e981dd840ad6536f9b6df4fa1"
+  },
+  "reports/05_final_eval.csv": {
+   "size": 1541,
+   "sha256": "98be44d904c4acb5dcf6cfdf1532a85c5b4cdb780ec4278fd4a149598559350d"
+  },
+  "reports/05_final_eval.md": {
+   "size": 2274,
+   "sha256": "0e5840db59c1a731341fb5d3fd88c02291a03251e4882fd43f8d822f4eb3fb95"
+  },
+  "reports/07_rag_eval.md": {
+   "size": 868,
+   "sha256": "d039110b39aded9dd14a2713821d1fb8d73467162c7901a159cd0be9db345352"
+  },
+  "reports/07_rag_review.csv": {
+   "size": 23147,
+   "sha256": "68e47356002a8fb117d3c4381b6b47850982f9af016183ddaa8495b10843a194"
+  },
+  "reports/cleaning_log.md": {
+   "size": 2130,
+   "sha256": "1f9f9ba69a45797caa8beef75fa9ed756af4c3a4f81b2926217bbd2dd2c8cb84"
+  },
+  "reports/Edu_Path_ML_Technical_Report.pdf": {
+   "size": 125791,
+   "sha256": "d2b99688a7bb7e427c8004fb09720cc8168089b2ff66bce7161ac06dd32f5f40"
+  },
+  "reports/hsls_codebook_extract.md": {
+   "size": 4623,
+   "sha256": "6db3701106d611a7ec4c1fed588b3daa6328e8f712a3b4f9f99cc34c7740de76"
+  },
+  "reports/original_hashes.csv": {
+   "size": 1112,
+   "sha256": "08a734d1a78dd4365091ec312bb2bf0255bf6f64729c79b2eb3b3f117d91fb81"
+  },
+  "reports/screening_verdicts.md": {
+   "size": 4687,
+   "sha256": "34b895b6c863e7ea09f589438928b3978efe3c5e8cd4b41924f755368f279bfb"
+  },
+  "reports/verification_log.md": {
+   "size": 3750,
+   "sha256": "5f2f5f4f5d7b853568aa15362a84d751b57561b4a6ef111d05efd1811021c5bd"
+  },
+  "README.md": {
+   "size": 2154,
+   "sha256": "3c730afbb1ede946f7df11e47458b25c1efcf44868857190a8ab464a76bf202d"
+  },
+  "backend/.env.example": {
+   "size": 1071,
+   "sha256": "1494230877bdbd9c02dad95968cb98b71819f7f208f9c2e70d6e99bf3f436c7a"
+  }
+ }
+}
