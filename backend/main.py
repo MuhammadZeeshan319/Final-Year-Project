@@ -12,9 +12,9 @@ Encoding of answers is done by src/questionnaire.py - the SAME code used to trai
 
 Run (from project root):  uvicorn backend.main:app --reload
 Website:                  http://127.0.0.1:8000        (frontend/ is served by this same app)
-API docs:                 http://127.0.0.1:8000/docs
+API docs:                 http://127.0.0.1:8000/docs   (off in production: Railway or EDUPATH_ENV=production)
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +22,7 @@ import pandas as pd
 import xgboost as xgb
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config  # noqa: E402,F401  (loads backend/.env first)
 import questionnaire as Q  # noqa: E402
 import auth  # noqa: E402
+import admin_api  # noqa: E402  (admin dashboard; EDUPATH_ADMIN_EMAILS)
+import feedback_api  # noqa: E402  (complaints & feedback)
+import riasec  # noqa: E402  (RIASEC interest test)
+import research_api  # noqa: E402  (after-career survey = Pakistani dataset)
 import db as DB  # noqa: E402
 
 MODEL = "A"  # A = 12 questions incl. intermediate group (deployed); B = without group question
@@ -57,10 +62,57 @@ MODEL_INFO = {
     ],
 }
 
-app = FastAPI(title="Edu Path API", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])  # dev setting
+# ---------- security ----------
+# Production = running on Railway, or EDUPATH_ENV=production. There the API docs are switched off.
+IS_PROD = bool(os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("EDUPATH_ENV", "").lower() == "production")
+app = FastAPI(title="Edu Path API", version="0.1.0",
+              docs_url=None if IS_PROD else "/docs", redoc_url=None if IS_PROD else "/redoc",
+              openapi_url=None if IS_PROD else "/openapi.json")
+
+# Only our own sites may call the API from a browser. Extra origins: EDUPATH_CORS_ORIGINS (comma-separated).
+CORS_ORIGINS = ["https://edupath-ai-puce.vercel.app", "http://127.0.0.1:8000", "http://localhost:8000"] + [
+    o.strip().rstrip("/") for o in os.getenv("EDUPATH_CORS_ORIGINS", "").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
+                   allow_origin_regex=r"https://edupath-ai(-[a-z0-9-]+)?\.vercel\.app",  # Vercel preview deploys
+                   allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+                   allow_headers=["Authorization", "Content-Type"], max_age=600)
+
+MAX_BODY = 1_000_000  # bytes; the largest real request is a profile picture (200 KB)
+# Pages served by this app locally (Vercel sends the same policy from vercel.json in production)
+CSP = ("default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; "
+       "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; "
+       "connect-src 'self' http://127.0.0.1:8000 https://accounts.google.com/gsi/; "
+       "frame-src https://accounts.google.com/gsi/; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'")
+
+
+@app.middleware("http")
+async def security_headers(request, call_next):
+    size = request.headers.get("content-length")
+    if size and size.isdigit() and int(size) > MAX_BODY:
+        return JSONResponse({"detail": "Request too large."}, status_code=413)
+    resp = await call_next(request)
+    h = resp.headers
+    h["X-Content-Type-Options"] = "nosniff"
+    h["X-Frame-Options"] = "DENY"
+    h["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()"
+    h["Cross-Origin-Opener-Policy"] = "same-origin-allow-popups"  # Google sign-in uses a popup
+    if IS_PROD:
+        h["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+    path = request.url.path
+    if path.startswith(("/auth", "/me", "/admin")):
+        h["Cache-Control"] = "no-store"  # personal data: never kept by browsers or proxies
+    if h.get("content-type", "").startswith("text/html"):
+        h["Content-Security-Policy"] = CSP
+    return resp
+
 DB.init_db()  # create tables if missing
 app.include_router(auth.router)
+app.include_router(admin_api.router)
+app.include_router(feedback_api.router)
+app.include_router(riasec.router)
+app.include_router(research_api.router)
 
 
 class FieldRequest(BaseModel):
@@ -166,6 +218,47 @@ def list_skills():
                         "skills": [{"name": s["name"], "tip": s["tip"], "evidence": s["evidence"]}
                                    for s in career_extra.SKILLS[cid]]})
     return {"careers": out, "note": "Typical skills per career (curated guidance, not verified). Self-assessed."}
+
+
+# ---------------- Skill Gap Analysis: the student's own skills vs what a career needs (backend/skillgap.py) ----------------
+import re  # noqa: E402
+
+import skillgap  # noqa: E402
+
+
+class SkillItem(BaseModel):
+    name: str = Field(..., min_length=1, max_length=60)
+    level: int = Field(1, ge=1, le=3)  # 1 Beginner, 2 Intermediate, 3 Advanced
+
+
+class SkillGapRequest(BaseModel):
+    career_id: str = Field(..., max_length=40)
+    skills: list[SkillItem] = Field(default_factory=list, max_length=skillgap.MAX_SKILLS)
+    ai: bool = True     # let the LLM write the summary (falls back to rules)
+    save: bool = True   # keep the result in the student's history when logged in
+
+
+@app.get("/skillgap/options")
+def skillgap_options():
+    """Careers with their required skills, and the skill catalog for suggestions."""
+    return skillgap.options()
+
+
+@app.post("/skillgap/analyze")
+def skillgap_analyze(req: SkillGapRequest, user=Depends(auth.optional_user), db=Depends(DB.get_db)):
+    """Compare the student's skills with the career's requirements: readiness, gaps, plan, best-fit careers."""
+    if req.career_id not in skillgap.REQUIRE:
+        raise HTTPException(422, f"Unknown career {req.career_id!r}")
+    if any(re.search(r"[<>]", s.name) for s in req.skills):
+        raise HTTPException(422, "Skill names cannot contain < or >.")
+    result = skillgap.analyze(req.career_id, [s.model_dump() for s in req.skills], use_ai=req.ai)
+    if user is not None and req.save and result["skills"]:
+        # one history entry per career, updated while the student edits their skills
+        auth.save_activity(db, user, "skillgap", {"career_id": req.career_id, "skills": [s.model_dump() for s in req.skills]},
+                           {k: result[k] for k in ("career", "career_id", "readiness", "todo", "label", "counts", "summary")},
+                           match_on="career_id")
+        result["saved_to_account"] = True
+    return result
 
 
 @app.get("/fields")
