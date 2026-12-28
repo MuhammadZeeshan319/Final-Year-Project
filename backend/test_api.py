@@ -394,6 +394,17 @@ def test_state_saved_per_user_and_protected():
     assert client.get("/me/state").status_code == 401
 
 
+def test_history_item_belongs_to_its_owner():
+    h1 = {"Authorization": f"Bearer {_signup(email='own1@example.com').json()['token']}"}
+    h2 = {"Authorization": f"Bearer {_signup(email='own2@example.com').json()['token']}"}
+    client.post("/predict-field", headers=h1, json={"answers": DOCTOR})
+    item = client.get("/me/history", headers=h1).json()[0]["id"]
+    assert client.get(f"/me/history/{item}", headers=h1).status_code == 200
+    assert client.get(f"/me/history/{item}", headers=h2).status_code == 404       # someone else's result
+    assert client.get("/me/history", headers=h2).json() == []
+    assert client.get("/admin/users", headers=h1).status_code == 403              # students are not admins
+
+
 def test_predict_saves_history_only_when_logged_in():
     h = {"Authorization": f"Bearer {_signup(email='hist@example.com').json()['token']}"}
     assert "saved_to_account" not in client.post("/predict-field", json={"answers": DOCTOR}).json()
