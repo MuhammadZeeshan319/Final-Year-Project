@@ -10,14 +10,15 @@ window.EP = window.EP || {};
 EP.API = (() => {
   let custom = null;
   try { custom = localStorage.getItem("ep_api"); } catch { /* storage unavailable */ }
-  if (custom) return custom;
+  // developer override, only on this computer: a live site must never send logins to another server
+  if (custom && ["localhost", "127.0.0.1"].includes(location.hostname)) return custom;
   if (location.protocol.startsWith("http") && location.port === "8000") return location.origin;
   return "http://127.0.0.1:8000";
 })();
 
 // ---------- storage: browser + (when logged in) the student's account in the database ----------
 // Progress keys that are saved to the account (must match backend auth.STATE_KEY_RE).
-EP.SYNC_RE = /^ep_(result|quiz|shortlist|career|career_.{1,40}|skill_levels|skillgap|marks|progprefs)$/;
+EP.SYNC_RE = /^ep_(result|quiz|riasec|shortlist|career|career_.{1,40}|skill_levels|skillgap|myskills|marks|progprefs)$/;
 // Keys changed in this browser but not yet confirmed by the server are listed in "ep__dirty", so a change is
 // never lost when the page closes before its upload finishes; they are sent again on the next page.
 const DIRTY = "ep__dirty";
@@ -87,6 +88,8 @@ EP.auth = {
   resetPassword(email, code, new_password) { return this._call("/auth/reset-password", { email, code, new_password }); },
   // throws err.code === 403 when the email is not verified yet (the server has just sent a new code)
   async login(email, password) { await this._start(await this._call("/auth/login", { email, password })); },
+  // Continue with Google: Google's ID token -> the server checks it and logs in (creating the account if new)
+  async google(credential) { await this._start(await this._call("/auth/google", { credential })); },
   // merge: values saved in the account win; progress made as a guest (only in this browser) is uploaded
   async pull() {
     const r = await fetch(`${EP.API}/me/state`, { headers: this.headers() });
@@ -139,6 +142,44 @@ EP.auth = {
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
     keys.filter((k) => EP.SYNC_RE.test(k) || ["ep_token", "ep_user", "ep_name", DIRTY, "ep__synced"].includes(k))
       .forEach((k) => { try { localStorage.removeItem(k); } catch { /* ignore */ } });
+  },
+  // ---- logged-in account calls (Settings page): saved in the users table, then shown everywhere ----
+  async _authed(method, path, body) {
+    let r;
+    try {
+      r = await fetch(`${EP.API}${path}`, { method, headers: this.headers({ "Content-Type": "application/json" }),
+        body: body === undefined ? undefined : JSON.stringify(body) });
+    } catch {
+      throw Object.assign(new Error("Can't reach the Edu Path server. Please check your connection."), { code: "offline" });
+    }
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401) { this._clear(); throw Object.assign(new Error("Your session has ended. Please log in again."), { code: 401 }); }
+    if (!r.ok) {
+      const d = data.detail;
+      const text = typeof d === "string" ? d : Array.isArray(d) && d[0]?.msg ? d[0].msg : "Something went wrong. Please try again.";
+      throw Object.assign(new Error(text), { code: r.status });
+    }
+    return data;
+  },
+  _setUser(user) {  // keep this browser's copy in step with the database and tell the page
+    EP.store.set("ep_user", user);
+    document.dispatchEvent(new CustomEvent("ep:user", { detail: user }));
+    return user;
+  },
+  async updateName(name) { return this._setUser(await this._authed("PATCH", "/auth/me", { name: String(name).trim() })); },
+  async setAvatar(image) { return this._setUser(await this._authed("PUT", "/auth/me/avatar", { image })); },  // data:image/... or null
+  startPasswordChange(current_password) { return this._authed("POST", "/auth/change-password/start", { current_password }); },
+  changePassword(current_password, code, new_password) {
+    return this._authed("POST", "/auth/change-password", { current_password, code, new_password });
+  },
+  // Start over: delete saved progress, history and journeys in the database, then this browser's copy.
+  // The account and log-in stay.
+  async resetProgress() {
+    await this._authed("DELETE", "/me/progress");
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) if (EP.SYNC_RE.test(localStorage.key(i))) keys.push(localStorage.key(i));
+    keys.forEach((k) => { try { localStorage.removeItem(k); } catch { /* ignore */ } });
+    _dirty.put([]);  // nothing old may be uploaded again
   },
   async logout() {
     _flush();
@@ -327,11 +368,18 @@ EP.FIELD_EXTRA = {
 };
 EP.extra = (f) => EP.FIELD_EXTRA[f] || { programs: [], skills: [] };
 
+// ---------- RIASEC interest test (backend/riasec.py): shared by interests.html, results.html and the survey ----------
+EP.RIASEC = {
+  R: "Realistic", I: "Investigative", A: "Artistic", S: "Social", E: "Enterprising", C: "Conventional",
+  // interest fit 0-1 (Holland congruence) -> words; the number itself is not a probability
+  fit(v) { return v >= 0.7 ? { word: "High", cls: "hi" } : v >= 0.5 ? { word: "Good", cls: "mid" } : { word: "Low", cls: "lo" }; },
+};
+
 // ---------- pages that need an account ----------
 // <body data-auth="required">: logged-out visitors go to log in, then come back here.
 if (document.body?.dataset.auth === "required" && !EP.auth.user()) {
   const here = (location.pathname.split("/").pop() || "index.html") + location.search + location.hash;
-  location.replace(`login.html?next=${encodeURIComponent(here)}`);
+  location.replace(`index.html?auth=login&next=${encodeURIComponent(here)}`);
 }
 
 // ---------- logged in: load the latest saved progress of this account (shared by all PCs) ----------
