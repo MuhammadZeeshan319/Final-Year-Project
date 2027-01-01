@@ -1,0 +1,86 @@
+/* ===== Edu Path AI - log in / sign up pop-up (js/auth-modal.js). Self-contained: works on old and new pages. ===== */
+dialog.am {
+  --am-green: #1f3a2e; --am-leaf: #1e8a52; --am-mint: #e3f1e7; --am-mark: #ffe04a; --am-ink: #17231d; --am-ink2: #4f5e56;
+  --am-line: #e2e0d8; --am-paper: #f6f4ee;
+  box-sizing: border-box; width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  margin: auto; padding: 32px 32px 28px; border: 0; border-radius: 24px; background: #fff; color: var(--am-ink);
+  font: 400 16px/1.5 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left;
+  box-shadow: 0 24px 60px rgba(10, 26, 18, .28);
+}
+dialog.am[open] { animation: am-in .22s cubic-bezier(.22, 1, .36, 1); }
+dialog.am::backdrop { background: rgba(13, 34, 24, .55); backdrop-filter: blur(3px); }
+@keyframes am-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+dialog.am *, dialog.am *::before, dialog.am *::after { box-sizing: border-box; }
+dialog.am svg { display: inline-block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.am-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--am-ink2); cursor: pointer; }
+.am-x:hover { background: var(--am-paper); color: var(--am-green); }
+.am-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; font: 600 18px/1 "Literata", Georgia, serif; color: var(--am-green); }
+.am-brand svg { width: 24px; height: 24px; fill: var(--am-green); stroke: none; }
+.am-brand b { color: var(--am-leaf); font-weight: 600; }
+
+.am-view[hidden] { display: none !important; }
+dialog.am h2 { margin: 0; font: 600 26px/1.2 "Literata", Georgia, serif; color: var(--am-green); }
+.am-sub { margin: 8px 0 0; color: var(--am-ink2); font-size: 15px; }
+.am-sub b { color: var(--am-ink); }
+
+.am-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 48px; margin-top: 12px; padding: 0 18px;
+  border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.am-btn svg { width: 20px; height: 20px; }
+.am-alt { border: 1.5px solid var(--am-line); background: #fff; color: var(--am-ink); }
+.am-alt:hover { border-color: var(--am-green); background: var(--am-paper); }
+.am-main { margin-top: 18px; border: 0; background: var(--am-mark); color: var(--am-green); }
+.am-main:hover { background: #ffe86f; }
+.am-btn:disabled { opacity: .65; cursor: default; }
+.am-google { display: flex; justify-content: center; margin-top: 24px; min-height: 44px; }
+.am-google[hidden] { display: none; }
+.am-google + .am-alt { margin-top: 24px; }
+#am-google-off { margin-top: 24px; }
+#am-google-off[hidden] { display: none; }
+
+.am-or { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; color: var(--am-ink2); font-size: 14px; }
+.am-or::before, .am-or::after { content: ""; flex: 1; height: 1px; background: var(--am-line); }
+
+.am-switch { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--am-ink2); }
+.am-link { padding: 0; border: 0; background: none; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--am-green); text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; }
+.am-link:disabled { color: var(--am-ink2); text-decoration: none; cursor: default; }
+[data-view] > .am-link { display: block; margin: 14px auto 0; }
+.am-back { display: inline-flex; align-items: center; gap: 6px; margin: -6px 0 14px; padding: 6px 10px 6px 6px; border: 0; border-radius: 999px; background: none;
+  font-family: inherit; font-size: 14px; font-weight: 700; color: var(--am-ink2); cursor: pointer; }
+.am-back:hover { background: var(--am-paper); color: var(--am-green); }
+
+.am-field { display: block; margin-top: 16px; }
+.am-field > span:first-child { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: var(--am-ink); }
+dialog.am input { display: block; width: 100%; height: 48px; margin: 0; padding: 0 16px; border: 1.5px solid var(--am-line); border-radius: 14px; background: #fff;
+  font-family: inherit; font-size: 16px; font-weight: 400; color: var(--am-ink); box-shadow: none; outline: none; }
+dialog.am input:focus { border-color: var(--am-leaf); box-shadow: 0 0 0 3px var(--am-mint); }
+.am-code { letter-spacing: .4em; font-weight: 700 !important; text-align: center; }
+.am-pw { position: relative; display: block; }
+.am-pw input { padding-right: 52px; }
+.am-eye { position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0;
+  border-radius: 50%; background: none; color: var(--am-ink2); cursor: pointer; }
+.am-eye:hover { color: var(--am-green); background: var(--am-paper); }
+
+.am-signup-only, .am-login-only { display: none; }
+dialog.am[data-mode="signup"] .am-signup-only { display: block; }
+dialog.am[data-mode="login"] .am-login-only { display: block; }
+dialog.am:not([data-mode="login"]) .am-login-only { display: none !important; }
+#am-forgot { margin: 10px 0 0 auto; font-size: 14px; }
+.am-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--am-ink2); }
+.am-rules li { display: flex; align-items: center; gap: 6px; }
+.am-rules svg { width: 14px; height: 14px; }
+.am-rules li.ok { color: var(--am-leaf); font-weight: 700; }
+.am-match { min-height: 20px; margin: 6px 0 0; font-size: 13px; color: var(--am-ink2); }
+.am-match.ok { color: var(--am-leaf); font-weight: 700; }
+
+.am-err { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fdecea; color: #a1261b; font-size: 14px; }
+.am-err[hidden], .am-note[hidden] { display: none; }
+.am-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--am-mint); color: var(--am-green); font-size: 14px; }
+
+@media (max-width: 480px) {
+  dialog.am { padding: 26px 20px 22px; border-radius: 20px; }
+  dialog.am h2 { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.am[open] { animation: none; } }
