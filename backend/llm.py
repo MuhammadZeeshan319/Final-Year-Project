@@ -256,3 +256,34 @@ def rank_programs(facts, inter_group, candidates):
     LAST.update(proposed=len(out.ranking), kept=len(valid), dropped_claims=dropped, dropped_offtask=offtask,
                 invalid=len(out.ranking) - len(valid) - dropped - offtask)
     return valid or None
+
+
+# ---------------- task 3: personal summary of a skill-gap analysis ----------------
+class SkillGapSummary(BaseModel):
+    summary: str
+
+
+SYSTEM_SKILLGAP = (
+    "You are a friendly career counsellor for Pakistani students who have just finished intermediate. "
+    "You are given the result of a skill-gap analysis that has ALREADY been computed: the career, the readiness %, "
+    "and for each required skill its importance, the level needed, the student's level and a status "
+    "(strong / improve / missing). Write 2-4 short sentences to the student ('you'): what they already do well, "
+    "the most important gaps to work on first (core before important before helpful), and one encouraging, "
+    "practical next step. Use only the facts given. Do not invent skills, courses, websites, universities, "
+    "salaries or numbers; the only percentage you may mention is the readiness % exactly as given."
+)
+
+
+def summarize_skill_gap(facts):
+    """facts: the computed analysis as lines. Returns text, or None so the caller uses the rule-based summary."""
+    out = _ask(SYSTEM_SKILLGAP, "\n".join(facts), SkillGapSummary)
+    if out is None:
+        return None
+    text = " ".join((out.summary or "").split())
+    pct = re.search(r"Readiness: (\d+)%", "\n".join(facts))
+    wrong_pct = [p for p in re.findall(r"(\d+)\s*%", text) if not pct or p != pct.group(1)]
+    if not (40 <= len(text) <= 700) or re.search(r"https?://|www\.", text) or wrong_pct:
+        LAST.update(rejected=True)
+        log.info("LLM skill-gap summary rejected")
+        return None
+    return text
