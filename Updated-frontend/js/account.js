@@ -1,5 +1,5 @@
-// Edu Path AI - account pages: Student Profile, Career Recommendations, My History, Settings.
-// <body data-page="profile|careers|history|settings">. Data comes from the saved answers (localStorage,
+// Edu Path AI - account pages: My Careers, My History, Settings.
+// <body data-page="careers|history|settings">. Data comes from the saved answers (localStorage,
 // synced to the account) and the server history (GET /me/history) - nothing is invented.
 
 const $ = (s) => document.querySelector(s);
@@ -12,57 +12,6 @@ const empty = (title, href, label) => `<section class="card empty-mini"><p>${esc
   <a class="btn btn-primary btn-sm" href="${href}">${esc(label)} <svg><use href="#i-arrow"/></svg></a></section>`;
 
 const PAGES = {
-  // ---------- Student Profile: account summary + the student's own answers in four cards ----------
-  profile() {
-    const res = EP.store.get("ep_result"), a = res?.answers || {};
-    const marks = EP.store.get("ep_marks"), pp = EP.store.get("ep_progprefs");
-    const u = EP.auth.user();
-
-    // summary: picture or initials, name, email, intermediate group, when the answers were last submitted
-    if (u) {
-      const name = EP.auth.displayName(u);
-      const pic = /^data:image\/(png|jpeg|webp);base64,/.test(u.avatar || "") ? `<img src="${u.avatar}" alt="">`
-        : esc(name.trim().split(/\s+/).slice(0, 2).map((w) => w[0].toUpperCase()).join(""));
-      $("#prof-sum").innerHTML = `
-        <span class="ps-pic" aria-hidden="true">${pic}</span>
-        <div class="ps-text"><h3>${esc(name)}</h3>
-          <p>${esc(u.email)}${a.inter_group ? ` · ${esc(EP.chip("inter_group", a.inter_group))}` : ""}</p></div>
-        ${res?.at ? `<div class="ps-date"><svg aria-hidden="true"><use href="#i-cal"/></svg>
-          <span><small>Last updated</small><b>${esc(day(res.at))}</b></span></div>` : ""}`;
-    }
-
-    if (!Object.keys(a).length) {
-      $("#edit-all").hidden = true;
-      $("#profile").innerHTML = empty("You haven't answered the questionnaire yet.", "questionnaire.html", "Start");
-      return;
-    }
-    const q = (id) => [EP.Q[id]?.short || id, a[id] ? EP.chip(id, a[id]) : null];
-    const PREF = { years: "Study length", entry_test: "Entry test", style: "Study style", priority: "Priority", after: "After the degree" };
-    const progField = pp?.field || EP.store.get("ep_career")?.field;
-    // Edit links open the exact question (answers kept); program preferences open the program questions
-    const cards = [
-      { t: "Academic", sub: "Your academic background.", icon: "i-cap", tone: "blue", edit: "questionnaire.html?edit=inter_group",
-        rows: [q("inter_group"), ["Intermediate marks", typeof marks === "number" ? `${marks}%` : null]] },
-      { t: "Interests & Skills", sub: "Subjects you like and your confidence.", icon: "i-heart", tone: "pink", edit: "questionnaire.html?edit=fav_subject",
-        rows: ["fav_subject", "least_subject", "science_person", "math_person", "math_confident"].map(q) },
-      { t: "Goals", sub: "Your career and education plans.", icon: "i-target", tone: "orange", edit: "questionnaire.html?edit=career",
-        rows: ["career", "career_certain", "education_plan"].map(q) },
-      { t: "Program Preferences", sub: "How you'd like to study.", icon: "i-star", tone: "green",
-        edit: progField ? `programs.html?edit=1#${encodeURIComponent(progField)}` : null,
-        rows: Object.entries(PREF).map(([k, label]) => [label, pp?.prefs?.[k] || null]) },
-    ];
-    $("#profile").innerHTML = cards.map((c) => `
-      <section class="card pcard t-${c.tone}" aria-labelledby="pc-${c.icon}">
-        <header>
-          <span class="pc-ic" aria-hidden="true"><svg><use href="#${c.icon}"/></svg></span>
-          <div><h3 id="pc-${c.icon}">${c.t}</h3><p>${c.sub}</p></div>
-          ${c.edit ? `<a class="pc-edit" href="${c.edit}" aria-label="Edit ${c.t}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Edit</a>` : ""}
-        </header>
-        <dl>${c.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v ? `<span class="pc-chip">${esc(v)}</span>` : '<span class="pc-none">Not set</span>'}</dd>`).join("")}</dl>
-      </section>`).join("");
-  },
-
-  // ---------- Career Recommendations: latest saved career result per field ----------
   async careers() {
     const rows = await getHistory("&kind=career");
     const latest = {};
@@ -70,19 +19,19 @@ const PAGES = {
     const list = Object.values(latest);
     if (!list.length) {
       const top = EP.store.get("ep_result")?.result?.top_fields?.[0]?.field;
-      $("#careers").innerHTML = empty("No career result yet.", top ? `fields.html#${encodeURIComponent(top)}` : "fields.html", "Find my career");
+      $("#careers").innerHTML = empty("No career result yet.", top ? `field.html#${encodeURIComponent(top)}` : "fields.html", "Find my career");
       return;
     }
     $("#careers").innerHTML = list.map((r) => {
       const m = EP.field(r.field), [c1, ...rest] = r.careers, f = encodeURIComponent(r.field);
-      return `<section class="card career-row">
-        <span class="field-art sm tone-${m.tone}">${m.icon}</span>
-        <div class="cr-text"><small>${esc(m.name)}</small><h2>${esc(c1.title)} <span class="fit">${pct(c1.match)}</span></h2>
+      return `<section class="pg-card career-row">
+        <div class="cr-text"><small>${esc(m.name)}</small><h2>${esc(c1.title)}</h2>
           ${rest.length ? `<p class="muted">Also: ${rest.map((c) => esc(c.title)).join(", ")}</p>` : ""}</div>
+        <span class="fr-saved">${pct(c1.match)} match</span>
         <div class="cr-actions">
-          <a class="btn btn-primary btn-sm" href="programs.html#${f}">Programs</a>
-          <a class="btn btn-outline btn-sm" href="skill-gap.html?career=${encodeURIComponent(c1.id)}">Skills</a>
-          <a class="btn btn-ghost btn-sm" href="fields.html#${f}" title="Answer again"><svg><use href="#i-retry"/></svg></a>
+          <span class="btn btn-line btn-sm is-soon" aria-disabled="true">Programs <em>Coming soon</em></span>
+          <span class="btn btn-line btn-sm is-soon" aria-disabled="true">Skills <em>Coming soon</em></span>
+          <a class="btn btn-line btn-sm" href="field.html#${f}" title="Answer again" aria-label="Answer again"><svg><use href="#i-retry"/></svg></a>
         </div></section>`;
     }).join("");
   },
@@ -93,9 +42,9 @@ const PAGES = {
     const KINDS = { field: "Questionnaire", journey: "Careers & Programs", skillgap: "Skill Gap" };
     const LABEL = { field: "Questionnaire result", journey: "Field journey", skillgap: "Skill Gap Analysis" };
     const ICON = {
-      field: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-      journey: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
-      skillgap: '<path d="M4 19h16M7 16v-4M12 16V8M17 16v-7"/>',
+      field: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+      journey: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+      skillgap: '<path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/>',
     };
     const EMPTY = {
       all: ["Nothing saved yet", "Results you get while logged in appear here.", "questionnaire.html", "Find my field"],
@@ -120,7 +69,7 @@ const PAGES = {
         ...journeys.map((j) => {
           const f = encodeURIComponent(j.field);
           return { kind: "journey", at: j.updated_at,
-            href: j.career_done ? `programs.html#${f}` : `fields.html#${f}`,
+            href: j.career_done ? `programs.html#${f}` : `field.html#${f}`,
             title: `${EP.field(j.field).name}${j.field_match != null ? ` · ${pct(j.field_match)} match` : ""}`,
             sub: j.career_done && j.career ? `Career: ${j.career.title} (${pct(j.career.match)})` : "Career not chosen yet",
             progs: j.career_done ? j.shortlist : null };
@@ -196,17 +145,25 @@ const PAGES = {
     });
 
     // crop to a centred square and resize to 256x256 in the browser, so only a small JPEG is uploaded
+    // (read as a data: URL - the site's security policy allows data: images but not blob: ones)
     const toAvatar = (file) => new Promise((ok, fail) => {
-      const img = new Image(), url = URL.createObjectURL(file);
-      img.onload = () => {
-        const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas");
-        c.width = c.height = 256;
-        c.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
-        URL.revokeObjectURL(url);
-        ok(c.toDataURL("image/jpeg", 0.85));
+      const bad = () => fail(new Error("That file could not be opened as an image."));
+      const reader = new FileReader();
+      reader.onerror = bad;
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const side = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement("canvas");
+          c.width = c.height = 256;
+          const g = c.getContext("2d");
+          g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 256);  // transparent PNGs get a white background, not black
+          g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+          ok(c.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = bad;
+        img.src = reader.result;
       };
-      img.onerror = () => { URL.revokeObjectURL(url); fail(new Error("That file could not be opened as an image.")); };
-      img.src = url;
+      reader.readAsDataURL(file);
     });
     $("#pic-pick").addEventListener("click", () => $("#pic-file").click());
     $("#pic-file").addEventListener("change", async (e) => {
