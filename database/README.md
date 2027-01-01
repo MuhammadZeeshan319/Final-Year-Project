@@ -5,7 +5,7 @@ Everything about storing data lives in this folder. The backend only imports it 
 | File | What it does |
 |---|---|
 | `connection.py` | Connects to the database in `DATABASE_URL` (Neon cloud, local PostgreSQL, or SQLite for tests). Adds SSL for cloud servers, Neon-friendly connection pool |
-| `models.py` | The 6 tables (below) |
+| `models.py` | The 7 tables (below) |
 | `migrate.py` | Creates missing tables and columns when the backend starts. Never drops or overwrites data |
 | `journeys.py` | Saves and reads one **journey per field**: career answers + result, program profile + recommendation |
 | `settings.py` | Reads `backend/.env` (the private settings file) |
@@ -16,12 +16,13 @@ Everything about storing data lives in this folder. The backend only imports it 
 ## Tables
 | Table | One row is |
 |---|---|
-| `users` | an account (email unique, password hash, verified flag, profile picture) |
+| `users` | an account (email unique, password hash, verified flag, profile picture, `auth_provider` = password / google, `google_id` = Google's account id, unique) |
 | `email_codes` | a 6-digit code (only its hash), with expiry and tries |
 | `auth_sessions` | a logged-in device (only a hash of the token) |
 | `user_state` | one piece of the student's progress, e.g. questionnaire answers so far, field result, career answers of one field, marks, skill ratings. Shared by every PC the student logs in on |
 | `assessments` | one entry of *My History* (field / career / programs / skill gap result) |
 | `journeys` | **one field a student explored**: its career answers, top careers, program answers and the program recommendation. A second field is a second row, so nothing mixes |
+| `feedback` | a complaint, feedback, problem report or suggestion, its status and the admin's reply (`user_id` empty for visitors) |
 
 `assessments`, `auth_sessions`, `user_state` and `journeys` belong to a user (foreign key, deleted with the account).
 
