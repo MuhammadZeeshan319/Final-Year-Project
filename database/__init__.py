@@ -6,8 +6,8 @@ per-field journey records. The backend imports everything it needs from here:
 """
 from .connection import DATA_DIR, DATABASE_URL, IS_SQLITE, SessionLocal, aware, describe, engine, get_db, now
 from .migrate import init_db
-from .models import Assessment, AuthSession, Base, EmailCode, Journey, User, UserState
-from . import journeys
+from .models import Assessment, AuthSession, Base, EmailCode, Feedback, InterestResult, Journey, ResearchResponse, User, UserState
+from . import interests, journeys
 
 __all__ = ["DATA_DIR", "DATABASE_URL", "IS_SQLITE", "SessionLocal", "aware", "describe", "engine", "get_db", "now",
-           "init_db", "Assessment", "AuthSession", "Base", "EmailCode", "Journey", "User", "UserState", "journeys"]
+           "init_db", "Assessment", "AuthSession", "Base", "EmailCode", "Feedback", "InterestResult", "Journey", "ResearchResponse", "User", "UserState", "interests", "journeys"]
