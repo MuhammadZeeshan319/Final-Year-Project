@@ -16,6 +16,8 @@ function save() { EP.store.set(SAVE_KEY, state); }
 // ---------- question logic ----------
 const isSkipped = (q) => Object.entries(q.skip_if || {}).some(([k, v]) => state.answers[k] === v);
 const visible = () => QUESTIONS.filter((q) => !isSkipped(q));
+// the favourite subject can't also be the least favourite one (tested: model accuracy unchanged)
+const optionsFor = (q) => (q.id === "least_subject" ? q.options.filter((o) => o !== state.answers.fav_subject) : q.options);
 
 function current() {
   const vis = visible();
@@ -47,12 +49,13 @@ function renderQuestion() {
   $("#q-title").textContent = meta.title || q.text;
   $("#q-hint").textContent = meta.hint || "";
 
-  const many = q.options.length > 6;
+  const opts = optionsFor(q);
+  const many = opts.length > 6;
   const box = $("#q-options");
   box.className = many ? "tiles" : "rows";
   box.setAttribute("aria-label", meta.title || q.text);
   box.innerHTML = "";
-  q.options.forEach((opt, k) => {
+  opts.forEach((opt, k) => {
     const o = EP.opt(q.id, opt);
     const btn = document.createElement("button");
     btn.type = "button";
@@ -71,7 +74,7 @@ function renderQuestion() {
   const ms = $("#milestone");
   const half = Math.floor(n / 2);
   ms.hidden = !(state.pos === half || state.pos === n - 1);
-  ms.textContent = state.pos === n - 1 ? "🏁 Last question!" : "🎉 Halfway there!";
+  ms.textContent = state.pos === n - 1 ? "Last question" : "Halfway there";
 
   $("#btn-back").disabled = false;
   renderChips();
@@ -81,6 +84,8 @@ function choose(q, opt, btn) {
   state.answers[q.id] = opt;
   // answers to now-skipped questions are dropped so they are never sent
   QUESTIONS.forEach((x) => { if (isSkipped(x)) delete state.answers[x.id]; });
+  // changing the favourite to the subject already picked as least favourite clears the least favourite
+  if (q.id === "fav_subject" && state.answers.least_subject === opt) delete state.answers.least_subject;
   save();
   document.querySelectorAll("#q-options .opt").forEach((b) => {
     b.classList.toggle("selected", b === btn);
@@ -183,7 +188,7 @@ async function submit() {
 }
 
 function showError(e) {
-  $("#error-msg").textContent = `${e.message || e} (API: ${EP.API})`;
+  $("#error-msg").textContent = "Please check your connection and try again.";
   show("screen-error");
 }
 
